@@ -1,0 +1,161 @@
+import GBLinnikWeilSaturatedTrial
+import GBLinnikWeilLastSpectralFast
+
+open Set Finset
+namespace GBLinnikWeilSaturatedRow
+open GBLinnikWeilSaturatedTrial (U)
+open GBLinnikWeilLastTrial (sqrtLo)
+open GBLinnikWeilPointData GBLinnikWeilPointCases
+open GBLinnikWeilTailMassNumerical GBLinnikWeilAtanCertificate GBLinnikWeilFastExp
+open GBLinnikWeilCentralGrid GBLinnikWeilJointShape
+
+def x (k : ℕ) : ℚ := min (9/5) (k*(2/25))
+def mesh (i : ℕ) : ℚ := i*((471/50)/36)/V
+def A (k : ℕ) : ℚ :=
+  if k < 9 then 0 else ([0.27258, 0.77106, 1.09972, 1.38123, 1.63676, 1.87442, 2.09847, 2.31156, 2.51565, 2.71223, 2.90254, 3.08759, 3.26826, 3.44527][k-9]?.getD U)
+def B (k : ℕ) : ℚ :=
+  if k < 9 then 0 else ([0.27259, 0.77107, 1.09973, 1.38124, 1.63677, 1.87443, 2.09848, 2.31157, 2.51566, 2.71224, 2.90255, 3.0876, 3.26827, 3.44528][k-9]?.getD U)
+def p (k i : ℕ) : ℚ := max (mesh (i+1)-x k) (x (k+1)-mesh i)
+def q (k i : ℕ) : ℚ := x (k+1)+mesh (i+1)
+def L (i : ℕ) : ℚ := down (wMin (mesh (i+1)*V))
+def trialFast (T : ℚ) : ℚ := GBLinnikWeilSaturatedTrial.trial T
+theorem trialFast_nonneg (T : ℚ) : 0 ≤ trialFast T := le_max_left ..
+def d (i : ℕ) : ℚ := mesh (i+1)-mesh i
+def cLo (k : ℕ) : ℚ := down ((∑ i ∈ range 36, d i*(L i*(trialFast (p k i)+trialFast (q k i))))/(2*piHi))
+def wLo (k : ℕ) : ℚ :=
+  if x (k+1)*V ≤ 3*piLo then down (wMin (x (k+1)*V)) else 0
+
+def atanLo (q : ℚ) : ℚ := down ((GBLinnikWeilAtanCertificate.bounds piLo piHi 12 q).1)
+def atanHi (q : ℚ) : ℚ := up ((GBLinnikWeilAtanCertificate.bounds piLo piHi 12 q).2)
+-- Only the six interior optimizer brackets vary; rounded shape upper witnesses
+-- are simple rational literals and will be independently checked.
+def amp (k : ℕ) :=
+  if k < 9 then 1 else ([0.982243, 0.889901, 0.820224, 0.765789, 0.722052, 0.686077, 0.655888, 0.630117, 0.60778, 0.588164, 0.570733, 0.555086, 0.540911, 0.527967][k-9]?.getD (0.790377:ℚ))
+def ep (k : ℕ) := up (PointUpper.upper (-(piLo/2-atanHi (B k))*x k))
+def em (k : ℕ) := up (PointUpper.upper (-(piLo/2+atanLo (B k))*x k))
+def r (k : ℕ) := down (PointUpper.lower (-2*piHi*x k))
+def dn (k : ℕ) := sqrtLo (1+r k)
+def upperData (k : ℕ) : PointUpper :=
+  ⟨A k,B k,atanLo (B k),atanHi (B k),ep k,em k,r k,amp k,dn k,
+    up (amp k*(ep k+em k)/dn k)⟩
+
+def spectralOK (i : ℕ) : Prop :=
+  let r := mesh (i+1)*V
+  0 ≤ r ∧ r ≤ 10 ∧ (r < piLo ∨ piHi < r) ∧ r ≤ 3*piLo ∧ 0 ≤ L i
+instance (i : ℕ) : Decidable (spectralOK i) := by unfold spectralOK; infer_instance
+
+def rowOK (k : ℕ) : Prop :=
+  let b := x (k+1)*V
+  (b ≤ 3*piLo → 0 ≤ b ∧ b ≤ 10 ∧ (b < piLo ∨ piHi < b)) ∧
+  PointUpper.checks (x k) (upperData k) ∧ maxCases U (x k) (upperData k) ∧
+  0 ≤ cLo k ∧ (upperData k).output-(14/100)*wLo k ≤ (11/10)*cLo k
+instance (k : ℕ) : Decidable (rowOK k) := by unfold rowOK; infer_instance
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+theorem spectral_checked : ∀ i ∈ range 36, spectralOK i := by decide +kernel
+
+theorem mesh_mono : Monotone (fun i => (mesh i:ℝ)) := by
+  intro i j h
+  unfold mesh
+  push_cast
+  gcongr; norm_num [V]
+
+theorem x_nonneg (i : ℕ) : 0 ≤ x i := by
+  unfold x
+  exact le_min (by norm_num) (by positivity)
+
+theorem p_nonneg (k i : ℕ) (h : x k ≤ x (k+1)) : 0 ≤ p k i := by
+  have hm : mesh i ≤ mesh (i+1) := by
+    have hh : (mesh i:ℝ) ≤ (mesh (i+1):ℝ) := mesh_mono (Nat.le_succ i)
+    exact_mod_cast hh
+  unfold p
+  by_contra! hp
+  have h₁ := lt_of_le_of_lt (le_max_left (mesh (i+1)-x k) (x (k+1)-mesh i)) hp
+  have h₂ := lt_of_le_of_lt (le_max_right (mesh (i+1)-x k) (x (k+1)-mesh i)) hp
+  linarith
+
+theorem q_nonneg (k i : ℕ) : 0 ≤ q k i :=
+  add_nonneg (x_nonneg _) (by unfold mesh; norm_num [V]; positivity)
+
+theorem static_L {i : ℕ} (hi : i < 36) {s : ℝ}
+    (hs : s ∈ Icc (mesh i:ℝ) (mesh (i+1):ℝ)) : (L i:ℝ) ≤ W s := by
+  obtain ⟨hr,hr',hex,hend,_⟩ := spectral_checked i (mem_range.mpr hi)
+  have hLw := (Rat.cast_le (K:=ℝ)).mpr (down_le (wMin (mesh (i+1)*V)))
+  have hwm := wMin_spec hr hr' hex
+  have heq : ((mesh (i+1)*V:ℚ):ℝ)/(V:ℝ) = (mesh (i+1):ℝ) := by
+    rw [Rat.cast_mul]
+    exact mul_div_cancel_right₀ _ (by norm_num [V])
+  rw [heq] at hwm
+  have hend' : (mesh (i+1):ℝ) ≤ 3*Real.pi/(V:ℝ) := by
+    apply (le_div_iff₀ (by norm_num [V])).2
+    have h := (Rat.cast_le (K:=ℝ)).mpr hend
+    push_cast at h
+    linarith only [h,piL]
+  have hm (j : ℕ) : 0 ≤ (mesh j:ℝ) := by
+    have h := mesh_mono (Nat.zero_le j)
+    norm_num [mesh] at h ⊢
+    linarith
+  exact (hLw.trans hwm).trans (GBLinnikMinorWeilCos.weilHatWidth_first_lobe _ (by norm_num [V])
+    ⟨(hm i).trans hs.1,hs.2.trans hend'⟩ ⟨hm (i+1),hend'⟩ hs.2)
+
+theorem conv_spec {t : ℝ} {k : ℕ}
+    (ht : t ∈ Icc (x k:ℝ) (x (k+1):ℝ)) (hc : 0 ≤ cLo k) :
+    (cLo k:ℝ) ≤ conv (U:ℝ) t := by
+  have ha : 0 ≤ x k := x_nonneg _
+  have haR : 0 ≤ (x k:ℝ) := by exact_mod_cast ha
+  have hX : x k ≤ x (k+1) := by exact_mod_cast ht.1.trans ht.2
+  have hn : (cLo k:ℝ)*(2*Real.pi) ≤
+      ∑ i ∈ range 36, (d i:ℝ)*((L i:ℝ)*((trialFast (p k i):ℝ)+(trialFast (q k i):ℝ))) := by
+    have hcR : 0 ≤ (cLo k:ℝ) := by exact_mod_cast hc
+    have hπ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left piH (by norm_num : 0≤(2:ℝ))) hcR
+    refine hπ.trans ?_
+    apply (le_div_iff₀ (by norm_num [piHi])).1
+    have hr := (Rat.cast_le (K:=ℝ)).mpr (down_le
+      ((∑ i ∈ range 36, d i*(L i*(trialFast (p k i)+trialFast (q k i))))/(2*piHi)))
+    push_cast at hr
+    exact hr
+  refine ((le_div_iff₀ (by positivity)).2 hn).trans ?_
+  apply iv_data_cell (by norm_num [U]) haR ht (x:=fun i => (mesh i:ℝ))
+    mesh_mono (by norm_num [mesh]) (fun i => (L i:ℝ)) (fun i => (trialFast (p k i):ℝ))
+      (fun i => (trialFast (q k i):ℝ)) (fun i => (d i:ℝ))
+  · intro i hi
+    exact_mod_cast (spectral_checked i (mem_range.mpr hi)).2.2.2.2
+  · intro i _; exact_mod_cast trialFast_nonneg (p k i)
+  · intro i _; exact_mod_cast trialFast_nonneg (q k i)
+  · intro i hi s hs; exact static_L hi hs
+  · intro i _
+    simpa only [trialFast,p,Rat.cast_max,Rat.cast_sub] using GBLinnikWeilSaturatedTrial.trial_fast_spec (p_nonneg k i hX)
+  · intro i _
+    simpa only [trialFast,q,Rat.cast_add] using GBLinnikWeilSaturatedTrial.trial_fast_spec (q_nonneg k i)
+  · intro i _
+    simp [d]
+
+theorem row_spec {t : ℝ} {k : ℕ}
+    (ht : t ∈ Icc (x k:ℝ) (x (k+1):ℝ)) (hk : rowOK k) :
+    G (U:ℝ) t ≤ (14/100:ℝ)*W t + (11/10:ℝ)*conv (U:ℝ) t := by
+  obtain ⟨hW,hp,hc,hconv,hcheck⟩ := hk
+  have hG := checked_upper (by norm_num [U]) hp hc
+  have ha : 0 ≤ (x k:ℝ) := by exact_mod_cast x_nonneg k
+  have hw : (wLo k:ℝ) ≤ W t := by
+    by_cases hb : x (k+1)*V ≤ 3*piLo
+    · have hwb := wMin_spec (hW hb).1 (hW hb).2.1 (hW hb).2.2
+      have he : ((x (k+1)*V:ℚ):ℝ)/(V:ℝ) = (x (k+1):ℝ) := by
+        rw [Rat.cast_mul]
+        exact mul_div_cancel_right₀ _ (by norm_num [V])
+      rw [he] at hwb
+      have hb' : (x (k+1):ℝ) ≤ 3*Real.pi/(V:ℝ) := by
+        apply (le_div_iff₀ (by norm_num [V])).2
+        have h := (Rat.cast_le (K:=ℝ)).mpr hb
+        push_cast at h
+        linarith only [h,piL]
+      have hh := (Rat.cast_le (K:=ℝ)).mpr (down_le (wMin (x (k+1)*V)))
+      exact lower_w_at_right_endpoint ha ht hb' (by simpa only [W,wLo,hb,ite_true] using hh.trans hwb)
+    · simpa only [W,wLo,hb,ite_false,Rat.cast_zero] using nonneg_hat t
+  have hcheck' := (Rat.cast_le (K:=ℝ)).mpr hcheck
+  push_cast at hcheck'
+  exact cell_majorant (by norm_num [U]) ha ht (by norm_num) (by norm_num) hG
+    (conv_spec ht hconv) hw hcheck'
+
+#print axioms row_spec
+end GBLinnikWeilSaturatedRow

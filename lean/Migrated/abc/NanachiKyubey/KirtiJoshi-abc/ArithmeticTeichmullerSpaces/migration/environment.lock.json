@@ -1,0 +1,24 @@
+{
+  "source_base": "0477a914ff7f05e7bc66fbff0e00bba41e232cbf",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": {
+    "path": "../../mathlib4-0df444a",
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "formal_schemes": {
+    "revision": "51aa935079537bf4dc580751a6e70727fb23ca93",
+    "patch": "patches/formal-schemes-lean433.patch"
+  },
+  "tools_directory": "/home/admin-wsl/Coq/lean-tools-4.33.1",
+  "comparator_sandbox": {
+    "available": false,
+    "reason": "The WSL 1 kernel does not provide Landlock."
+  },
+  "lean_toolchain_directory": "/root/.elan/toolchains/leanprover--lean4---v4.33.1",
+  "tate_curves_theta": {
+    "revision": "ca6c2279d3cea0690cdb01328e727118d5485d68",
+    "patch": "patches/tate-curves-theta-lean433.patch",
+    "patch_sha256": "1aacf6097a90d42683b8b6bf31583462b01ce49f676ee4c0820a851ca6ba7bf0",
+    "compatibility": "Proof-only final identity application; theorem statements unchanged."
+  }
+}

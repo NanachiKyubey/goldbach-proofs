@@ -1,0 +1,6 @@
+import GBLinnikMajorAnalyticCompactPrimorialBlocksBase
+namespace GBLinnikMajorAnalyticCompactGeometryPull
+set_option maxRecDepth 50000
+set_option maxHeartbeats 0
+theorem quarter4 : primeBlock 1280 1344 = 14186054629682802102290494741817 := by decide +kernel
+end GBLinnikMajorAnalyticCompactGeometryPull

@@ -1,0 +1,9 @@
+import GBLinnikHighQ4WideS1_128
+namespace GBLinnikHighQ4
+open GBLinnikDir6
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+def Win1_128_4caps : List Nat := [847256087464437542334444680653534861365098,1751283063952627097268367859438294054538914,3619912155266470647968706662921604969336892,7482379792036288605798770286513388951737034]
+theorem Win1_128_4 : pairedCheck 11 W1 (w2 W1) (w3 W1)
+    (pairedBody (w3 W1) wide1_128 4) Win1_128_4caps = true := by decide +kernel
+end GBLinnikHighQ4

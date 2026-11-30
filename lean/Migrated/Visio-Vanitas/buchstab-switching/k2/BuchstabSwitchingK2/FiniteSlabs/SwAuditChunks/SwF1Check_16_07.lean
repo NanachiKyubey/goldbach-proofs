@@ -1,0 +1,20 @@
+import BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks.SwF1CheckCore
+import BuchstabSwitchingK2.FiniteSlabs.Certs.Chunk16
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+
+namespace BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks
+open BuchstabSwitchingK2.FiniteSlabs
+
+private theorem c_28 : checkCellF1Slice inv128Val 16 4 2 ((chunk16.certs.drop 28).take 1) = true := by decide +kernel
+private theorem c_29 : checkCellF1Slice inv128Val 16 4 2 ((chunk16.certs.drop 29).take 1) = true := by decide +kernel
+private theorem c_30 : checkCellF1Slice inv128Val 16 4 2 ((chunk16.certs.drop 30).take 1) = true := by decide +kernel
+private theorem c_31 : checkCellF1Slice inv128Val 16 4 2 ((chunk16.certs.drop 31).take 1) = true := by decide +kernel
+
+theorem swF1Check_16_07_ok : ∀ c ∈ (chunk16.certs.drop 28).take 4, CellSmoothedF1Valid inv128Val 16 c :=
+  (list_take_mem_split 28 1 3 (checkCellF1Slice_mem_valid (Nat.zero_lt_succ 3) (Nat.zero_lt_succ 1) ⟨32, rfl⟩ ⟨64, rfl⟩ c_28) (list_take_mem_split 29 1 2 (checkCellF1Slice_mem_valid (Nat.zero_lt_succ 3) (Nat.zero_lt_succ 1) ⟨32, rfl⟩ ⟨64, rfl⟩ c_29) (list_take_mem_split 30 1 1 (checkCellF1Slice_mem_valid (Nat.zero_lt_succ 3) (Nat.zero_lt_succ 1) ⟨32, rfl⟩ ⟨64, rfl⟩ c_30) (checkCellF1Slice_mem_valid (Nat.zero_lt_succ 3) (Nat.zero_lt_succ 1) ⟨32, rfl⟩ ⟨64, rfl⟩ c_31))))
+
+end BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks

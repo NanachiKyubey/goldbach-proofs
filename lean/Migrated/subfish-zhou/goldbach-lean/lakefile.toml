@@ -1,0 +1,30 @@
+name = "goldbach"
+version = "1.0.0"
+keywords = ["mathematics", "number-theory", "chen-theorem"]
+defaultTargets = ["Goldbach", "MathlibNt", "AnalyticNumberTheory", "PrimeNumberTheoremAnd"]
+
+[[require]]
+name = "LeanArchitect"
+git = "https://github.com/hanwenzhu/LeanArchitect.git"
+rev = "c948bae1767330bb4cf09071f47752a10311d7d2"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+globs = ["PrimeNumberTheoremAnd.+"]
+
+[[lean_lib]]
+name = "AnalyticNumberTheory"
+globs = ["AnalyticNumberTheory", "AnalyticNumberTheory.+"]
+
+[[lean_lib]]
+name = "MathlibNt"
+globs = ["MathlibNt", "MathlibNt.+"]
+
+[[lean_lib]]
+name = "Goldbach"
+globs = ["Goldbach", "Goldbach.+"]

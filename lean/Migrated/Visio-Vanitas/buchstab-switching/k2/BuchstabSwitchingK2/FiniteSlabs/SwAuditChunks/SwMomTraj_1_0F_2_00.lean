@@ -1,0 +1,13 @@
+import BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks.SwMomTrajData_1_0F_2
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option Elab.async false
+
+namespace BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks
+
+theorem momInit_1_0F_2 :
+    mInitRows 1 0 false 2 1813 = some (mUnpackL mq1_0F_2k0r0, mUnpackL mq1_0F_2k0r1, mUnpackL mq1_0F_2k0r2, mUnpackL mq1_0F_2k0r3) := by
+  decide +kernel
+
+end BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks

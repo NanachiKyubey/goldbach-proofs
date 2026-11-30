@@ -1,0 +1,21 @@
+{
+  "sha256": "f7395d97ce50e35cc258bde2fd26be27fd5e9f1b28c65f2a3464d70417fb54af",
+  "bytes": 5665725784,
+  "theorem_records": 151053,
+  "targets": [
+    "BuchstabSwitchingK2.all_even_one_plus_two_pure_grh"
+  ],
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  }
+}

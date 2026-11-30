@@ -1,0 +1,649 @@
+import base64
+import hashlib
+import hmac
+import http.client
+import importlib.util
+import io
+import json
+import os
+import sqlite3
+import subprocess
+import tempfile
+import time
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from threading import Barrier, BoundedSemaphore, Thread
+from unittest.mock import MagicMock, patch
+
+import event_jobs
+import jenkins_dispatch
+import merge_proofs
+from formal_proof import judge
+from prepare_proof import ProofRefused
+from verify_proof import ProofRejected
+
+_WEBHOOK_SPEC = importlib.util.spec_from_file_location(
+    "receive_webhook_mod",
+    Path(__file__).resolve().with_name("receive-webhook.py"),
+)
+receive_webhook = importlib.util.module_from_spec(_WEBHOOK_SPEC)
+_WEBHOOK_SPEC.loader.exec_module(receive_webhook)
+
+SECRET = b"desk-secret-32-bytes-minimum-key!!"
+
+
+def make_upload_ticket(secret, payload):
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    enc = base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+    sig = hmac.new(secret, enc.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"{enc}.{sig}"
+
+
+class PrivateSubmissionPipelineTests(unittest.TestCase):
+    def test_concurrent_upload_retries_accept_long_tickets_and_enqueue_once(self):
+        from deploy.desk import sign_upload_ticket
+
+        lean_bytes = b"import Mathlib\ntheorem Conjectures.Goldbach.Demo : True := trivial\n"
+        ticket_data = {
+            "v": 1,
+            "submission_id": "b" * 40,
+            "source_sha256": hashlib.sha256(lean_bytes).hexdigest(),
+            "statement": "∀ n : ℕ, " * 900 + "True",
+            "expires_at": int(time.time()) + 600,
+        }
+        tickets = (make_upload_ticket(SECRET, ticket_data), sign_upload_ticket(SECRET, ticket_data))
+        self.assertGreater(len(tickets[0]), 4096)
+        self.assertLess(len(tickets[1]), 4096)
+        bundle = receive_webhook.pack_submission_bundle(lean_bytes)
+        with tempfile.TemporaryDirectory() as folder:
+            server = ThreadingHTTPServer(("127.0.0.1", 0), receive_webhook.Receiver)
+            server.desk_secret = SECRET
+            server.submissions_dir = Path(folder) / "submissions"
+            server.database = str(Path(folder) / "queue.sqlite3")
+            with sqlite3.connect(server.database) as db:
+                event_jobs.initialize(db)
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            destination = server.submissions_dir / ticket_data["submission_id"]
+            barrier = Barrier(2, timeout=10)
+            rename = Path.rename
+
+            def concurrent_rename(stage, target):
+                if target == destination:
+                    # Both requests have observed that the destination is absent.
+                    barrier.wait()
+                return rename(stage, target)
+
+            def upload(ticket):
+                conn = http.client.HTTPConnection(*server.server_address, timeout=15)
+                try:
+                    conn.request("PUT", "/submissions/upload", bundle,
+                                 {"X-Goldbach-Upload-Ticket": ticket})
+                    response = conn.getresponse()
+                    return response.status, json.loads(response.read())
+                finally:
+                    conn.close()
+
+            try:
+                with patch.object(Path, "rename", concurrent_rename):
+                    with ThreadPoolExecutor(max_workers=2) as pool:
+                        responses = list(pool.map(upload, tickets))
+                for status, body in responses:
+                    self.assertEqual(status, 202)
+                    self.assertTrue(body["accepted"])
+                    self.assertEqual(body["submission_id"], ticket_data["submission_id"])
+                self.assertEqual((destination / "proof.lean").read_bytes(), lean_bytes)
+                self.assertEqual(json.loads((destination / "ticket.json").read_text(encoding="utf-8")), ticket_data)
+                self.assertEqual(list(server.submissions_dir.glob(".stage-*")), [])
+                with sqlite3.connect(server.database) as db:
+                    jobs = db.execute("SELECT kind, sha, trigger FROM ci_jobs").fetchall()
+                self.assertEqual(jobs, [("authoritative", "b" * 40, "bundle:slow:" + "b" * 40)])
+            finally:
+                server.shutdown()
+                worker.join()
+                server.server_close()
+
+    def test_streaming_bundle_pack_and_unpack_validates_hashes_and_magic(self):
+        lean_bytes = b"import Mathlib\ntheorem Conjectures.Goldbach.Demo : True := trivial\n"
+        kproof_bytes = b"KPRF\x01\x00\x01\x02\x03" * 2048
+        now = int(time.time())
+        ticket_data = {
+            "v": 1,
+            "problem": "goldbach",
+            "gap": "L-goldbach-demo",
+            "kind": "prove",
+            "module": "Conjectures.Goldbach.Demo",
+            "file": "lean/Conjectures/Goldbach/Demo.lean",
+            "statement": "True",
+            "statement_sha256": hashlib.sha256(b"True").hexdigest(),
+            "imports": [],
+            "handle": "alice",
+            "github_uid": 12345,
+            "submission_id": "a" * 40,
+            "source_sha256": hashlib.sha256(lean_bytes).hexdigest(),
+            "kproof_sha256": hashlib.sha256(kproof_bytes).hexdigest(),
+            "throttled": False,
+            "expires_at": now + 600,
+        }
+        signed = make_upload_ticket(SECRET, ticket_data)
+        verified = receive_webhook.verify_upload_ticket(SECRET, signed, now)
+        self.assertEqual(verified["submission_id"], "a" * 40)
+
+        from deploy.desk import sign_upload_ticket, verify_upload_ticket
+        long_ticket = dict(ticket_data, statement="∀ n : ℕ, " * 900 + "True")
+        legacy = make_upload_ticket(SECRET, long_ticket)
+        self.assertGreater(len(legacy), 4096)
+        compact = sign_upload_ticket(SECRET, long_ticket)
+        self.assertLess(len(compact), 4096)
+        for verify in (verify_upload_ticket, receive_webhook.verify_upload_ticket):
+            for ticket in (legacy, compact):
+                self.assertEqual(verify(SECRET, ticket, now), long_ticket)
+                self.assertIsNone(verify(SECRET, ticket, now + 601))
+                self.assertIsNone(verify(b"wrong-key", ticket, now))
+
+        compressed = receive_webhook.pack_submission_bundle(lean_bytes, kproof_bytes)
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder)
+            receive_webhook.stream_unpack_bundle(
+                io.BytesIO(compressed), len(compressed), verified, dest,
+            )
+            self.assertEqual((dest / "proof.lean").read_bytes(), lean_bytes)
+            self.assertEqual((dest / "proof.kproof").read_bytes(), kproof_bytes)
+
+            # Also verify HTTP/1.1 Transfer-Encoding: chunked streaming (used by nginx HTTP/2 -> HTTP/1.1 unbuffered proxy)
+            chunked_wire = bytearray()
+            for idx in range(0, len(compressed), 37):
+                piece = compressed[idx:idx + 37]
+                chunked_wire.extend(f"{len(piece):x}\r\n".encode("ascii"))
+                chunked_wire.extend(piece)
+                chunked_wire.extend(b"\r\n")
+            chunked_wire.extend(b"0\r\n\r\n")
+            dest_chunked = dest / "chunked"
+            dest_chunked.mkdir()
+            reader = receive_webhook._ChunkedBodyReader(io.BytesIO(bytes(chunked_wire)), max_bytes=len(compressed) + 16)
+            receive_webhook.stream_unpack_bundle(reader, None, verified, dest_chunked)
+            self.assertEqual((dest_chunked / "proof.lean").read_bytes(), lean_bytes)
+            self.assertEqual((dest_chunked / "proof.kproof").read_bytes(), kproof_bytes)
+
+            with self.assertRaises(receive_webhook.BundleError) as over_ctx:
+                small_reader = receive_webhook._ChunkedBodyReader(io.BytesIO(bytes(chunked_wire)), max_bytes=10)
+                receive_webhook.stream_unpack_bundle(small_reader, None, verified, dest_chunked)
+            self.assertEqual(over_ctx.exception.status, 413)
+
+            bad_ticket = {**verified, "source_sha256": "0" * 64}
+            with self.assertRaises(receive_webhook.BundleError) as ctx:
+                receive_webhook.stream_unpack_bundle(
+                    io.BytesIO(compressed), len(compressed), bad_ticket, dest,
+                )
+            self.assertEqual(ctx.exception.status, 422)
+
+            bad_kp = b"XXXX\x0112345"
+            bad_compressed = receive_webhook.pack_submission_bundle(lean_bytes, bad_kp)
+            bad_kp_ticket = {**verified, "kproof_sha256": hashlib.sha256(bad_kp).hexdigest()}
+            with self.assertRaises(receive_webhook.BundleError) as ctx2:
+                receive_webhook.stream_unpack_bundle(
+                    io.BytesIO(bad_compressed), len(bad_compressed), bad_kp_ticket, dest,
+                )
+            self.assertEqual(ctx2.exception.code, "invalid_kproof_magic")
+
+    def test_fast_track_priority_and_adaptive_slow_cap_in_jenkins_dispatch(self):
+        # Slow jobs fill every slot the fast lane is not using, up to the runner's slow limit.
+        expected_caps = {0: 9, 1: 9, 2: 9, 3: 9, 4: 9, 5: 8, 6: 7, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1, 13: 0}
+        for fast_n, cap in expected_caps.items():
+            self.assertEqual(jenkins_dispatch.slow_authoritative_cap(fast_n), cap)
+        # Fast jobs keep their reserved slots and only borrow slow slots that are idle.
+        for slow_n, cap in {0: 13, 4: 9, 9: 4, 10: 4, 13: 4}.items():
+            self.assertEqual(jenkins_dispatch.fast_authoritative_cap(slow_n), cap)
+        # Without the backlog override, pull request checks use the ordinary slow cap.
+        self.assertEqual(jenkins_dispatch.pr_backlog_cap(2, 0), 9)
+        self.assertEqual(jenkins_dispatch.pr_backlog_cap(6, 0), 7)
+
+        # Case 1: 2 fast + 2 private_slow + 6 legacy_pr -> all ten run (2 fast, 8 slow within the slow limit)
+        db = sqlite3.connect(":memory:")
+        event_jobs.initialize(db)
+        jenkins_dispatch.initialize(db)
+        with db:
+            for idx in range(1, 7):
+                db.execute(
+                    "INSERT INTO ci_jobs VALUES (?, 'authoritative', ?, ?, ?, ?)",
+                    (idx, f"{idx:040x}", 4000 + idx, str(9000 + idx), f"pr:{idx}"),
+                )
+            for idx in (7, 8):
+                sub = f"{idx:040x}"
+                db.execute(
+                    "INSERT INTO ci_jobs VALUES (?, 'authoritative', ?, 0, ?, ?)",
+                    (idx, sub, f"bundle:slow:{sub}", f"upload:{idx}"),
+                )
+            for idx in (9, 10):
+                sub = f"{idx:040x}"
+                db.execute(
+                    "INSERT INTO ci_jobs VALUES (?, 'authoritative', ?, 0, ?, ?)",
+                    (idx, sub, f"bundle:fast:{sub}", f"upload:{idx}"),
+                )
+
+        enqueued_order = []
+        client = MagicMock()
+        client.enqueue.side_effect = lambda name, params: (enqueued_order.append(params["CI_JOB_ID"]) or (100 + params["CI_JOB_ID"]))
+
+        jenkins_dispatch.dispatch(db, client, {
+            "authoritative": "goldbach-formal-isolated",
+            "authoritative-pr": "goldbach-formal-isolated",
+        })
+        self.assertEqual(enqueued_order, [9, 10, 7, 8, 1, 2, 3, 4, 5, 6])
+
+        # Case 2: Under heavy Fast-Track load (6 fast inflight), the slow pool keeps the 7 free slots
+        db2 = sqlite3.connect(":memory:")
+        event_jobs.initialize(db2)
+        jenkins_dispatch.initialize(db2)
+        with db2:
+            for idx in range(1, 7):
+                sub = f"{idx:040x}"
+                db2.execute(
+                    "INSERT INTO ci_jobs VALUES (?, 'authoritative', ?, 0, ?, ?)",
+                    (idx, sub, f"bundle:fast:{sub}", f"upload:{idx}"),
+                )
+                db2.execute(
+                    "INSERT INTO jenkins_dispatches VALUES (?, 'goldbach-formal-isolated', ?, ?, NULL)",
+                    (idx, 200 + idx, 300 + idx),
+                )
+            for idx in range(11, 15):
+                db2.execute(
+                    "INSERT INTO ci_jobs VALUES (?, 'authoritative', ?, ?, ?, ?)",
+                    (idx, f"{idx:040x}", 5000 + idx, str(9000 + idx), f"pr:{idx}"),
+                )
+        enqueued_heavy = []
+        client2 = MagicMock()
+        client2.enqueue.side_effect = lambda name, params: (enqueued_heavy.append(params["CI_JOB_ID"]) or (500 + params["CI_JOB_ID"]))
+        jenkins_dispatch.dispatch(db2, client2, {
+            "authoritative": "goldbach-formal-isolated",
+            "authoritative-pr": "goldbach-formal-isolated",
+        })
+        self.assertEqual(enqueued_heavy, [11, 12, 13, 14])
+
+    def test_pull_request_backlog_slots_only_widen_pull_request_checks(self):
+        import importlib
+        previous = os.environ.get("GOLDBACH_PR_BACKLOG_SLOTS")
+        os.environ["GOLDBACH_PR_BACKLOG_SLOTS"] = "2"
+        try:
+            widened = importlib.reload(jenkins_dispatch)
+            # Private bundles stay at the ordinary slow cap; pull requests get the two extra slots.
+            self.assertEqual(widened.slow_authoritative_cap(0), 9)
+            self.assertEqual(widened.pr_backlog_cap(0, 0), 11)
+            self.assertEqual(widened.pr_backlog_cap(6, 0), 9)
+        finally:
+            if previous is None:
+                os.environ.pop("GOLDBACH_PR_BACKLOG_SLOTS", None)
+            else:
+                os.environ["GOLDBACH_PR_BACKLOG_SLOTS"] = previous
+            importlib.reload(jenkins_dispatch)
+
+    def test_two_stage_formal_judge_kproof_short_circuit_and_moderation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            submissions = root / "submissions"
+            db = sqlite3.connect(":memory:")
+            event_jobs.initialize(db)
+
+            def setup_bundle(job_id, sub_id, *, with_kproof=True):
+                bdir = submissions / sub_id
+                bdir.mkdir(parents=True, exist_ok=True)
+                lean_src = b"import Mathlib\ntheorem Conjectures.Goldbach.Demo : True := trivial\n"
+                (bdir / "proof.lean").write_bytes(lean_src)
+                kp_sha = None
+                if with_kproof:
+                    kp = b"KPRF\x01demo"
+                    (bdir / "proof.kproof").write_bytes(kp)
+                    kp_sha = hashlib.sha256(kp).hexdigest()
+                ticket = {
+                    "v": 1,
+                    "problem": "goldbach",
+                    "gap": "L-goldbach-demo",
+                    "kind": "prove",
+                    "module": "Conjectures.Goldbach.Demo",
+                    "file": "lean/Conjectures/Goldbach/Demo.lean",
+                    "statement": "True",
+                    "statement_sha256": hashlib.sha256(b"True").hexdigest(),
+                    "imports": [],
+                    "handle": "alice",
+                    "github_uid": 555,
+                    "submission_id": sub_id,
+                    "source_sha256": hashlib.sha256(lean_src).hexdigest(),
+                    "kproof_sha256": kp_sha,
+                    "throttled": False,
+                    "expires_at": int(time.time()) + 600,
+                }
+                (bdir / "ticket.json").write_text(json.dumps(ticket), encoding="utf-8")
+                with db:
+                    db.execute(
+                        "INSERT INTO ci_jobs VALUES (?, 'authoritative', ?, 0, ?, ?)",
+                        (job_id, sub_id, f"bundle:fast:{sub_id}", f"upload:{sub_id}"),
+                    )
+                return bdir
+
+            def fake_prepare(bundle_dir, base, work):
+                (work / "gap.id").write_text("L-goldbach-demo\n")
+                (work / "statement.txt").write_text("True")
+                (work / "task.kind").write_text("prove")
+                (work / "pr.module").write_text("Conjectures.Goldbach.Demo\n")
+                (work / "proof.lean").write_bytes((bundle_dir / "proof.lean").read_bytes())
+                if (bundle_dir / "proof.kproof").is_file():
+                    (work / "proof.kproof").write_bytes((bundle_dir / "proof.kproof").read_bytes())
+                return "lean/Conjectures/Goldbach/Demo.lean"
+
+            # Case 1: Stage-1 KProof tamper (sorryAx) -> instant permanent ban, 0 Stage-2 verify() calls!
+            sub1 = "1" * 40
+            setup_bundle(1, sub1)
+            kp_worker = MagicMock()
+            kp_worker.verify_kproof.side_effect = ProofRejected("REJECTED (sorry): theorem uses sorryAx")
+            work1 = root / "w1"
+            work1.mkdir()
+            with patch("formal_proof.precheck"), \
+                 patch("formal_proof.prepare_bundle", side_effect=fake_prepare), \
+                 patch("formal_proof.authorize"), \
+                 patch("formal_proof.report_moderation") as rep_mod, \
+                 patch("formal_proof.verify") as stage2_verify:
+                run1 = judge(
+                    db, None, 1, work1, root, root, root,
+                    desk_url="https://desk.example", secret=SECRET,
+                    submissions_dir=submissions, kproof_worker=kp_worker,
+                    slow_slots=BoundedSemaphore(2),
+                )
+            stage2_verify.assert_not_called()
+            rep_mod.assert_called_once()
+            self.assertEqual(rep_mod.call_args.kwargs["kind"], "tamper")
+            payload1 = json.loads(db.execute("SELECT payload FROM desk_outbox WHERE run=?", (run1,)).fetchone()[0])
+            self.assertEqual(payload1["verdict"], "REJECTED")
+
+            # Case 1b: Stage-1 KProof redeclares -> ordinary rejection diagnostic, NO permanent ban!
+            sub1b = "b" * 40
+            setup_bundle(11, sub1b)
+            kp_worker1b = MagicMock()
+            kp_worker1b.verify_kproof.side_effect = ProofRejected(
+                "REJECTED (redeclares): Conjectures.Goldbach.Demo redeclares Foo.congr_simp already provided by another module"
+            )
+            work1b = root / "w1b"
+            work1b.mkdir()
+            with patch("formal_proof.precheck"), \
+                 patch("formal_proof.prepare_bundle", side_effect=fake_prepare), \
+                 patch("formal_proof.authorize"), \
+                 patch("formal_proof.report_moderation") as rep_mod1b, \
+                 patch("formal_proof.report_diagnostic") as rep_diag1b, \
+                 patch("formal_proof.verify") as stage2_verify1b:
+                run1b = judge(
+                    db, None, 11, work1b, root, root, root,
+                    desk_url="https://desk.example", secret=SECRET,
+                    submissions_dir=submissions, kproof_worker=kp_worker1b,
+                    slow_slots=BoundedSemaphore(2),
+                )
+            stage2_verify1b.assert_not_called()
+            rep_mod1b.assert_not_called()
+            rep_diag1b.assert_called_once()
+            payload1b = json.loads(db.execute("SELECT payload FROM desk_outbox WHERE run=?", (run1b,)).fetchone()[0])
+            self.assertEqual(payload1b["verdict"], "REJECTED")
+
+            # Case 2: Stage-1 KProof passes -> Stage-2 hits 124 timeout -> stage2_resource_limit strike!
+            sub2 = "2" * 40
+            bdir2 = setup_bundle(2, sub2)
+            kp_worker2 = MagicMock()
+            kp_worker2.verify_kproof.return_value = {"rests_on": [], "defs": []}
+            work2 = root / "w2"
+            work2.mkdir()
+            with patch("formal_proof.precheck"), \
+                 patch("formal_proof.prepare_bundle", side_effect=fake_prepare), \
+                 patch("formal_proof.authorize"), \
+                 patch("formal_proof.report_kernel_verified", return_value={"throttled": False}) as rep_kv, \
+                 patch("formal_proof.report_moderation", return_value={"strikes": 1, "action": "warn"}) as rep_mod2, \
+                 patch("formal_proof.report_diagnostic"), \
+                 patch("formal_proof.verify", side_effect=ProofRejected("REJECTED (timeout): Lean compilation exceeded the 30-minute time limit")):
+                judge(
+                    db, None, 2, work2, root, root, root,
+                    desk_url="https://desk.example", secret=SECRET,
+                    submissions_dir=submissions, kproof_worker=kp_worker2,
+                    slow_slots=BoundedSemaphore(2),
+                )
+            rep_kv.assert_called_once()
+            rep_mod2.assert_called_once()
+            self.assertEqual(rep_mod2.call_args.kwargs["kind"], "stage2_resource_limit")
+            self.assertFalse(bdir2.exists())
+
+            # Case 3: Stage-1 passes + Stage-2 ACCEPTED -> kproof deleted, proof.lean preserved for merge_proofs!
+            sub3 = "3" * 40
+            bdir3 = setup_bundle(3, sub3)
+            work3 = root / "w3"
+            work3.mkdir()
+            accepted_manifest = {
+                "rests_on": [{"module": "Conjectures.Goldbach.Demo", "sha256": "f" * 64}],
+                "defs": [],
+            }
+            with patch("formal_proof.precheck"), \
+                 patch("formal_proof.prepare_bundle", side_effect=fake_prepare), \
+                 patch("formal_proof.authorize"), \
+                 patch("formal_proof.report_kernel_verified", return_value={"throttled": False}), \
+                 patch("formal_proof.report_diagnostic"), \
+                 patch("formal_proof.verify", return_value=accepted_manifest):
+                judge(
+                    db, None, 3, work3, root, root, root,
+                    desk_url="https://desk.example", secret=SECRET,
+                    submissions_dir=submissions, kproof_worker=kp_worker2,
+                    slow_slots=BoundedSemaphore(2),
+                )
+            self.assertFalse((bdir3 / "proof.kproof").exists())
+            self.assertTrue((bdir3 / "proof.lean").is_file())
+
+            # Case 4: Throttled actor uses dedicated throttled_slots instead of borrowed slow_slots!
+            sub4 = "4" * 40
+            bdir4 = setup_bundle(4, sub4)
+            work4 = root / "w4"
+            work4.mkdir()
+            entered = []
+
+            class TrackedSlot:
+                def __init__(self, label):
+                    self.label = label
+                def __enter__(self):
+                    entered.append(self.label)
+                def __exit__(self, *exc):
+                    return False
+
+            with patch("formal_proof.precheck"), \
+                 patch("formal_proof.prepare_bundle", side_effect=fake_prepare), \
+                 patch("formal_proof.authorize"), \
+                 patch("formal_proof.report_kernel_verified", return_value={"throttled": True}), \
+                 patch("formal_proof.report_diagnostic"), \
+                 patch("formal_proof.verify", return_value=accepted_manifest):
+                judge(
+                    db, None, 4, work4, root, root, root,
+                    desk_url="https://desk.example", secret=SECRET,
+                    submissions_dir=submissions, kproof_worker=kp_worker2,
+                    slow_slots=TrackedSlot("slow"),
+                    throttled_slots=TrackedSlot("throttled"),
+                )
+            self.assertEqual(entered, ["throttled"])
+
+    def test_merge_private_commits_directly_to_main_reports_published_and_cleans_bundle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            store = root / "store"
+            base = store / "init-base"
+            (base / "lean").mkdir(parents=True)
+            (base / "research").mkdir(parents=True)
+            store.mkdir(exist_ok=True)
+            (store / "current").symlink_to(base)
+
+            for name in merge_proofs.TRUST_FILES:
+                data = f"pinned-{name}\n".encode()
+                (base / "lean" / name).write_bytes(data)
+
+            (base / "research/gaps.json").write_text(json.dumps({"gaps": [{
+                "id": "L-goldbach-demo",
+                "module": "Conjectures.Goldbach.Demo",
+                "file": "lean/Conjectures/Goldbach/Demo.lean",
+                "statement": "True",
+            }]}))
+            (base / "research/problems.json").write_text("{}")
+
+            sub_id = "d" * 40
+            submissions = root / "submissions"
+            bdir = submissions / sub_id
+            bdir.mkdir(parents=True)
+            proof_content = b"import Mathlib\ntheorem Conjectures.Goldbach.Demo : True := trivial\n"
+            proof_sha256 = hashlib.sha256(proof_content).hexdigest()
+            (bdir / "proof.lean").write_bytes(proof_content)
+            (bdir / "ticket.json").write_text(json.dumps({
+                "handle": "alice", "github_uid": 88888, "submission_id": sub_id,
+            }))
+
+            db = sqlite3.connect(":memory:")
+            event_jobs.initialize(db)
+            jenkins_dispatch.initialize(db)
+            db.execute("CREATE TABLE desk_outbox (run INTEGER, attempt INTEGER, payload TEXT, delivered INTEGER)")
+            record = {
+                "lemma_id": "L-goldbach-demo",
+                "kind": "prove",
+                "module": "Conjectures.Goldbach.Demo",
+                "head_sha": sub_id,
+                "verdict": "ACCEPTED",
+                "run_id": 9001,
+                "run_attempt": 1,
+                "manifest": {
+                    "rests_on": [{"module": "Conjectures.Goldbach.Demo", "sha256": proof_sha256}],
+                    "defs": [],
+                },
+            }
+            with db:
+                db.execute("INSERT INTO ci_jobs VALUES (10, 'authoritative', ?, 0, ?, 'upload')", (sub_id, f"bundle:fast:{sub_id}"))
+                db.execute("INSERT INTO desk_runs VALUES (10, 9001)")
+                db.execute("INSERT INTO desk_outbox VALUES (9001, 1, ?, 1)", (json.dumps(record),))
+                db.execute("INSERT INTO jenkins_dispatches VALUES (10, 'goldbach-formal-isolated', 1, 1, 'SUCCESS')")
+
+            remote = root / "remote.git"
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", remote], check=True)
+
+            def git(*args):
+                return subprocess.check_output(["git", "--git-dir", remote, "--work-tree", base,
+                                                "-c", "user.name=Fixture", "-c", "user.email=test@example.org", *args])
+
+            git("add", "lean", "research")
+            git("commit", "-qm", "baseline")
+            path = "lean/Conjectures/Goldbach/Demo.lean"
+            checks = {}
+
+            def fake_api(method, uri, body=None):
+                if method == "GET" and "/check-runs?" in uri:
+                    return {"check_runs": list(checks.values())}
+                if method == "POST" and uri.endswith("/check-runs"):
+                    checks[body["external_id"]] = {**body, "id": 777001, "app": {"id": merge_proofs.APP_ID}}
+                    return {"id": 777001}
+                if method == "GET" and uri.endswith("/git/ref/heads/main"):
+                    return {"object": {"sha": git("rev-parse", "main").decode().strip()}}
+                if method == "GET" and "/commits?sha=" in uri:
+                    return [{"sha": git("log", "-1", "--format=%H", "main", "--", path).decode().strip()}]
+                if method == "GET" and "/contents/" in uri:
+                    return {"type": "file", "path": path, "sha": git("rev-parse", "main:" + path).decode().strip()}
+                raise AssertionError(f"Unexpected GitHub API call: {method} {uri}")
+
+            app = MagicMock()
+            app.request.side_effect = fake_api
+            app.permissions = {"checks": "write"}
+            with patch.object(merge_proofs.ProofGit, "url", remote.as_uri()), patch(
+                    "merge_proofs.report_published", side_effect=[TimeoutError("Desk unavailable"), None]) as receipts:
+                def publish():
+                    merge_proofs.drain(db, app, store, 1, submissions_dir=submissions,
+                                       desk_url="https://desk.example", desk_secret=SECRET)
+                with patch("merge_proofs.os.replace", side_effect=OSError("switch interrupted")):
+                    publish()
+                self.assertEqual((store / "current").resolve(), base)
+                self.assertFalse(any(store.glob("*-stage-*")))
+                self.assertEqual(checks, {})
+                receipts.assert_not_called()
+                self.assertTrue(bdir.is_dir())
+                self.assertEqual(db.execute("SELECT state FROM proof_merges").fetchone(), ("retry",))
+                self.assertEqual(db.execute("SELECT count(*) FROM proof_sibling_queue").fetchone(), (0,))
+                committed_sha = git("rev-parse", "main").decode().strip()
+                db.execute("UPDATE proof_merges SET retry_at=0")
+                publish()  # Switch succeeds, but the first Desk receipt times out.
+                active = (store / "current").resolve()
+                self.assertEqual((active / path).read_bytes(), proof_content)
+                self.assertEqual(db.execute("SELECT state FROM proof_merges").fetchone(), ("retry",))
+                self.assertTrue(bdir.is_dir())
+                db.execute("UPDATE proof_merges SET retry_at=0")
+                publish()
+                self.assertEqual((store / "current").resolve(), active)
+            self.assertEqual(git("rev-parse", "main").decode().strip(), committed_sha)
+            self.assertEqual(git("rev-list", "--count", "main").strip(), b"2")
+            self.assertEqual(git("show", "main:" + path), proof_content)
+            self.assertEqual(git("log", "-1", "--format=%an <%ae>", "main").decode().strip(),
+                             "alice <88888+alice@users.noreply.github.com>")
+            self.assertEqual(len(checks), 1)
+            self.assertEqual(receipts.call_count, 2)
+            receipts.assert_called_with(
+                "https://desk.example",
+                SECRET,
+                run_id=9001,
+                gap="L-goldbach-demo",
+                commit_sha=committed_sha,
+                check_id=777001,
+            )
+            self.assertFalse(bdir.exists())  # private bundle cleaned up after main commit!
+            published_base = (store / "current").resolve()
+            self.assertEqual(
+                (published_base / "lean/Conjectures/Goldbach/Demo.lean").read_bytes(),
+                proof_content,
+            )
+
+    def test_prepare_dep_kproofs_handles_cross_device_stage_dir(self):
+        import errno
+        import os
+        import stat
+        import verify_proof
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            work = root / "work"
+            project = root / "project"
+            toolchain = root / "toolchain"
+            req_dir = root / "stage" / "req-1"
+            work.mkdir()
+            req_dir.mkdir(parents=True)
+            mod = "Conjectures.Cuts.Task000000000000000000000001"
+            src = project / "Conjectures/Cuts/Task000000000000000000000001.lean"
+            src.parent.mkdir(parents=True)
+            src.write_bytes(b"import Mathlib\ntheorem t : True := trivial\n")
+            worker = verify_proof.KProofWorker(root / "stage")
+
+            def fake_run(cmd, **kwargs):
+                out_dir = work / "kproof-deps-out"
+                if "-o" in cmd:
+                    art = Path(cmd[cmd.index("-o") + 1]).name
+                    (out_dir / art).write_bytes(b"OLEAN")
+                elif "--export-kproof" in cmd:
+                    kp = Path(cmd[cmd.index("--export-kproof") + 2]).name
+                    (out_dir / kp).write_bytes(b"KPRF\x01dep")
+                return MagicMock(returncode=0)
+
+            real_rename = os.rename
+
+            def cross_device_rename(src_path, dst_path):
+                if str(dst_path).endswith("dep_0.kproof"):
+                    raise OSError(errno.EXDEV, "Invalid cross-device link", str(src_path), str(dst_path))
+                return real_rename(src_path, dst_path)
+
+            with patch.dict(os.environ, {}, clear=False), \
+                 patch.object(verify_proof.os, "chown"), \
+                 patch.object(verify_proof.subprocess, "check_output", return_value=str(project)), \
+                 patch.object(verify_proof.subprocess, "run", side_effect=fake_run), \
+                 patch("shutil.os.rename", side_effect=cross_device_rename):
+                os.environ.pop("GOLDBACH_LEAN_DEP_CACHE", None)
+                staged = worker._prepare_dep_kproofs([mod], work, project, toolchain, root / "own.sh", req_dir)
+
+            self.assertEqual(staged, ["/stage/req-1/dep_0.kproof"])
+            kp_file = req_dir / "dep_0.kproof"
+            self.assertEqual(kp_file.read_bytes(), b"KPRF\x01dep")
+            self.assertEqual(stat.S_IMODE(kp_file.stat().st_mode), 0o644)
+            self.assertFalse((work / "kproof-deps-out" / "dep_0.kproof").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

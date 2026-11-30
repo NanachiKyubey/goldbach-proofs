@@ -1,0 +1,6 @@
+import ArithmeticTeichmullerSpaces.Act1Scene1.IutInitialThetaCanonicalSourceAudit
+
+#check JoshiTeich.Act1Scene1.iutCanonicalBaseSource_tateParameter_eq_link
+#check JoshiTeich.Act1Scene1.iutCanonicalBaseSource_qOrder_eq_link
+
+#check JoshiTeich.Act1Scene1.IutQPilotSource.ofInitialThetaCanonicalTateData

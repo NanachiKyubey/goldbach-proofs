@@ -1,0 +1,16 @@
+import BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks.SwMomTrajData_1_0F_2
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option Elab.async false
+
+namespace BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks
+
+/-- Moment DP bins `143..159`. -/
+theorem momStep_1_0F_2_31 :
+    mMomLoop 1 1812 2 (mkMMasks 1813) 17 143
+      (mUnpackL mq1_0F_2k30r0) (mUnpackL mq1_0F_2k30r1) (mUnpackL mq1_0F_2k30r2) (mUnpackL mq1_0F_2k30r3) =
+      some (mUnpackL mq1_0F_2k31r0, mUnpackL mq1_0F_2k31r1, mUnpackL mq1_0F_2k31r2, mUnpackL mq1_0F_2k31r3) := by
+  decide +kernel
+
+end BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks

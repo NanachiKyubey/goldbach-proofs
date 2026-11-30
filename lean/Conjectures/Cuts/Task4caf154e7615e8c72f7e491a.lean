@@ -1,0 +1,9 @@
+import Mathlib
+
+theorem Conjectures.Cuts.Task4caf154e7615e8c72f7e491a :
+∀ (x1 : Polynomial ℤ),   x1.natDegree = (3 : ℕ) →     ∀ (x3 : ℕ),       (2 : ℕ) ≤ x3 →         ∀ x5 ⊆ Finset.Icc (1 : ℕ) x3,           have x7 : ℕ → ℤ := fun (x7 : ℕ) => Polynomial.eval (↑x7 : ℤ) x1;           have x8 : Finset (Fin (4 : ℕ) → ℕ) := Fintype.piFinset fun (x8 : Fin (4 : ℕ)) => x5;           have x9 : (Fin (4 : ℕ) → ℕ) → ℤ := fun (x9 : Fin (4 : ℕ) → ℕ) => ∑ x10 : Fin (4 : ℕ), x7 (x9 x10);           have x10 : Finset ((Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) := {x10 ∈ x8.product x8 | x9 x10.1 = x9 x10.2 ∧ ∀ (x11 : Fin (4 : ℕ) × Fin (4 : ℕ)), x10.1 x11.1 ≠ x10.2 x11.2};           have x11 : Finset ((Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) := {x11 ∈ x10 | ∀ (x12 x13 : Fin (4 : ℕ) × Fin (4 : ℕ)), x12.1 ≠ x12.2 → x13.1 ≠ x13.2 → x11.1 x12.1 + x11.1 x12.2 ≠ x11.2 x13.1 + x11.2 x13.2 ∧ x11.1 x12.1 ^ (2 : ℕ) + x11.1 x12.2 ^ (2 : ℕ) ≠ x11.2 x13.1 ^ (2 : ℕ) + x11.2 x13.2 ^ (2 : ℕ)};           let x12 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ) → Prop := fun (x12 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) => ∃ (x13 : Fin (4 : ℕ) × Fin (4 : ℕ)), x7 (x12.1 x13.1) = x7 (x12.2 x13.2);           let x13 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ) → Prop := fun (x13 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) => ∃ (x14 : Fin (4 : ℕ) × Fin (4 : ℕ)) (x15 : Fin (4 : ℕ) × Fin (4 : ℕ)), x14.1 ≠ x14.2 ∧ x15.1 ≠ x15.2 ∧ x7 (x13.1 x14.1) + x7 (x13.1 x14.2) = x7 (x13.2 x15.1) + x7 (x13.2 x15.2);           (↑{x14 ∈ x11 | (¬x12 x14 ∧ ¬x13 x14) ∧ ¬(∑ x15 : Fin (4 : ℕ), x14.1 x15 = ∑ x15 : Fin (4 : ℕ), x14.2 x15 ∧ ∑ x15 : Fin (4 : ℕ), x14.1 x15 ^ (2 : ℕ) = ∑ x15 : Fin (4 : ℕ), x14.2 x15 ^ (2 : ℕ))}.card : ℝ) ≤ (↑{x14 ∈ x8.product x8 | x9 x14.1 = x9 x14.2}.card : ℝ) := by
+  intro x1 hx1 x3 hx3 x5 hx5
+  refine Nat.cast_le.mpr (Finset.card_le_card ?_)
+  intro p hp
+  simp only [Finset.mem_filter] at hp ⊢
+  exact ⟨hp.1.1.1, hp.1.1.2.1⟩

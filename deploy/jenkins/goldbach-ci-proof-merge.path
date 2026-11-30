@@ -1,0 +1,6 @@
+[Unit]
+Description=Continue publishing a backlog of verified Goldbach proofs
+PartOf=goldbach-ci-proof-merge.timer
+
+[Path]
+PathExists=%t/goldbach-ci-proof-merge/ready

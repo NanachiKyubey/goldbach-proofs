@@ -1,0 +1,42 @@
+import Mathlib
+
+-- child 1 zh: 子命题①：在参数区间 (0, X/6] 上，平方目标陈素数例外计数 ≤ (1/4)·X^(1−δ)。
+-- child 1 en: Child 1: on the parameter range (0, X/6], the square-target Chen exception count is at most (1/4)*X^(1-delta).
+-- child 2 zh: 子命题②：在参数区间 (X/6, X/3] 上，同一例外计数 ≤ (1/4)·X^(1−δ)。
+-- child 2 en: Child 2: on the parameter range (X/6, X/3], the same exception count is at most (1/4)*X^(1-delta).
+
+theorem Conjectures.Cuts.Cut55d33dedeb03759b54af5b4d
+    (h₁ : ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∃ T : ℕ, ∀ X : ℕ, T ≤ X → (((Finset.Icc 1 (X/6)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card:ℝ) ≤ (1/4)*(X:ℝ)^(1-δ))
+    (h₂ : ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∃ T : ℕ, ∀ X : ℕ, T ≤ X → (((Finset.Icc (X/6 + 1) (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card:ℝ) ≤ (1/4)*(X:ℝ)^(1-δ)) :
+    (∃ (x1 : ℝ), (0 : ℝ) < x1 ∧ x1 < (1 : ℝ) ∧ ∃ (x2 : ℕ), ∀ (x3 : ℕ), x2 ≤ x3 → ↑{x5 ∈ Finset.Icc (1 : ℕ) (x3 / (3 : ℕ)) | ¬∃ x6 ∈ Finset.range ((6 : ℕ) * x5 ^ (2 : ℕ) + (5 : ℕ)), (Nat.Prime x6 ∧ (x6 + (2 : ℕ)).primeFactorsList.length ≤ (2 : ℕ)) ∧ Nat.Prime ((6 : ℕ) * x5 ^ (2 : ℕ) + (4 : ℕ) - x6) ∧ ((6 : ℕ) * x5 ^ (2 : ℕ) + (4 : ℕ) - x6 + (2 : ℕ)).primeFactorsList.length ≤ (2 : ℕ)}.card ≤ (1 / 2 : ℝ) * ↑x3 ^ ((1 : ℝ) - x1)) := by
+  classical
+  obtain ⟨δ₁, hδ₁, hδ₁u, T₁, hT₁⟩ := h₁
+  obtain ⟨δ₂, hδ₂, hδ₂u, T₂, hT₂⟩ := h₂
+  refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, lt_of_le_of_lt (min_le_left δ₁ δ₂) hδ₁u, max (max T₁ T₂) 3, ?_⟩
+  intro X hX
+  have hX3 : 3 ≤ X := le_trans (le_max_right (max T₁ T₂) 3) hX
+  have hX1 : (1:ℝ) ≤ (X:ℝ) := by exact_mod_cast (by omega : 1 ≤ X)
+  have hXt1 : T₁ ≤ X := le_trans (le_trans (le_max_left T₁ T₂) (le_max_left (max T₁ T₂) 3)) hX
+  have hXt2 : T₂ ≤ X := le_trans (le_trans (le_max_right T₁ T₂) (le_max_left (max T₁ T₂) 3)) hX
+  have b1 := hT₁ X hXt1
+  have b2 := hT₂ X hXt2
+  have hunion : Finset.Icc 1 (X/3) = Finset.Icc 1 (X/6) ∪ Finset.Icc (X/6 + 1) (X/3) := by
+    ext n
+    simp only [Finset.mem_Icc, Finset.mem_union]
+    omega
+  have hsplit : (Finset.Icc 1 (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2))) = (Finset.Icc 1 (X/6)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2))) ∪ (Finset.Icc (X/6 + 1) (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2))) := by
+    rw [hunion, Finset.filter_union]
+  have hcard : ((Finset.Icc 1 (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card ≤ ((Finset.Icc 1 (X/6)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card + ((Finset.Icc (X/6 + 1) (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card := by
+    rw [hsplit]
+    exact Finset.card_union_le _ _
+  have hR : (((Finset.Icc 1 (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card : ℝ) ≤ (((Finset.Icc 1 (X/6)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card : ℝ) + (((Finset.Icc (X/6 + 1) (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card : ℝ) := by
+    exact_mod_cast hcard
+  have e1 : (X:ℝ)^(1-δ₁) ≤ (X:ℝ)^(1-min δ₁ δ₂) := Real.rpow_le_rpow_of_exponent_le hX1 (by linarith [min_le_left δ₁ δ₂])
+  have e2 : (X:ℝ)^(1-δ₂) ≤ (X:ℝ)^(1-min δ₁ δ₂) := Real.rpow_le_rpow_of_exponent_le hX1 (by linarith [min_le_right δ₁ δ₂])
+  have c1 : (((Finset.Icc 1 (X/6)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card : ℝ) ≤ (1/4)*(X:ℝ)^(1-min δ₁ δ₂) := by
+    have hle := mul_le_mul_of_nonneg_left e1 (by norm_num : (0:ℝ) ≤ 1/4)
+    linarith [le_trans b1 hle]
+  have c2 : (((Finset.Icc (X/6 + 1) (X/3)).filter (fun t : ℕ => ¬ (∃ p ∈ Finset.range (6*t^2+5), (Nat.Prime p ∧ (p+2).primeFactorsList.length ≤ 2) ∧ (Nat.Prime (6*t^2+4-p) ∧ ((6*t^2+4-p)+2).primeFactorsList.length ≤ 2)))).card : ℝ) ≤ (1/4)*(X:ℝ)^(1-min δ₁ δ₂) := by
+    have hle := mul_le_mul_of_nonneg_left e2 (by norm_num : (0:ℝ) ≤ 1/4)
+    linarith [le_trans b2 hle]
+  linarith [hR, c1, c2]

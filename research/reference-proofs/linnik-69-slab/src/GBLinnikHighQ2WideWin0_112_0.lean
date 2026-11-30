@@ -1,0 +1,9 @@
+import GBLinnikHighQ2WideS0_112
+namespace GBLinnikHighQ2
+open GBLinnikDir6
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+def Win0_112_0caps : List Nat := [8585888357303349061700,13435440358865315831065,21024156222367319657538,32899193045027014119704,51481585954336252808956,80559839110036168799723,126062310853016154253627,197265863815624191164531]
+theorem Win0_112_0 : pairedCheck 11 W0 (w2 W0) (w3 W0)
+    (pairedBody (w3 W0) wide0_112 0) Win0_112_0caps = true := by decide +kernel
+end GBLinnikHighQ2

@@ -5,18 +5,27 @@ on:
     paths:
       - deploy/publish_catalogue.py
       - deploy/test_publish_catalogue.py
+      - research/check-statement-scope.lean
       - research/strong-goldbach.lean
       - research/ROADMAP.md
+      - 'research/problems/**'
+      - research/build_catalogue.py
+      - research/test_route_sources.py
       - research/gaps.json
       - research/problems.json
       - .github/workflows/catalogue.yml
+      - 'tools/migrations/**'
   push:
     branches: [main]
     paths:
       - deploy/publish_catalogue.py
       - deploy/test_publish_catalogue.py
+      - research/check-statement-scope.lean
       - research/strong-goldbach.lean
       - research/ROADMAP.md
+      - 'research/problems/**'
+      - research/build_catalogue.py
+      - research/test_route_sources.py
       - research/gaps.json
       - research/problems.json
       - research/test_catalogue.py
@@ -25,6 +34,7 @@ on:
       - lean/lean-toolchain
       - lean/lake-manifest.json
       - .github/workflows/catalogue.yml
+      - 'tools/migrations/**'
 permissions:
   contents: read
 jobs:
@@ -36,7 +46,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -B -m unittest research.test_catalogue deploy.test_landau deploy.test_publish_catalogue -v
+      - run: python3 -B research/build_catalogue.py
+      - run: python3 -B -m unittest research.test_route_sources research.test_catalogue deploy.test_landau deploy.test_publish_catalogue tools.migrations.test_catalogue_crosswalk -v
       - name: Install pinned Lean and Mathlib
         working-directory: lean
         run: |
@@ -45,6 +56,22 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install "$(cat lean-toolchain)"
           lake exe cache get
+      - name: Check both fixed-progression reductions against the catalogue
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          gaps = {g['id']: g['statement'] for g in json.loads(Path('../research/gaps.json').read_text())['gaps']}
+          proof = Path('../research/problems/goldbach/routes/representations/fixed-ap.lean').read_text()
+          for name, theorem in [('bmor', 'fromBMOR'), ('theta', 'fromTheta')]:
+              statement = gaps[f'L-goldbach-fixed-ap-{name}-reduction']
+              proof += f'\nexample : ({statement}) := GoldbachFixedAP.{theorem}\n'
+          (Path(os.environ['RUNNER_TEMP']) / 'FixedAP.lean').write_text(proof)
+          PY
+          "$HOME/.elan/bin/lake" env lean "$RUNNER_TEMP/FixedAP.lean"
       - name: Elaborate every published proposition
         working-directory: lean
         run: |
@@ -56,14 +83,14 @@ jobs:
           gaps = json.loads(Path("../research/gaps.json").read_text())["gaps"]
           problems = json.loads(Path("../research/problems.json").read_text())
           gaps.extend(gap for problem in problems.values() for gap in problem['gaps'])
-          # All current gaps are independent and can be stated using Mathlib alone.
-          assert all(not gap["imports"] for gap in gaps)
+          # The imports field grants proof permissions. Statements still use Mathlib alone.
           endpoint = next(g["statement"] for g in gaps if g["id"] == "L-goldbach-binary-pointwise-positivity")
           lines = [Path("../research/strong-goldbach.lean").read_text(),
+                   Path("../research/check-statement-scope.lean").read_text(),
                    f"example : StrongGoldbach ↔ ({endpoint}) := strongGoldbach_iff_primeMass",
                    "set_option autoImplicit false"]
           for gap in gaps:
-              lines.extend(("", "-- " + gap["id"], "example : Prop := (" + gap["statement"] + ")"))
+              lines.extend(("", "-- " + gap["id"], "#check_statement_scope (" + gap["statement"] + ")", "example : Prop := (" + gap["statement"] + ")"))
           (Path(os.environ["RUNNER_TEMP"]) / "Catalogue.lean").write_text("\n".join(lines) + "\n")
           print(f"Type-checking {len(gaps)} propositions")
           PY

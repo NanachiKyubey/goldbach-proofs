@@ -1,0 +1,18 @@
+{
+  "id": "L-goldbach-linnik-twelve-binary-bridge",
+  "statement": "(∀ n : ℕ, 4 ≤ n → n ≤ 4 * 10 ^ 18 → Even n → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) → ∀ N : ℕ, 28 ≤ N → N ≤ (2 ^ 13 - 2) * 2 ^ 61 + 4 * 10 ^ 18 → Even N → (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ ∃ a : Fin 12 → ℕ, N = p + q + ∑ i : Fin 12, 2 ^ (a i + 1))",
+  "plain_statement": {
+    "zh": "若每个偶数 4 ≤ n ≤ 4·10¹⁸ 都是两个素数之和，则每个偶数 28 ≤ N ≤ (2¹³ − 2)·2⁶¹ + 4·10¹⁸（约 1.89·10²²）都是两个素数加恰好 12 个二的正整数次幂之和。",
+    "en": "If every even 4 ≤ n ≤ 4·10¹⁸ is a sum of two primes, then every even 28 ≤ N ≤ (2¹³ − 2)·2⁶¹ + 4·10¹⁸ (about 1.89·10²²) is two primes plus exactly 12 positive powers of two."
+  },
+  "brief": {
+    "zh": "N ≤ 4·10¹⁸ + 24 时取 12 个 2，余下 N − 24 用验证界。否则令 M = ⌈(N − 4·10¹⁸)/2⁶¹⌉ ≤ 2¹³ − 2，M 的二进制位数至多 12；把 M·2⁶¹ 写成至多 12 个 2 的幂，再反复用 2^e = 2^{e−1} + 2^{e−1} 补足到恰好 12 个，N − M·2⁶¹ 落入验证范围。上游 Lean 证明：1+1/OnePlusOne/Linnik/Reduction.lean 中的 binary_goldbach_bridge_12。",
+    "en": "For N ≤ 4·10¹⁸ + 24 use twelve copies of 2 and apply the verified range to N − 24. Otherwise take M = ⌈(N − 4·10¹⁸)/2⁶¹⌉ ≤ 2¹³ − 2, whose binary expansion has at most 12 ones; write M·2⁶¹ with at most 12 powers of two, split 2^e = 2^{e−1} + 2^{e−1} until there are exactly 12, and apply the verified range to N − M·2⁶¹. Upstream Lean proof: binary_goldbach_bridge_12 in 1+1/OnePlusOne/Linnik/Reduction.lean."
+  },
+  "source": "https://github.com/Visio-Vanitas/buchstab-switching/blob/00452dcaecaf65745301ae0013a5e173d2c97699/1%2B1/OnePlusOne/Linnik/Reduction.lean",
+  "program": "foundation",
+  "role": "lemma",
+  "parallel": true,
+  "depends_on": [],
+  "imports": []
+}

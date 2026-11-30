@@ -1,0 +1,50 @@
+import GBLinnikHighQ5MomentCaps
+import GBLinnikHighQ5NamedScalarBridge
+import GBLinnikHighQ5ScalarChunk10
+namespace GBLinnikHighQ5
+set_option maxRecDepth 40000
+set_option maxHeartbeats 0
+open GBLinnikHighQ5Actual GBLinnikGateFree GBLinnikPolygon.Batch
+open Set MeasureTheory GBLinnikSlabs
+
+theorem cell116_0 (H : MomentCaps) {N : ℕ} (hL : slab N=116) (j : Fin 25) (R : ℝ) (E : Set ℝ) :
+    (volume ((Ioc (-R) (1-R) \ E) ∩ directionBad N certified116_0.layers[j.val]! direction)).toReal ≤
+      (certified116_0.eps[j.val]!:ℝ)*probabilityWeight direction := by
+  let tilt := choice116_0[j.val]!
+  have hs := scalar116_0 j
+  have hUse : tilt.val≠2 ∨ 116≤94 :=
+    (by decide +kernel : ∀ z : Fin 25, (choice116_0[z.val]!).val≠2 ∨ 116≤94) j
+  exact probability_of_case (i:=80) (j:=j.val) hL (by decide) R E tilt certified116_0
+    (H 116 (by decide) (by decide) tilt hUse) hs
+
+theorem cell117_0 (H : MomentCaps) {N : ℕ} (hL : slab N=117) (j : Fin 25) (R : ℝ) (E : Set ℝ) :
+    (volume ((Ioc (-R) (1-R) \ E) ∩ directionBad N certified117_0.layers[j.val]! direction)).toReal ≤
+      (certified117_0.eps[j.val]!:ℝ)*probabilityWeight direction := by
+  let tilt := choice117_0[j.val]!
+  have hs := scalar117_0 j
+  have hUse : tilt.val≠2 ∨ 117≤94 :=
+    (by decide +kernel : ∀ z : Fin 25, (choice117_0[z.val]!).val≠2 ∨ 117≤94) j
+  exact probability_of_case (i:=81) (j:=j.val) hL (by decide) R E tilt certified117_0
+    (H 117 (by decide) (by decide) tilt hUse) hs
+
+theorem cell118_0 (H : MomentCaps) {N : ℕ} (hL : slab N=118) (j : Fin 25) (R : ℝ) (E : Set ℝ) :
+    (volume ((Ioc (-R) (1-R) \ E) ∩ directionBad N certified118_0.layers[j.val]! direction)).toReal ≤
+      (certified118_0.eps[j.val]!:ℝ)*probabilityWeight direction := by
+  let tilt := choice118_0[j.val]!
+  have hs := scalar118_0 j
+  have hUse : tilt.val≠2 ∨ 118≤94 :=
+    (by decide +kernel : ∀ z : Fin 25, (choice118_0[z.val]!).val≠2 ∨ 118≤94) j
+  exact probability_of_case (i:=82) (j:=j.val) hL (by decide) R E tilt certified118_0
+    (H 118 (by decide) (by decide) tilt hUse) hs
+
+theorem cell119_0 (H : MomentCaps) {N : ℕ} (hL : slab N=119) (j : Fin 25) (R : ℝ) (E : Set ℝ) :
+    (volume ((Ioc (-R) (1-R) \ E) ∩ directionBad N certified119_0.layers[j.val]! direction)).toReal ≤
+      (certified119_0.eps[j.val]!:ℝ)*probabilityWeight direction := by
+  let tilt := choice119_0[j.val]!
+  have hs := scalar119_0 j
+  have hUse : tilt.val≠2 ∨ 119≤94 :=
+    (by decide +kernel : ∀ z : Fin 25, (choice119_0[z.val]!).val≠2 ∨ 119≤94) j
+  exact probability_of_case (i:=83) (j:=j.val) hL (by decide) R E tilt certified119_0
+    (H 119 (by decide) (by decide) tilt hUse) hs
+
+end GBLinnikHighQ5

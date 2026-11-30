@@ -1,0 +1,26 @@
+[Unit]
+Description=Merge officially accepted Goldbach Lean proofs
+After=network-online.target goldbach-ci-webhook.service
+Wants=network-online.target
+Requires=goldbach-ci-webhook.service
+
+[Service]
+Type=oneshot
+RuntimeDirectory=goldbach-ci-proof-merge
+RuntimeDirectoryPreserve=yes
+ExecStartPre=/usr/bin/rm -f %t/goldbach-ci-proof-merge/ready %t/goldbach-ci-proof-merge/next
+StateDirectory=goldbach-public-imports
+StateDirectoryMode=0755
+LoadCredential=github-app.pem:/etc/goldbach-ci/github-app.pem
+LoadCredential=desk-secret:/etc/goldbach-ci/desk-secret
+EnvironmentFile=/etc/goldbach-ci/production-release.env
+Environment=GOLDBACH_DESK_URL=https://www.movan.tech/goldbach/api/desk
+Environment=GOLDBACH_DESK_SECRET_FILE=%d/desk-secret
+ExecStart=/usr/bin/python3 -B /opt/goldbach-ci/controller/merge_proofs.py --database /var/lib/goldbach-ci-webhook/deliveries.db --private-key %d/github-app.pem --store /opt/goldbach-ci/proof-bases --first-job-id ${GOLDBACH_CI_FIRST_PRODUCTION_JOB} --schedule-dir %t/goldbach-ci-proof-merge
+ExecStartPost=/bin/sh -ec 'if test -f /opt/goldbach-ci/proof-bases/current/verified-imports.json; then install -m 0644 /opt/goldbach-ci/proof-bases/current/verified-imports.json /var/lib/goldbach-public-imports/index.tmp && mv /var/lib/goldbach-public-imports/index.tmp /var/lib/goldbach-public-imports/verified-imports.json; fi'
+ExecStartPost=/bin/sh -ec 'if test -f %t/goldbach-ci-proof-merge/next; then mv %t/goldbach-ci-proof-merge/next %t/goldbach-ci-proof-merge/ready; fi'
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/goldbach-ci-webhook /opt/goldbach-ci/proof-bases
+ProtectHome=yes
+PrivateTmp=yes

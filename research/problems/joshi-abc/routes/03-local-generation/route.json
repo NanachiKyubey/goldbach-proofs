@@ -1,0 +1,11 @@
+{
+  "id": "03-local-generation",
+  "title": {
+    "zh": "局部 Θ 生成与反例族",
+    "en": "Local theta generation and counterfamilies"
+  },
+  "description": {
+    "zh": "从 29 进浅层生成出发，比较 29 进十四次分歧与 337 进七次分歧模型中三个实际 Θ 见证的张成格及任意三个见证的覆盖上限。",
+    "en": "Start with shallow 29-adic generation. Compare the lattice of three theta witnesses and the bound for any three witnesses in the 29-adic degree-14 and 337-adic degree-7 ramified models."
+  }
+}

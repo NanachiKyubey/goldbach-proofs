@@ -1,0 +1,17 @@
+import GBLinnikHighQ5BodySplit
+import GBLinnikHighQ5Aux0_96_8Check
+import GBLinnikHighQ5S0_96
+import GBLinnikHighQ5W0Data
+import GBLinnikPairKernel
+namespace GBLinnikHighQ5
+set_option maxRecDepth 40000
+set_option maxHeartbeats 0
+open GBLinnikPairKernel
+def win0_96_8Caps : List Nat := [263081054542780025653565433502752,535602042277619178615631656834619,1090422825250687886994158687712568,2219973041091200021728193718467773,4519605439423083968483171065444396,9201389149462677116190604368010689,18732956569718872352519549532024154,38138122058184695770385313303668735]
+theorem win0_96_8 :
+    check 11 W0 (w2 W0) (w3 W0) (body (w3 W0) v0_96 8) win0_96_8Caps=true := by
+  have split8 : body (w3 W0) v0_96 8=a0_96_8 := aux0_96_8
+  rw [split8]
+  decide +kernel
+
+end GBLinnikHighQ5

@@ -1,0 +1,1096 @@
+⚠ [5445/5729] Replayed MathlibNt.Analysis.MovingIntervalIntegral
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5446/5729] Ran MathlibNt.Analysis.MovingIntervalIntegral:irArts
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6913/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryCompletion
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryCompletion.lean: imports `Mathlib.Analysis.Fourier.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryCompletion.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryCompletion.lean: imports `Mathlib.NumberTheory.Harmonic.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryCompletion.lean:118:17: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [6914/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryCompletion:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryCompletion.lean: imports `Mathlib.Analysis.Fourier.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryCompletion.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryCompletion.lean: imports `Mathlib.NumberTheory.Harmonic.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6921/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryHarcosEta
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosEta.lean: imports `Mathlib.Algebra.Polynomial.Monic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosEta.lean: imports `Mathlib.Algebra.Polynomial.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosEta.lean:64:67: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [6922/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryHarcosEta:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosEta.lean: imports `Mathlib.Algebra.Polynomial.Monic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosEta.lean: imports `Mathlib.Algebra.Polynomial.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6931/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovHasse
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Algebra.Polynomial.HasseDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Algebra.Polynomial.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6932/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovHasse:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Algebra.Polynomial.HasseDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Algebra.Polynomial.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovHasse.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6935/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovConstraints
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovConstraints.lean: imports `Mathlib.RingTheory.Polynomial.DegreeLT` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovConstraints.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6936/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovConstraints:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovConstraints.lean: imports `Mathlib.RingTheory.Polynomial.DegreeLT` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovConstraints.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6937/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovNonzero
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6938/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovNonzero:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovNonzero.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6941/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovParameters
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovParameters.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovParameters.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovParameters.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6942/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovParameters:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovParameters.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovParameters.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovParameters.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6945/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovPointCount
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovPointCount.lean: imports `Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovPointCount.lean:68:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovPointCount.lean:75:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [6946/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryStepanovPointCount:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryStepanovPointCount.lean: imports `Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6947/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryHarcosCurve
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosCurve.lean:79:8: This simp argument is unused:
+  coeff_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_add, coeff_X_pow, coeff_X, hp1] at hm hp'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosCurve.lean:79:19: This simp argument is unused:
+  coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_sub, coeff_X_pow, coeff_X, hp1] at hm hp'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7357/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvrySlowFactor
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7358/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvrySlowFactor:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactor.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7365/7803] Replayed AnalyticNumberTheory.Sieve.BombieriVinogradov
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Moebius` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean:1:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [7366/7803] Ran AnalyticNumberTheory.Sieve.BombieriVinogradov:irArts
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Moebius` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/BombieriVinogradov.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7367/7803] Replayed AnalyticNumberTheory.Sieve.WeightedPan
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Algebra.Order.Antidiag.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Data.Nat.Factorization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Data.Nat.Squarefree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean:79:8: `ArithmeticFunction.cardDistinctFactors_apply` has been deprecated: Use `ArithmeticFunction.cardDistinctFactors_eq_length_dedup_primeFactorsList` instead
+
+Hint: Replace the deprecated name:
+  A̵r̵i̵t̵h̵m̵e̵t̵i̵c̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵a̵r̵d̵D̵i̵s̵t̵i̵n̵c̵t̵F̵a̵c̵t̵o̵r̵s̵_̵a̵p̵p̵l̵y̵A̲r̲i̲t̲h̲m̲e̲t̲i̲c̲F̲u̲n̲c̲t̲i̲o̲n̲.̲c̲a̲r̲d̲D̲i̲s̲t̲i̲n̲c̲t̲F̲a̲c̲t̲o̲r̲s̲_̲e̲q̲_̲l̲e̲n̲g̲t̲h̲_̲d̲e̲d̲u̲p̲_̲p̲r̲i̲m̲e̲F̲a̲c̲t̲o̲r̲s̲L̲i̲s̲t̲
+⚠ [7368/7803] Ran AnalyticNumberTheory.Sieve.WeightedPan:irArts
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Algebra.Order.Antidiag.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Data.Nat.Factorization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Data.Nat.Squarefree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/WeightedPan.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7371/7803] Replayed AnalyticNumberTheory.Sieve.VaughanIdentity
+warning: AnalyticNumberTheory/Sieve/VaughanIdentity.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/VaughanIdentity.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7372/7803] Ran AnalyticNumberTheory.Sieve.VaughanIdentity:irArts
+warning: AnalyticNumberTheory/Sieve/VaughanIdentity.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/VaughanIdentity.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7373/7803] Replayed AnalyticNumberTheory.LargeSieve.Additive
+warning: AnalyticNumberTheory/LargeSieve/Additive.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Circle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Additive.lean: imports `Mathlib.Topology.Instances.AddCircle.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Additive.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7374/7803] Ran AnalyticNumberTheory.LargeSieve.Additive:irArts
+warning: AnalyticNumberTheory/LargeSieve/Additive.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Circle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Additive.lean: imports `Mathlib.Topology.Instances.AddCircle.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Additive.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7375/7803] Replayed AnalyticNumberTheory.LargeSieve.GeomSum
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Arg` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Circle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Algebra.Field.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Order.Interval.Finset.SuccPred` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7376/7803] Ran AnalyticNumberTheory.LargeSieve.GeomSum:irArts
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Arg` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Circle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Algebra.Field.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Order.Interval.Finset.SuccPred` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/GeomSum.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7379/7803] Replayed AnalyticNumberTheory.LargeSieve.WellSpaced
+warning: AnalyticNumberTheory/LargeSieve/WellSpaced.lean:417:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/LargeSieve/WellSpaced.lean:424:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/LargeSieve/WellSpaced.lean:426:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [7605/7803] Replayed AnalyticNumberTheory.LargeSieve.Multiplicative
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean: imports `Mathlib.NumberTheory.DirichletCharacter.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean: imports `Mathlib.NumberTheory.DirichletCharacter.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:182:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:213:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:309:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:318:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:352:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:454:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:455:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:459:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:460:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:469:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean:481:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [7606/7803] Ran AnalyticNumberTheory.LargeSieve.Multiplicative:irArts
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean: imports `Mathlib.NumberTheory.DirichletCharacter.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean: imports `Mathlib.NumberTheory.DirichletCharacter.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/LargeSieve/Multiplicative.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7607/7803] Replayed AnalyticNumberTheory.LargeSieve.CharacterIndicators
+warning: AnalyticNumberTheory/LargeSieve/CharacterIndicators.lean:69:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/LargeSieve/CharacterIndicators.lean:69:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [7613/7803] Replayed AnalyticNumberTheory.Sieve.PanMeanValueBody
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.Algebra.Order.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.GroupTheory.Exponent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.Data.ZMod.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean:81:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean:237:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [7614/7803] Ran AnalyticNumberTheory.Sieve.PanMeanValueBody:irArts
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.Algebra.Order.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.GroupTheory.Exponent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/PanMeanValueBody.lean: imports `Mathlib.Data.ZMod.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7615/7803] Replayed AnalyticNumberTheory.LargeSieve.BombieriDavenport
+warning: AnalyticNumberTheory/LargeSieve/BombieriDavenport.lean: imports `Mathlib.NumberTheory.DirichletCharacter.GaussSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7616/7803] Ran AnalyticNumberTheory.LargeSieve.BombieriDavenport:irArts
+warning: AnalyticNumberTheory/LargeSieve/BombieriDavenport.lean: imports `Mathlib.NumberTheory.DirichletCharacter.GaussSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7617/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.PrimitiveCharacters
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveCharacters.lean:162:24: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveCharacters.lean:162:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveCharacters.lean:202:4: Unused tactic linter: there are no goals left for `all_goals norm_num`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveCharacters.lean:202:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [7623/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.PrefixMaximal
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrefixMaximal.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7624/7803] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.PrefixMaximal:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrefixMaximal.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7625/7803] Replayed MathlibNt.AnalyticNumberTheory.LargeSieve.DyadicPrefixMaximal
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/DyadicPrefixMaximal.lean:142:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/DyadicPrefixMaximal.lean:158:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [7629/7803] Replayed MathlibNt.AnalyticNumberTheory.Vaughan.VaughanSmallRangeAndCharacters
+warning: MathlibNt/AnalyticNumberTheory/Vaughan/VaughanSmallRangeAndCharacters.lean:73:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/AnalyticNumberTheory/Vaughan/VaughanSmallRangeAndCharacters.lean:77:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8116/8340] Replayed MathlibNt.AnalyticNumberTheory.Siegel.Bombieri1965Theorem4TwoCharacterConvolution
+warning: MathlibNt/AnalyticNumberTheory/Siegel/Bombieri1965Theorem4TwoCharacterConvolution.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/Siegel/Bombieri1965Theorem4TwoCharacterConvolution.lean:88:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [8117/8340] Ran MathlibNt.AnalyticNumberTheory.Siegel.Bombieri1965Theorem4TwoCharacterConvolution:irArts
+warning: MathlibNt/AnalyticNumberTheory/Siegel/Bombieri1965Theorem4TwoCharacterConvolution.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8118/8340] Replayed MathlibNt.AnalyticNumberTheory.DirichletL.DirichletLQuadraticValueAtOnePositive
+warning: MathlibNt/AnalyticNumberTheory/DirichletL/DirichletLQuadraticValueAtOnePositive.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8119/8340] Ran MathlibNt.AnalyticNumberTheory.DirichletL.DirichletLQuadraticValueAtOnePositive:irArts
+warning: MathlibNt/AnalyticNumberTheory/DirichletL/DirichletLQuadraticValueAtOnePositive.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8124/8340] Replayed AnalyticNumberTheory.Sieve.SingularSeries
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.Factorization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.Order.Ring.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.Ring.Parity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean:5:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [8125/8340] Ran AnalyticNumberTheory.Sieve.SingularSeries:irArts
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.Factorization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.Order.Ring.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.Ring.Parity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AnalyticNumberTheory/Sieve/SingularSeries.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8128/8340] Replayed MathlibNt.SieveTheory.LiLiuGoldbachB8DiagonalStrip
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean:38:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean:41:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8129/8340] Ran MathlibNt.SieveTheory.LiLiuGoldbachB8DiagonalStrip:irArts
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8130/8340] Replayed MathlibNt.SieveTheory.LinearSieve.DimensionOneLowerFactor
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8131/8340] Ran MathlibNt.SieveTheory.LinearSieve.DimensionOneLowerFactor:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/DimensionOneLowerFactor.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8132/8340] Replayed MathlibNt.SieveTheory.LiLiuGoldbachS3PolynomialData
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialData.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialData.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialData.lean:1:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [8133/8340] Ran MathlibNt.SieveTheory.LiLiuGoldbachS3PolynomialData:irArts
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialData.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialData.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8134/8340] Replayed MathlibNt.SieveTheory.LinearSieve.JurkatRichert.JurkatRichert1965ChenDelayFunctions
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8135/8340] Ran MathlibNt.SieveTheory.LinearSieve.JurkatRichert.JurkatRichert1965ChenDelayFunctions:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayFunctions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8146/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteAbel
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Data.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8147/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteAbel:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Data.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8148/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainRatioBound
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8149/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainRatioBound:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8150/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainTermNormalization
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean:15:44: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean:15:52: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean:15:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8151/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainTermNormalization:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8152/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiPowerCoordinates
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiPowerCoordinates.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8153/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiPowerCoordinates:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiPowerCoordinates.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8154/8340] Replayed MathlibNt.SieveTheory.Switching.SuzukiPrimeSums
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8155/8340] Ran MathlibNt.SieveTheory.Switching.SuzukiPrimeSums:irArts
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8156/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLemma87DimensionOne
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLemma87DimensionOne.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8157/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLemma87DimensionOne:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLemma87DimensionOne.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8158/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteContinuousLayers
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteContinuousLayers.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteContinuousLayers.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8159/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteContinuousLayers:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteContinuousLayers.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteContinuousLayers.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8160/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteContinuousLayersKappaOne
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteContinuousLayersKappaOne.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8161/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteContinuousLayersKappaOne:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteContinuousLayersKappaOne.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8162/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLemma144ErrorObjects
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLemma144ErrorObjects.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8163/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLemma144ErrorObjects:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLemma144ErrorObjects.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8164/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiSection13HatLayersKappaOne
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiSection13HatLayersKappaOne.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiSection13HatLayersKappaOne.lean: imports `Mathlib.MeasureTheory.Integral.IntegralEqImproper` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8165/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiSection13HatLayersKappaOne:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiSection13HatLayersKappaOne.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiSection13HatLayersKappaOne.lean: imports `Mathlib.MeasureTheory.Integral.IntegralEqImproper` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8176/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteSourceLayerProp93
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:31:18: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:35:18: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:42:18: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:53:18: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:58:18: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:67:18: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:72:18: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:140:27: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteSourceLayerProp93.lean:140:37: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [8184/8340] Replayed MathlibNt.SieveTheory.LinearSieve.FiniteWeights
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Algebra.Order.Floor.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.AlmostPrime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:1:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:310:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:327:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:327:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:334:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:334:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:765:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8185/8340] Ran MathlibNt.SieveTheory.LinearSieve.FiniteWeights:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Algebra.Order.Floor.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.AlmostPrime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8216/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLemma87FiniteSourceRecursion
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLemma87FiniteSourceRecursion.lean:31:6: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLemma87FiniteSourceRecursion.lean:34:6: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [8238/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLowerDepthFourMass
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLowerDepthFourMass.lean:96:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLowerDepthFourMass.lean:99:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8250/8340] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiSection13PairingZero
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiSection13PairingZero.lean: imports `Mathlib.Analysis.SpecialFunctions.PolynomialExp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8251/8340] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiSection13PairingZero:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiSection13PairingZero.lean: imports `Mathlib.Analysis.SpecialFunctions.PolynomialExp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8281/8340] Replayed PrimeNumberTheoremAnd.Auxiliary
+warning: PrimeNumberTheoremAnd/Auxiliary.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Auxiliary.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8282/8340] Ran PrimeNumberTheoremAnd.Auxiliary:irArts
+warning: PrimeNumberTheoremAnd/Auxiliary.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Auxiliary.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8301/8340] Replayed PrimeNumberTheoremAnd.Rectangle
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Analysis.Complex.Convex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Analysis.Normed.Order.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Order.Interval.Set.Monotone` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8302/8340] Ran PrimeNumberTheoremAnd.Rectangle:irArts
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Analysis.Complex.Convex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Analysis.Normed.Order.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Rectangle.lean: imports `Mathlib.Order.Interval.Set.Monotone` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [8305/8340] Building MathlibNt.SieveTheory.LiLiuGoldbachS3PolynomialCertificate (1.2s)
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.lean: imports `Mathlib.Data.Rat.Cast.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.setup.json --json
+error: MathlibNt/SieveTheory/LiLiuGoldbachS3PolynomialCertificate.lean:120:2: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+✖ [8307/8340] Building MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryHarcosTrace (1.7s)
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean: imports `Mathlib.FieldTheory.Finite.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.setup.json --json
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:48:6: `FiniteField.X_pow_card_sub_X_natDegree_eq` has been deprecated: Use `Polynomial.natDegree_X_pow_sub_X` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.X_pow_card_sub_X_natDegree_eq` to `natDegree_X_pow_sub_X x`).
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵i̵t̵e̵F̵i̵e̵l̵d̵.̵X̵_̵p̵o̵w̵_̵c̵a̵r̵d̵_̵s̵u̵b̵_̵X̵_̵n̵a̵t̵D̵e̵g̵r̵e̵e̵_̵e̵q̵n̲a̲t̲D̲e̲g̲r̲e̲e̲_̲X̲_̲p̲o̲w̲_̲s̲u̲b̲_̲X̲
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:48:48: Application type mismatch: The argument
+  K
+has type
+  Type u_1
+of sort `Type (u_1 + 1)` but is expected to have type
+  1 < ?m.58
+of sort `Prop` in the application
+  FiniteField.X_pow_card_sub_X_natDegree_eq K
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:47:5: unsolved goals
+K : Type u_1
+L : Type u_2
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : Field L
+inst✝ : Algebra K L
+x : L
+⊢ univ.val.card = (X ^ Fintype.card K - X).natDegree
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:49:13: `FiniteField.X_pow_card_sub_X_ne_zero` has been deprecated: Use `Polynomial.X_pow_sub_X_ne_zero` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.X_pow_card_sub_X_ne_zero` to `X_pow_sub_X_ne_zero x`).
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵i̵t̵e̵F̵i̵e̵l̵d̵.̵X̵_̵p̵o̵w̵_̵c̵a̵r̵d̵_̵s̵u̵b̵_̵X̵_̵n̵e̵_̵z̵e̵r̵o̵X̲_̲p̲o̲w̲_̲s̲u̲b̲_̲X̲_̲n̲e̲_̲z̲e̲r̲o̲
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:49:50: Application type mismatch: The argument
+  L
+has type
+  Type u_2
+of sort `Type (u_2 + 1)` but is expected to have type
+  1 < ?m.65
+of sort `Prop` in the application
+  FiniteField.X_pow_card_sub_X_ne_zero L
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:43:62: unsolved goals
+K : Type u_1
+L : Type u_2
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : Field L
+inst✝ : Algebra K L
+x : L
+hr :
+  Multiset.map (⇑(algebraMap K L)) (X ^ Fintype.card K - X).roots =
+    (Polynomial.map (algebraMap K L) (X ^ Fintype.card K - X)).roots
+⊢ x ^ Fintype.card K = x ↔ ∃ c, (algebraMap K L) c = x
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:102:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosTrace.lean:124:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8309/8340] Built MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvrySlowFactorNormalized (1.6s)
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactorNormalized.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8310/8340] Ran MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvrySlowFactorNormalized:irArts
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvrySlowFactorNormalized.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [8311/8340] Building MathlibNt.SieveTheory.LiLiuPrereqWFDividedPowers (1.7s)
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean: imports `Mathlib.Data.Nat.Choose.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.setup.json --json
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+error: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:29:6: failed to synthesize instance of type class
+  IsMulApply (ArithmeticFunction ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:29:17: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ Nat.divisorsAntidiagonal ?m.49, (primeBox B) i.1 * g i.2
+in the target expression
+  (primeBox B) n * g n = ∑ p ∈ n.primeFactors, if p ∈ B then g (n / p) else 0
+
+B : Finset ℕ
+g : ArithmeticFunction ℕ
+n : ℕ
+⊢ (primeBox B) n * g n = ∑ p ∈ n.primeFactors, if p ∈ B then g (n / p) else 0
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:122:24: `ArithmeticFunction.smul_map` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {M : Type u_1} {F : Type u_2} {α : outParam (Type u_3)} {β : outParam (Type u_4)} {inst : FunLike F α β}
+    {inst_1 : SMul M β} {inst_2 : SMul M F} [self : IsSMulApply M F] (f : F) (n : M) (x : α), (n • f) x = n • f x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : Semiring R] [inst_1 : AddCommMonoid S] [inst_2 : Module R S] (x : R)
+    (f : ArithmeticFunction S) (n : ℕ), (x • f) n = x • f n
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_map` to `smul_apply x`).
+error: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:123:2: Tactic `apply` failed: could not unify the conclusion of `sum_congr rfl`
+  Finset.sum ?m.45 ?m.42 = Finset.sum ?m.45 ?m.43
+with the goal
+  (r • f * s • g) n = r * s * (f * g) n
+
+Note: The full type of `sum_congr rfl` is
+  (∀ x ∈ ?m.45, ?m.42 x = ?m.43 x) → Finset.sum ?m.45 ?m.42 = Finset.sum ?m.45 ?m.43
+
+r s : ℝ
+f g : ArithmeticFunction ℝ
+n : ℕ
+⊢ (r • f * s • g) n = r * s * (f * g) n
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:122:13: This simp argument is unused:
+  mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_map, smul_eq_mul, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:122:47: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_apply, smul_map, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:186:6: `ArithmeticFunction.smul_map` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {M : Type u_1} {F : Type u_2} {α : outParam (Type u_3)} {β : outParam (Type u_4)} {inst : FunLike F α β}
+    {inst_1 : SMul M β} {inst_2 : SMul M F} [self : IsSMulApply M F] (f : F) (n : M) (x : α), (n • f) x = n • f x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : Semiring R] [inst_1 : AddCommMonoid S] [inst_2 : Module R S] (x : R)
+    (f : ArithmeticFunction S) (n : ℕ), (x • f) n = x • f n
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_map` to `smul_apply x`).
+warning: MathlibNt/SieveTheory/LiLiuPrereqWFDividedPowers.lean:187:8: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+✔ [8313/8340] Built MathlibNt.AnalyticNumberTheory.Siegel.Bombieri1965Theorem4TwoCharacterInduction (1.8s)
+✖ [8315/8340] Building MathlibNt.SieveTheory.LiLiuGoldbachS1BetaFactorContinuity (1.8s)
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/SieveTheory/LiLiuGoldbachS1BetaFactorContinuity.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LiLiuGoldbachS1BetaFactorContinuity.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LiLiuGoldbachS1BetaFactorContinuity.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LiLiuGoldbachS1BetaFactorContinuity.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LiLiuGoldbachS1BetaFactorContinuity.setup.json --json
+error: MathlibNt/SieveTheory/LiLiuGoldbachS1BetaFactorContinuity.lean:21:83: linarith failed to find a contradiction
+η : ℝ
+hη : 0 < η
+a✝ :
+  dimensionOneLowerLinearSieveFactor (33 / 8) ≤
+    {
+      cauchy :=
+        ↑2 * (Complex.exp ↑Real.eulerMascheroniConstant).1.cauchy * (↑33 * (↑8)⁻¹)⁻¹ *
+            ((Bool.rec (motive := fun x => x.Reflects (33 / 8 - 1 = 0) → ℝ)
+                  (fun hx => Real.expOrderIso.symm ⟨|33 / 8 - 1|, ⋯⟩) (fun hx => 0) (decide (33 / 8 - 1 = 0))
+                  ⋯).cauchy +
+              ((Bool.rec (motive := fun x => x.Reflects (CompleteSpace ℝ) → ℝ) (fun x => 0)
+                    (fun x =>
+                      if hf :
+                          Integrable (fun x => (fun u => jurkatRichertInnerIntegral u / u) x)
+                            (volume.restrict (Ioc 3 (33 / 8 - 1))) then
+                        L1.integral (Integrable.toL1 (fun x => (fun u => jurkatRichertInnerIntegral u / u) x) hf)
+                      else 0)
+                    (decide (CompleteSpace ℝ)) ⋯).cauchy +
+                -(Bool.rec (motive := fun x => x.Reflects (CompleteSpace ℝ) → ℝ) (fun x => 0)
+                      (fun x =>
+                        if hf :
+                            Integrable (fun x => (fun u => jurkatRichertInnerIntegral u / u) x)
+                              (volume.restrict (Ioc (33 / 8 - 1) 3)) then
+                          L1.integral (Integrable.toL1 (fun x => (fun u => jurkatRichertInnerIntegral u / u) x) hf)
+                        else 0)
+                      (decide (CompleteSpace ℝ)) ⋯).cauchy)) +
+          -η.cauchy }
+⊢ False
+failed
+✖ [8317/8340] Building MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryHarcosLPolynomial (2.0s)
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean: imports `Mathlib.Analysis.RCLike.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean: imports `Mathlib.RingTheory.PowerSeries.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.setup.json --json
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:163:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:181:19: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:182:19: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:183:6: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:229:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:229:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:233:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:233:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:249:4: `simp` made no progress
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:253:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryHarcosLPolynomial.lean:253:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.49 then ?m.53 else ?m.54
+in the target expression
+  (Finsupp.single i (harcosCoefficient a b i)) n = 0
+
+case neg
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+a b : ZMod p
+ha : a ≠ 0
+n : ℕ
+hn : ¬n < 3
+i : ℕ
+hi : i ∈ range 3
+⊢ (Finsupp.single i (harcosCoefficient a b i)) n = 0
+⚠ [8319/8340] Built MathlibNt.AnalyticNumberTheory.LargeSieve.VonMangoldtConductorCorrection (2.0s)
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/VonMangoldtConductorCorrection.lean:126:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/VonMangoldtConductorCorrection.lean:145:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [8321/8340] Built MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLemma141ElementaryMass (1.9s)
+✔ [8323/8340] Built MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiChenParameterBridge (2.3s)
+✖ [8325/8340] Building MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiCaseIISourceSigmaGeometryEventually (2.5s)
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiCaseIISourceSigmaGeometryEventually.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiCaseIISourceSigmaGeometryEventually.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiCaseIISourceSigmaGeometryEventually.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiCaseIISourceSigmaGeometryEventually.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiCaseIISourceSigmaGeometryEventually.setup.json --json
+error: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiCaseIISourceSigmaGeometryEventually.lean:86:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.log (2 * x)
+in the target expression
+  Real.log
+      (Bool.rec (motive := fun x => x.Reflects (27 * D = 0) → ℝ) (fun hx => Real.expOrderIso.symm ⟨|27 * D|, ⋯⟩)
+        (fun hx => 0) (decide (27 * D = 0)) ⋯) ≤
+    Real.log
+      {
+        cauchy :=
+          ↑2 *
+            (Bool.rec (motive := fun x => x.Reflects (D = 0) → ℝ) (fun hx => Real.expOrderIso.symm ⟨|D|, ⋯⟩)
+                (fun hx => 0) (decide (D = 0)) ⋯).cauchy }
+
+d : ℝ
+hd : 1 < d
+a : ℝ := (1 - 1 / d) / 2
+hd0 : 0 < d
+ha : 0 < a
+C : ℝ := max 1 (2 * Real.log 2 / a)
+hC1 : 1 ≤ C
+hCpos : 0 < C
+X : ℝ := max 2 (max (Real.log 27) (C ^ (1 / a)))
+hX2 : 2 ≤ X
+hXpos : 0 < X
+D : ℝ
+hD : Real.exp X ≤ D
+hDpos : 0 < D
+hxX : X ≤ Real.log D
+x : ℝ := Real.log D
+hx2 : 2 ≤ x
+hxpos : 0 < x
+hlog27x : Real.log 27 ≤ x
+hlog27D : Real.log (27 * D) = Real.log 27 + x
+hinner_le : Real.log (27 * D) ≤ 2 * x
+hinner_pos : 0 < Real.log (27 * D)
+h :
+  Real.log
+      (Bool.rec (motive := fun x => x.Reflects (27 * D = 0) → ℝ) (fun hx => Real.expOrderIso.symm ⟨|27 * D|, ⋯⟩)
+        (fun hx => 0) (decide (27 * D = 0)) ⋯) ≤
+    Real.log
+      {
+        cauchy :=
+          ↑2 *
+            (Bool.rec (motive := fun x => x.Reflects (D = 0) → ℝ) (fun hx => Real.expOrderIso.symm ⟨|D|, ⋯⟩)
+                (fun hx => 0) (decide (D = 0)) ⋯).cauchy }
+⊢ Real.log (Real.log (27 * D)) ≤ 2 * Real.log x
+✔ [8327/8340] Built MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiSection13PairingZeroSpecialized (2.6s)
+⚠ [8329/8340] Built MathlibNt.SieveTheory.Arithmetic.LiuSingularSeries (4.3s)
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean: imports `Mathlib.Analysis.PSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean: imports `Mathlib.Topology.Algebra.GroupWithZero` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean:33:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean:46:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean:278:50: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean:288:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean:291:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8330/8340] Ran MathlibNt.SieveTheory.Arithmetic.LiuSingularSeries:irArts
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean: imports `Mathlib.Analysis.PSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Arithmetic/LiuSingularSeries.lean: imports `Mathlib.Topology.Algebra.GroupWithZero` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [8331/8340] Building MathlibNt.SieveTheory.LinearSieve.JurkatRichert.JurkatRichert1965ChenDelayMonotonicity (7.0s)
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.lean: imports `Mathlib.Topology.EMetricSpace.BoundedVariation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.setup.json --json
+error: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.lean:204:60: unsolved goals
+c : ℝ
+hF : AntitoneOn jr1965F (Ioc 0 c)
+x✝ : ℝ
+hx : x✝ ∈ Icc 2 c
+⊢ ?m.42 < 2
+error: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.lean:228:35: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  hx
+has type `?m.79.1 x✝` which does not have the necessary form.
+error: MathlibNt/SieveTheory/LinearSieve/JurkatRichert/JurkatRichert1965ChenDelayMonotonicity.lean:228:22: unsolved goals
+u : ℝ
+hu : 2 ≤ u
+hu3 : ¬u ≤ 3
+H : ℝ → ℝ := fun x => jr1965F x - jr1965f (x - 1)
+x✝ : ℝ
+hx : x✝ ∈ Icc 3 u
+⊢ ?m.84 < ?m.85
+✖ [8333/8340] Building PrimeNumberTheoremAnd.MellinCalculus (12s)
+warning: PrimeNumberTheoremAnd/MellinCalculus.lean: imports `Mathlib.Algebra.GroupWithZero.Units.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/MellinCalculus.lean: imports `Mathlib.Analysis.MellinTransform` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/MellinCalculus.lean: imports `Mathlib.MeasureTheory.Integral.IntegrableOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/MellinCalculus.lean: imports `Mathlib.Tactic.Bound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/MellinCalculus.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/PrimeNumberTheoremAnd/MellinCalculus.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/PrimeNumberTheoremAnd/MellinCalculus.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/PrimeNumberTheoremAnd/MellinCalculus.ilean -c /tmp/goldbach-lean/.lake/build/ir/PrimeNumberTheoremAnd/MellinCalculus.c --setup /tmp/goldbach-lean/.lake/build/ir/PrimeNumberTheoremAnd/MellinCalculus.setup.json --json
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:186:47: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Ioi ?m.156
+but is expected to have type
+  0 < x
+in the application
+  Ioi_mem_nhds hx
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:187:47: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Ioi ?m.156
+but is expected to have type
+  0 < x
+in the application
+  Ioi_mem_nhds hx
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:1110:33: Application type mismatch: The argument
+  Smeas
+has type
+  MeasurableSet S
+but is expected to have type
+  NullMeasurableSet ?m.555 ?m.556
+in the application
+  Integrable.piecewise Smeas
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:1113:51: Application type mismatch: The argument
+  LE.le.eventuallyLE ?m.593
+has type
+  ?m.591 ≤ᶠ[?m.590] ?m.592
+but is expected to have type
+  ?m.583 ≤ᵐ[?m.585] ?m.584
+in the application
+  Measure.restrict_mono' (LE.le.eventuallyLE ?m.593)
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:1113:51: Application type mismatch: The argument
+  SsubT
+has type
+  S ⊆ Tx ×ˢ Ty
+but is expected to have type
+  ?m.591 ≤ ?m.592
+in the application
+  LE.le.eventuallyLE SsubT
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:1018:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:1153:6: (kernel) unknown constant 'MellinOfSmooth1a'
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:1191:6: (kernel) unknown constant 'MellinOfSmooth1a'
+warning: PrimeNumberTheoremAnd/MellinCalculus.lean:1280:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: PrimeNumberTheoremAnd/MellinCalculus.lean:1299:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun x_1 => if 0 < x_1 / x ∧ x_1 / x ≤ 1 then 1 else 0
+in the target expression
+  ContinuousAt
+    (fun x_1 =>
+      Bool.rec (motive := fun x_2 => x_2.Reflects (0 < x_1 / x ∧ x_1 / x ≤ 1) → ℝ) (fun x => 0) (fun x => 1)
+        (decide (0 < x_1 / x ∧ x_1 / x ≤ 1)) ⋯)
+    y
+
+SmoothingF : ℝ → ℝ
+diffSmoothingF : ContDiff ℝ 1 SmoothingF
+SmoothingFpos : ∀ x > 0, 0 ≤ SmoothingF x
+suppSmoothingF : Function.support SmoothingF ⊆ Icc (1 / 2) 2
+ε : ℝ
+εpos : 0 < ε
+y : ℝ
+ypos : 0 < y
+this✝ : ∀ᵐ (a : ℝ) ∂volume.restrict (Ioi 0), a ≠ y
+x : ℝ
+hx2 : x ≠ y
+hx : 0 < x
+this : (fun x_1 => if 0 < x_1 / x ∧ x_1 / x ≤ 1 then 1 else 0) = (Ioc 0 x).indicator fun x => 1
+⊢ ContinuousAt
+    (fun x_1 =>
+      Bool.rec (motive := fun x_2 => x_2.Reflects (0 < x_1 / x ∧ x_1 / x ≤ 1) → ℝ) (fun x => 0) (fun x => 1)
+        (decide (0 < x_1 / x ∧ x_1 / x ≤ 1)) ⋯)
+    y
+⚠ [8335/8340] Built PrimeNumberTheoremAnd.Sobolev (28s)
+warning: PrimeNumberTheoremAnd/Sobolev.lean: imports `Mathlib.Analysis.Calculus.Deriv.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Sobolev.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Sobolev.lean: imports `Mathlib.Order.Filter.ZeroAndBoundedAtFilter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8336/8340] Ran PrimeNumberTheoremAnd.Sobolev:irArts
+warning: PrimeNumberTheoremAnd/Sobolev.lean: imports `Mathlib.Analysis.Calculus.Deriv.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Sobolev.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/Sobolev.lean: imports `Mathlib.Order.Filter.ZeroAndBoundedAtFilter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [8337/8340] Building PrimeNumberTheoremAnd.ResidueCalcOnRectangles (44s)
+warning: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean: imports `Mathlib.Analysis.Meromorphic.NormalForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/PrimeNumberTheoremAnd/ResidueCalcOnRectangles.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/PrimeNumberTheoremAnd/ResidueCalcOnRectangles.ilean -c /tmp/goldbach-lean/.lake/build/ir/PrimeNumberTheoremAnd/ResidueCalcOnRectangles.c --setup /tmp/goldbach-lean/.lake/build/ir/PrimeNumberTheoremAnd/ResidueCalcOnRectangles.setup.json --json
+error: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean:252:11: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean:237:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+warning: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean:266:6: `push Not` made no progress on the goal
+warning: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean:269:6: `push Not` made no progress on the goal
+error: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean:260:6: (kernel) unknown constant 'integral_const_div_self_add_im'
+error: PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean:278:6: (kernel) unknown constant 'integral_const_div_self_add_im'
+✖ [8339/8340] Building MathlibNt.AnalyticNumberTheory.LargeSieve.PrimitiveGaussFareyExactBridge (53s)
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthonormal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/goldbach-lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/goldbach-lean/.lake/build/lib/lean /opt/goldbach-ci/toolchains/lean-4.36.0/bin/lean /tmp/goldbach-lean/MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.lean -o /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.olean -i /tmp/goldbach-lean/.lake/build/lib/lean/MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.ilean -c /tmp/goldbach-lean/.lake/build/ir/MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.c --setup /tmp/goldbach-lean/.lake/build/ir/MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.setup.json --json
+info: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.lean:234:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.lean:332:4: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: MathlibNt/AnalyticNumberTheory/LargeSieve/PrimitiveGaussFareyExactBridge.lean:301:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Some required targets logged failures:
+- MathlibNt.SieveTheory.LiLiuGoldbachS3PolynomialCertificate
+- MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryHarcosTrace
+- MathlibNt.SieveTheory.LiLiuPrereqWFDividedPowers
+- MathlibNt.SieveTheory.LiLiuGoldbachS1BetaFactorContinuity
+- MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryHarcosLPolynomial
+- MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiCaseIISourceSigmaGeometryEventually
+- MathlibNt.SieveTheory.LinearSieve.JurkatRichert.JurkatRichert1965ChenDelayMonotonicity
+- PrimeNumberTheoremAnd.MellinCalculus
+- PrimeNumberTheoremAnd.ResidueCalcOnRectangles
+- MathlibNt.AnalyticNumberTheory.LargeSieve.PrimitiveGaussFareyExactBridge
+error: build failed

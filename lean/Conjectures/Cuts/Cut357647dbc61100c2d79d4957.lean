@@ -1,0 +1,28 @@
+import Mathlib
+
+open Finset
+open MeasureTheory
+
+/- child 1 zh: 短窗段：小于 2N 的偶数目标上，中段剩余弧的实部（素数平方积分减去主模型）至少为负的任意小常数乘以目标数。
+   child 1 en: Short range: on even targets below 2N the real part of the middle band remainder, the prime square integral minus the principal model, is at least minus epsilon times the target.
+   child 2 zh: 长尾段：不小于 2N 的偶数目标上，同样的中段剩余弧单侧下界成立。
+   child 2 en: Long tail: the same one sided floor for the middle band remainder holds on even targets at least 2N.
+   Source: the target range bisection follows the short window and long tail split of the signed minor arc route in goldbach-proofs. -/
+
+theorem Conjectures.Cuts.Cut357647dbc61100c2d79d4957
+    (hA : have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x4 x6) : ℂ) * x2 ((↑x6 : ℝ) * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 5 : ℝ)⌋₊; have x6 : ℕ → ℝ → ℂ := fun (x6 : ℕ) (x7 : ℝ) => x3 x6 x1 x7 ^ (2 : ℕ) * x2 (-(↑x6 : ℝ) * x7); have x7 : ℕ → Set ℝ := fun (x7 : ℕ) => {x8 : ℝ | ∃ (x9 : ℕ) (x10 : ℕ), x4 x7 < x9 ∧ (1 : ℕ) ≤ x9 ∧ x9 ≤ x5 x7 ∧ x10 ≤ x9 ∧ x10.Coprime x9 ∧ |x8 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x4 x7) : ℝ) * (↑x7 : ℝ) ^ (1 / 6 : ℝ) / ((↑x9 : ℝ) * (↑x7 : ℝ))}; have x8 : ℕ → ℂ := fun (x8 : ℕ) => ∑ x9 ∈ Finset.Ioc (x4 x8) (x5 x8), ∑ x10 ∈ Finset.range (x9 + (1 : ℕ)) with x10.Coprime x9, ∫ (x11 : ℝ) in (0 : ℝ)..(1 : ℝ), ({x12 : ℝ | |x12 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x4 x8) : ℝ) * (↑x8 : ℝ) ^ (1 / 6 : ℝ) / ((↑x9 : ℝ) * (↑x8 : ℝ))} ∩ Set.Ioc (0 : ℝ) (1 : ℝ)).indicator (fun (x12 : ℝ) => ((↑((ArithmeticFunction.moebius : ℕ → ℤ) x9) : ℂ) / (↑x9.totient : ℂ) * ∑ x13 ∈ Finset.range (x8 + (1 : ℕ)), x2 ((↑x13 : ℝ) * (x12 - (↑x10 : ℝ) / (↑x9 : ℝ)))) ^ (2 : ℕ) * x2 (-(↑x8 : ℝ) * x12)) x11; ∀ (x9 : ℝ), (0 : ℝ) < x9 → ∃ (N : ℕ), ∀ (x12 : ℕ), N ≤ x12 → x12 < 2 * N → Even x12 → -(x9 * (↑x12 : ℝ)) ≤ ((∫ (x15 : ℝ) in (0 : ℝ)..(1 : ℝ), (x7 x12).indicator (x6 x12) x15) - x8 x12).re)
+    (hB : have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x4 x6) : ℂ) * x2 ((↑x6 : ℝ) * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 5 : ℝ)⌋₊; have x6 : ℕ → ℝ → ℂ := fun (x6 : ℕ) (x7 : ℝ) => x3 x6 x1 x7 ^ (2 : ℕ) * x2 (-(↑x6 : ℝ) * x7); have x7 : ℕ → Set ℝ := fun (x7 : ℕ) => {x8 : ℝ | ∃ (x9 : ℕ) (x10 : ℕ), x4 x7 < x9 ∧ (1 : ℕ) ≤ x9 ∧ x9 ≤ x5 x7 ∧ x10 ≤ x9 ∧ x10.Coprime x9 ∧ |x8 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x4 x7) : ℝ) * (↑x7 : ℝ) ^ (1 / 6 : ℝ) / ((↑x9 : ℝ) * (↑x7 : ℝ))}; have x8 : ℕ → ℂ := fun (x8 : ℕ) => ∑ x9 ∈ Finset.Ioc (x4 x8) (x5 x8), ∑ x10 ∈ Finset.range (x9 + (1 : ℕ)) with x10.Coprime x9, ∫ (x11 : ℝ) in (0 : ℝ)..(1 : ℝ), ({x12 : ℝ | |x12 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x4 x8) : ℝ) * (↑x8 : ℝ) ^ (1 / 6 : ℝ) / ((↑x9 : ℝ) * (↑x8 : ℝ))} ∩ Set.Ioc (0 : ℝ) (1 : ℝ)).indicator (fun (x12 : ℝ) => ((↑((ArithmeticFunction.moebius : ℕ → ℤ) x9) : ℂ) / (↑x9.totient : ℂ) * ∑ x13 ∈ Finset.range (x8 + (1 : ℕ)), x2 ((↑x13 : ℝ) * (x12 - (↑x10 : ℝ) / (↑x9 : ℝ)))) ^ (2 : ℕ) * x2 (-(↑x8 : ℝ) * x12)) x11; ∀ (x9 : ℝ), (0 : ℝ) < x9 → ∀ (N : ℕ), ∀ (x12 : ℕ), 2 * N ≤ x12 → Even x12 → -(x9 * (↑x12 : ℝ)) ≤ ((∫ (x15 : ℝ) in (0 : ℝ)..(1 : ℝ), (x7 x12).indicator (x6 x12) x15) - x8 x12).re) :
+    (have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x4 x6) : ℂ) * x2 ((↑x6 : ℝ) * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 5 : ℝ)⌋₊; have x6 : ℕ → ℝ → ℂ := fun (x6 : ℕ) (x7 : ℝ) => x3 x6 x1 x7 ^ (2 : ℕ) * x2 (-(↑x6 : ℝ) * x7); have x7 : ℕ → Set ℝ := fun (x7 : ℕ) => {x8 : ℝ | ∃ (x9 : ℕ) (x10 : ℕ), x4 x7 < x9 ∧ (1 : ℕ) ≤ x9 ∧ x9 ≤ x5 x7 ∧ x10 ≤ x9 ∧ x10.Coprime x9 ∧ |x8 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x4 x7) : ℝ) * (↑x7 : ℝ) ^ (1 / 6 : ℝ) / ((↑x9 : ℝ) * (↑x7 : ℝ))}; have x8 : ℕ → ℂ := fun (x8 : ℕ) => ∑ x9 ∈ Finset.Ioc (x4 x8) (x5 x8), ∑ x10 ∈ Finset.range (x9 + (1 : ℕ)) with x10.Coprime x9, ∫ (x11 : ℝ) in (0 : ℝ)..(1 : ℝ), ({x12 : ℝ | |x12 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x4 x8) : ℝ) * (↑x8 : ℝ) ^ (1 / 6 : ℝ) / ((↑x9 : ℝ) * (↑x8 : ℝ))} ∩ Set.Ioc (0 : ℝ) (1 : ℝ)).indicator (fun (x12 : ℝ) => ((↑((ArithmeticFunction.moebius : ℕ → ℤ) x9) : ℂ) / (↑x9.totient : ℂ) * ∑ x13 ∈ Finset.range (x8 + (1 : ℕ)), x2 ((↑x13 : ℝ) * (x12 - (↑x10 : ℝ) / (↑x9 : ℝ)))) ^ (2 : ℕ) * x2 (-(↑x8 : ℝ) * x12)) x11; ∀ (x9 : ℝ), (0 : ℝ) < x9 → ∃ (x11 : ℕ), ∀ (x12 : ℕ), x11 ≤ x12 → Even x12 → -(x9 * (↑x12 : ℝ)) ≤ ((∫ (x15 : ℝ) in (0 : ℝ)..(1 : ℝ), (x7 x12).indicator (x6 x12) x15) - x8 x12).re) := by
+  intro x1 x2 x3 x4 x5 x6 x7 x8
+  intro x9 hx9
+  obtain ⟨N, hN⟩ := hA x9 hx9
+  have hB' : ∀ (x12 : ℕ), (2 : ℕ) * N ≤ x12 → Even x12 → -(x9 * (↑x12 : ℝ)) ≤ ((∫ (x15 : ℝ) in (0 : ℝ)..(1 : ℝ), (x7 x12).indicator (x6 x12) x15) - x8 x12).re := by
+    intro x12 hx12 hev
+    exact hB x9 hx9 N x12 hx12 hev
+  refine ⟨N, ?_⟩
+  intro x12 hx12 hx12even
+  by_cases hcase : x12 < 2 * N
+  · exact hN x12 hx12 hcase hx12even
+  · have hge : (2 : ℕ) * N ≤ x12 := by
+      omega
+    exact hB' x12 hge hx12even

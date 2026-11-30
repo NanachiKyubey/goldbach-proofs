@@ -1,0 +1,14 @@
+[Unit]
+Description=Close competing PRs for newly published Goldbach proofs
+After=network-online.target goldbach-ci-proof-merge.service
+
+[Service]
+Type=oneshot
+LoadCredential=github-app.pem:/etc/goldbach-ci/github-app.pem
+LoadCredential=desk-secret:/etc/goldbach-ci/desk-secret
+ExecStart=/usr/bin/python3 -B /opt/goldbach-ci/controller/proof_siblings.py --database /var/lib/goldbach-ci-webhook/deliveries.db --private-key %d/github-app.pem --desk-secret-file %d/desk-secret --desk-url https://www.movan.tech/goldbach/api/desk
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/goldbach-ci-webhook
+ProtectHome=yes
+PrivateTmp=yes

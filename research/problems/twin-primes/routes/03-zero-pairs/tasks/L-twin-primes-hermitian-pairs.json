@@ -1,0 +1,20 @@
+{
+  "id": "L-twin-primes-hermitian-pairs",
+  "file": "lean/Conjectures/TwinPrimes/HermitianPairs.lean",
+  "module": "Conjectures.TwinPrimes.HermitianPairs",
+  "statement": "∀ (n : ℕ) (A : Fin n → Fin n → ℂ), (∀ i j, A j i = star (A i j)) → ((Finset.univ : Finset (Fin n × Fin n)).filter (fun z => z.1 ≠ z.2) |>.sum (fun z => A z.1 z.2)).im = 0",
+  "plain_statement": {
+    "zh": "新路线 · 零点对与相位 · TP-0021 · 使有限有序非对角总和为实",
+    "en": "New route · Zero pairs and phases · TP-0021 · Show that the finite ordered off-diagonal sum is real"
+  },
+  "brief": {
+    "zh": "交换两个编号，复共轭使虚部成对消去。",
+    "en": "Swap the two labels and pair conjugate imaginary parts."
+  },
+  "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/fcb6eac7534875d32d68030967e2deae6d686151/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedExplicitFormula.lean",
+  "program": "correlation",
+  "role": "lemma",
+  "parallel": true,
+  "depends_on": [],
+  "imports": []
+}

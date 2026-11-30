@@ -1,0 +1,14 @@
+{
+  "id": "exceptional-set-four-sevenths",
+  "title": {
+    "zh": "无条件哥德巴赫例外集 4/7 界",
+    "en": "An unconditional 4/7 Goldbach exceptional-set bound"
+  },
+  "description": {
+    "zh": "这条路线的产出是每个二倍区间内的例外个数上界。已核验的 L-goldbach-exception-four-sevenths-counting-bridge 用主弧下界和负能量估计得到 O(X^(4/7+ε)) 个例外。当前分析输入是 L-goldbach-exception-four-sevenths-negative-energy。排除剩余例外需要另一个逐点论证。",
+    "en": "This route bounds the number of exceptions in each dyadic interval. The verified L-goldbach-exception-four-sevenths-counting-bridge uses the major-arc floor and negative energy to give O(X^(4/7+ε)) exceptions. The analytical input is L-goldbach-exception-four-sevenths-negative-energy. Eliminating the remaining exceptions would require a pointwise argument."
+  },
+  "feeds": [
+    "arc-budget"
+  ]
+}

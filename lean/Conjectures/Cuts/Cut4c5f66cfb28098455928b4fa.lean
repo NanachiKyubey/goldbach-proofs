@@ -1,0 +1,66 @@
+import Mathlib
+
+-- child 1 zh: 在窗口左半段 (X−H, X−H/2] 上，哥猜例外偶数个数不超过 C*(H)/(1+log X)^A。
+-- child 1 en: On the left half (X-H, X-H/2] of the window, the exceptional even count is at most C times H over (1+log X)^A.
+-- child 2 zh: 在窗口右半段 (X−H/2+1, X] 上，同类例外个数也有同样的界。
+-- child 2 en: On the right half (X-H/2+1, X] of the window, the same exceptional count obeys the same bound.
+
+theorem Conjectures.Cuts.Cut4c5f66cfb28098455928b4fa
+    (h₁ : ∀ ε : ℝ, 0<ε → ∀ A : ℕ, ∃ C : ℝ, 0<C ∧ ∃ T : ℕ, ∀ X H : ℕ, T≤X → H≤X → (X:ℝ)^((1:ℝ)/18+ε) ≤ (H:ℝ) → ((((Finset.Icc (X-H) (X - H/2)).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card:ℝ)) ≤ C*(H:ℝ)/(1+Real.log (X:ℝ))^A)
+    (h₂ : ∀ ε : ℝ, 0<ε → ∀ A : ℕ, ∃ C : ℝ, 0<C ∧ ∃ T : ℕ, ∀ X H : ℕ, T≤X → H≤X → (X:ℝ)^((1:ℝ)/18+ε) ≤ (H:ℝ) → ((((Finset.Icc (X - H/2 + 1) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card:ℝ)) ≤ C*(H:ℝ)/(1+Real.log (X:ℝ))^A) :
+    (by
+  classical
+  exact ∀ ε : ℝ, 0<ε → ∀ A : ℕ, ∃ C : ℝ, 0<C ∧ ∃ T : ℕ, ∀ X H : ℕ, T≤X → H≤X → (X:ℝ)^((1:ℝ)/18+ε) ≤ (H:ℝ) → (((Finset.Icc (X-H) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p+q=n))).card:ℝ) ≤ C*(H:ℝ)/(1+Real.log (X:ℝ))^A) := by
+  classical
+  intro ε hε A
+  obtain ⟨C₁, hC₁, T₁, hT₁⟩ := h₁ ε hε A
+  obtain ⟨C₂, hC₂, T₂, hT₂⟩ := h₂ ε hε A
+  refine ⟨C₁ + C₂, by linarith, max T₁ T₂, ?_⟩
+  intro X H hX hH hXH
+  have hXt1 : T₁ ≤ X := le_trans (le_max_left T₁ T₂) hX
+  have hXt2 : T₂ ≤ X := le_trans (le_max_right T₁ T₂) hX
+  have b1 := hT₁ X H hXt1 hH hXH
+  have b2 := hT₂ X H hXt2 hH hXH
+  have hex : ∀ n : ℕ, (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p+q=n) ↔ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)) := by
+    intro n
+    constructor
+    · rintro ⟨p, q, hp, hq, hpq⟩
+      have hle : p ≤ n := by omega
+      have hnp : n - p = q := by omega
+      refine ⟨p, Finset.mem_range.mpr (by omega), hp, ?_⟩
+      rw [hnp]
+      exact hq
+    · rintro ⟨p, hp, hpp, hnp⟩
+      have hple : p ≤ n := by
+        have := Finset.mem_range.mp hp
+        omega
+      exact ⟨p, n - p, hpp, hnp, by omega⟩
+  have hsub : ((Finset.Icc (X-H) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p+q=n))) ⊆
+      ((Finset.Icc (X-H) (X - H/2)).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))) ∪ ((Finset.Icc (X - H/2 + 1) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))) := by
+    intro n hn
+    simp only [Finset.mem_filter, Finset.mem_union] at hn ⊢
+    obtain ⟨hmem, heven, hno⟩ := hn
+    have hb : ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)) := fun hx => hno ((hex n).mpr hx)
+    rcases Finset.mem_Icc.mp hmem with ⟨hlo, hhi⟩
+    by_cases h : n ≤ X - H/2
+    · exact Or.inl ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, heven, hb⟩
+    · have hgt : X - H/2 < n := by omega
+      exact Or.inr ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, heven, hb⟩
+  have hcard := Finset.card_le_card hsub
+  have hcu := Finset.card_union_le ((Finset.Icc (X-H) (X - H/2)).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))) ((Finset.Icc (X - H/2 + 1) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p))))
+  have hnat : ((Finset.Icc (X-H) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p+q=n))).card
+      ≤ ((Finset.Icc (X-H) (X - H/2)).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card + ((Finset.Icc (X - H/2 + 1) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card := le_trans hcard hcu
+  have hR : (((Finset.Icc (X-H) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p+q=n))).card : ℝ)
+      ≤ (((Finset.Icc (X-H) (X - H/2)).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card : ℝ) + (((Finset.Icc (X - H/2 + 1) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card : ℝ) := by
+    exact_mod_cast hnat
+  have b1' : (((Finset.Icc (X-H) (X - H/2)).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card : ℝ) ≤ C₁ * ((H:ℝ)/(1+Real.log (X:ℝ))^A) := by
+    convert b1 using 2
+    ring
+  have b2' : (((Finset.Icc (X - H/2 + 1) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p ∈ Finset.range (n+1), Nat.Prime p ∧ Nat.Prime (n-p)))).card : ℝ) ≤ C₂ * ((H:ℝ)/(1+Real.log (X:ℝ))^A) := by
+    convert b2 using 2
+    ring
+  have hid : (C₁ + C₂) * ((H:ℝ)/(1+Real.log (X:ℝ))^A) = C₁ * ((H:ℝ)/(1+Real.log (X:ℝ))^A) + C₂ * ((H:ℝ)/(1+Real.log (X:ℝ))^A) := by ring
+  have hkey : (((Finset.Icc (X-H) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p+q=n))).card : ℝ) ≤ (C₁ + C₂) * ((H:ℝ)/(1+Real.log (X:ℝ))^A) := by
+    linarith [hR, b1', b2', hid]
+  calc (((Finset.Icc (X-H) X).filter (fun n : ℕ => Even n ∧ ¬ (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p+q=n))).card : ℝ) ≤ (C₁ + C₂) * ((H:ℝ)/(1+Real.log (X:ℝ))^A) := hkey
+    _ = (C₁ + C₂) * (H:ℝ) / (1+Real.log (X:ℝ))^A := by ring

@@ -1,0 +1,142 @@
+⚠ [6906/7209] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteAbel
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Data.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6907/7209] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiFiniteAbel:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Data.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiFiniteAbel.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7126/7209] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainRatioBound
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7127/7209] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainRatioBound:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainRatioBound.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7128/7209] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainTermNormalization
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean:15:44: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean:15:52: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean:15:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7129/7209] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiMainTermNormalization:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiMainTermNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7130/7209] Replayed MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiPowerCoordinates
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiPowerCoordinates.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7131/7209] Ran MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiPowerCoordinates:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiPowerCoordinates.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7132/7209] Replayed MathlibNt.SieveTheory.Switching.SuzukiPrimeSums
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7133/7209] Ran MathlibNt.SieveTheory.Switching.SuzukiPrimeSums:irArts
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/Switching/SuzukiPrimeSums.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7190/7209] Replayed MathlibNt.SieveTheory.LinearSieve.FiniteWeights
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Algebra.Order.Floor.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.AlmostPrime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:1:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:307:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:310:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:327:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:327:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:334:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:334:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean:765:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [7191/7209] Ran MathlibNt.SieveTheory.LinearSieve.FiniteWeights:irArts
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Algebra.Order.Floor.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.Harmonic.EulerMascheroni` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.AlmostPrime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LinearSieve/FiniteWeights.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7204/7209] Built MathlibNt.Analysis.MovingIntervalIntegral (1.3s)
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7205/7209] Ran MathlibNt.Analysis.MovingIntervalIntegral:irArts
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/Analysis/MovingIntervalIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7206/7209] Built MathlibNt.SieveTheory.LiLiuGoldbachB8DiagonalStrip (1.3s)
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean:38:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean:41:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [7207/7209] Ran MathlibNt.SieveTheory.LiLiuGoldbachB8DiagonalStrip:irArts
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathlibNt/SieveTheory/LiLiuGoldbachB8DiagonalStrip.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7208/7209] Built MathlibNt.SieveTheory.LinearSieve.Suzuki.SuzukiLowerDepthFourMass (1.5s)
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLowerDepthFourMass.lean:96:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathlibNt/SieveTheory/LinearSieve/Suzuki/SuzukiLowerDepthFourMass.lean:99:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Build completed successfully (7209 jobs).

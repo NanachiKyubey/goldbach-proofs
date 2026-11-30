@@ -1,5 +1,5 @@
-name = "pequalnp"
-defaultTargets = ["PEqualNP"]
+name = "conjectures"
+defaultTargets = ["ResearchSupport"]
 
 # Mathlib is pinned to one commit (the v4.36.0 release). The Lean version in
 # lean-toolchain is the one that commit names. Change both together or neither.
@@ -9,9 +9,13 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "PEqualNP"
+name = "ResearchSupport"
 
-# Fixtures for the checker's own suite (tools/check-lean.test.mjs). Never a default target.
+[[lean_lib]]
+name = "Conjectures"
+globs = ["Conjectures.+"]
+
+# The GRH verification workflow builds and checks CheckerSuite.GRHConsumer.
 [[lean_lib]]
 name = "CheckerSuite"
 
@@ -20,3 +24,26 @@ name = "CheckerSuite"
 name = "checklemma"
 root = "CheckLemma"
 supportInterpreter = true
+
+# GRH source uses the elaboration options of the upstream proof.
+[[lean_lib]]
+name = "GRHCompact"
+roots = ["ResearchSupport.GRHSource"]
+moreLeanArgs = ["--tstack=400000"]
+
+# The completed GRH adaptation (Migrated/lsernau/grh-lean/grh_show_term), built as modules of
+# this package so a judged proof can import Main, Statements, Lib.* and New.*, and the trusted
+# baseline carries their oleans. The compact edition is not built and cannot be imported.
+[[lean_lib]]
+name = "GRH"
+srcDir = "Migrated/lsernau/grh-lean/grh_show_term/src"
+globs = ["Lib.+", "New.+"]
+roots = ["Main", "Statements"]
+moreLeanArgs = ["--tstack=400000"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000

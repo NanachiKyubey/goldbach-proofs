@@ -1,0 +1,819 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+% Version 2 source and release statistics.
+\newcommand{\FinalCommit}{\href{https://github.com/Visio-Vanitas/buchstab-switching/tree/c47c50856b45ccc869e226bc2b252ff3b251286d/k2}{\texttt{c47c50856b45}}}
+\newcommand{\RepoURL}{\href{https://github.com/Visio-Vanitas/buchstab-switching/tree/feat/k2-pure-grh-v436}{\texttt{Visio-Vanitas/buchstab-switching}}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+% Packages & Typography (Pure English, standard pdflatex / arXiv / Zenodo)
+% =============================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,decorations.pathreplacing}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{HTML}{1A4B8C}
+\definecolor{codebg}{HTML}{F7F8FA}
+\definecolor{codeframe}{HTML}{D8DEE9}
+\definecolor{accentgold}{HTML}{8A5A00}
+\definecolor{eastblue}{HTML}{1B4F72}
+\definecolor{westgreen}{HTML}{145A32}
+\definecolor{smallgray}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={A Lean 4 Formalization of the 1+2 Problem under Dirichlet GRH above 4 x 10 to the 18},
+  pdfauthor={Zhengwang Luo, Xidan Song, Contributors from Million Youth's Goldbach Organization},
+  pdfsubject={11P32, 11N36, 68V20}
+}
+
+% Clean running headers without extra package dependencies
+\makeatletter
+\def\ps@zenodo{%
+  \def\@oddhead{\footnotesize\itshape Complete Lean 4 Formalization of the $1+2$ Problem under GRH \hfill \normalfont\footnotesize\thepage}%
+  \def\@evenhead{\normalfont\footnotesize\thepage \hfill \footnotesize\itshape Z.~Luo, X.~Song, and Contributors from Million Youth's Goldbach Organization}%
+  \def\@oddfoot{}%
+  \def\@evenfoot{}%
+}
+\makeatother
+\pagestyle{zenodo}
+
+% Lean 4 listing style using mathescape for clean Unicode/math rendering
+\lstdefinelanguage{Lean4}{
+  morekeywords={theorem,lemma,def,noncomputable,structure,where,by,let,in,if,then,else,
+    import,open,scoped,namespace,end,Prop,Type,Nat,Int,Real,Bool,Even,forall,exists,
+    set_option,private,inductive,match,with,fun},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{
+  language=Lean4,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{linkblue},
+  commentstyle=\itshape\color{gray},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  breaklines=true,
+  mathescape=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=0.4em,
+  xrightmargin=0.4em,
+  aboveskip=0.65em,
+  belowskip=0.65em
+}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenient macros (allow line breaks at underscores & slashes inside \code)
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareRobustCommand{\code}[1]{\relax\ifmmode\text{\small\ttfamily #1}\else{\small\ttfamily\def\_{\textunderscore\allowbreak}\def\/{/\allowbreak}#1}\fi}
+\newcommand{\VN}{V_N}
+\newcommand{\JN}{J_N}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\emergencystretch=1.5em
+
+\begin{document}
+\thispagestyle{plain}
+
+% =============================================================================
+% Title, Epigraph, Authors, Organization, Affiliations & Date Block
+% =============================================================================
+\begin{center}
+  {\Large\bfseries A Lean 4 Formalization of the $1+2$ Problem\\[0.2em]
+  under Dirichlet GRH for $N \ge 4 \times 10^{18}$\par}
+  \vspace{0.75em}
+  {\color{accentgold}\itshape Dedicated to the 60th Anniversary of Chen's Theorem (1966--2026): Mathematics for the Millions.\par}
+  \vspace{1.05em}
+  {\large Zhengwang Luo$^{1}$ \qquad Xidan Song$^{2,*}$\par}
+  \vspace{0.35em}
+  {\normalsize Contributors from Million Youth's Goldbach Organization\par}
+  \vspace{0.55em}
+  {\small
+    $^{1}$Sichuan University, \href{mailto:luozhengwang@stu.scu.edu.cn}{\texttt{luozhengwang@stu.scu.edu.cn}}\\
+    $^{2}$Wuhan University, \href{mailto:liuqingdamafen@whu.edu.cn}{\texttt{liuqingdamafen@whu.edu.cn}}\\
+    $^{*}$Corresponding author\par}
+  \vspace{0.55em}
+  {\small 29 November 2026 \quad (Artifact Commit: \FinalCommit)\par}
+\end{center}
+\vspace{0.6em}
+
+\begin{abstract}
+We present an independent, end-to-end formalization in Lean~4 (\code{v4.36.0}) and Mathlib of the $1+2$ problem for even integers $N \ge 4\times10^{18}$ under the Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions. Our top-level result is organized into two layers. The project checks its copies of the GRH and representation predicates against \code{Challenge.lean} by definitional equality (\code{Iff.rfl}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Theorem~\ref{thm:pure-grh} (Pure GRH, $N \ge 4 \times 10^{18}$):} Assuming solely \code{DirichletLNonvanishing\-RightOfHalf}, every even integer $N \ge 4 \times 10^{18}$ satisfies $N = p + m$ with $p$ prime, $m > 0$, and $\Omega(m) \le 2$.
+  \item \textbf{Corollary~\ref{cor:all-even} (All Even Integers, $N \ge 4$):} Paired with the explicit finite verification interface \code{SmallEvenPremise} on $4 \le N < 4 \times 10^{18}$ (corresponding to the empirical Goldbach verification of Oliveira e Silva, Herzog, and Pardi up to $4 \times 10^{18}$), every even integer $N \ge 4$ satisfies \code{AllEvenPrimePlusAlmostPrime 2}.
+\end{enumerate}
+The proof spans three complementary analytic regimes inside a single Lean~4 kernel without external third-party Lean repositories, without \code{native\_decide}, without floating-point arithmetic, without Schoenfeld-type prime-counting axioms, and without unverified witness tables: (i)~a compact fine West Track of $1{,}885$ contiguous switching cells on $[4 \times 10^{18}, 10^{1600}]$ ($\log N \in [42.83, 3685]$) incorporating exact stopping-tree maximum weights, folded-head deletion monotonicity across all $\sigma \in [0,1]$, clamped non-negative zero-density constants $G_\alpha \ge 0$, kernel-verified SWAR prime bitmasks covering all $9{,}950{,}345$ odd primes $\le 178{,}482{,}300$ ($u \le 19$), a native pure-GRH Riemann--von Mangoldt and Schoenfeld-scale Chebyshev bound $|\psi(x)-x| \le \frac{199}{5000}\sqrt{x}\log^2 x$ for $x \ge e^{19}$ certifying all $3{,}440$ bins across all $6$ shared prime grids under pure GRH alone, $4{,}920$ decoupled pure-kernel ordinary witness modules (\code{OrdinaryAllChunks}) with full metadata soundness (\code{HeadProfSwarSound}, \code{Bins18Sound}, \code{TreeMetaTabCheck}), and pure-kernel switched witness suites (\code{SwitchedAllChunks}); (ii)~a first-principles self-verifying coarse plain-linear bridge (\code{CoarseLinearBridge.coarse\_1e1600\_to\_1e25000\_pure\_grh}) across $[10^{1600}, 10^{25000}]$ ($\log N \in [3684, 57600]$) spanning $551$ cells across $242$ pure-kernel certificate modules (for $2{,}436$ kernel-verified finite cells in total); and (iii)~an asymptotic pure-GRH East Track (\code{EastTrackClosure.chen\_above\_1e25000\_pure\_grh}) on $[10^{25000}, \infty)$ combining a native Bochner--Weil smooth explicit formula, a sharp Ces\`aro explicit formula, a two-stage bilinear Bordignon--Johnston--Starichkova linear sieve with $128$-panel kernel-certified Stieltjes quadrature, and a smoothed Selberg $\Lambda^2$ + semiprime bilinear dispersion bound. The release audit checked 247 axiom lists against \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+
+\medskip
+\noindent\textbf{MSC 2020:} Primary 11P32; Secondary 11N36, 68V20.\\
+\noindent\textbf{Keywords:} Chen's theorem, Goldbach problem, $1+2$ representation, Generalized Riemann Hypothesis, Lean~4, Mathlib, formal verification, linear sieve, Selberg sieve, explicit formulas.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% =============================================================================
+
+In 1966, Chen Jingrun announced \cite{Chen1966}---and in 1973 published the complete proof of \cite{Chen1973}---the celebrated $1+2$ theorem: every sufficiently large even integer $N$ can be written as $N = p + m$, where $p$ is prime and $m$ is a positive integer with $\Omega(m) \le 2$ (a prime or a semiprime, counting prime factors with multiplicity). Six decades later, Chen's switching principle remains the closest known unconditional theorem to the binary Goldbach conjecture.
+
+Making Chen's theorem fully \emph{explicit}---replacing ``sufficiently large'' by a concrete threshold---has required sustained developments across linear sieve theory \cite{Buchstab1937,Selberg1947,JurkatRichert1965,HalberstamRichert1974,Iwaniec1980Rosser,Iwaniec1980Linear,FriedlanderIwaniec2010} and explicit prime distribution estimates \cite{Bombieri1965,Schoenfeld1976,IwaniecKowalski2004,MontgomeryVaughan2007}. Unconditionally, Yamada \cite{Yamada2015} established the first explicit threshold $N > \exp(\exp(36))$, which Bordignon, Johnston, and Starichkova \cite{BordignonJohnstonStarichkova2025} sharpened to $\exp(\exp(32.7))$ via an explicit linear sieve with exact delay-differential error control. In the complementary all-even direction, Johnston and Starichkova \cite{JohnstonStarichkova2022} proved $N = p + P_{395}$ unconditionally and $N = p + P_{31}$ under the Generalized Riemann Hypothesis (GRH) for all even $N \ge 4$, anchored at the bottom by the empirical Goldbach verification of Oliveira e Silva, Herzog, and Pardi \cite{OliveiraESilva2014} for all even $4 \le N \le 4 \times 10^{18}$.
+
+This paper reports an independent, complete, machine-checked Lean~4 \cite{deMouraUllrich2021} and Mathlib \cite{Mathlib2020} formalization closing the entire gap from $4 \times 10^{18}$ to $\infty$ for the $1+2$ problem under GRH alone, with every analytic estimate, sieve inequality, quadrature bound, prime table, dynamic-programming recurrence, and stopping tree checked inside Lean's trusted kernel.
+
+\subsection{Formal Statements of the Main Results}
+
+To eliminate any ambiguity about definitions or hidden hypotheses, the GRH and representation predicates appear in the standalone Mathlib-only specification file \code{Challenge.lean}, and \code{AxiomsCheckK2.lean} checks definitional equality (\code{Iff.rfl}) between the specification file and the library copies. The GRH predicate \code{DirichletLNonvanishingRightOfHalf} matches verbatim the Mathlib-only statement used in upstream GRH formalizations:
+\begin{lstlisting}[caption={Core formal specification in \code{Challenge.lean} (Mathlib-only).},label=lst:challenge]
+def DirichletLNonvanishingRightOfHalf : Prop :=
+  $\forall$ (N : $\mathbb{N}$) [NeZero N] ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (s : $\mathbb{C}$),
+    1 / 2 < s.re $\to$ ($\chi \ne$ 1 $\vee$ s $\ne$ 1) $\to$ DirichletCharacter.LFunction $\chi$ s $\ne$ 0
+
+def AllEvenPrimePlusAlmostPrime (K : $\mathbb{N}$) : Prop :=
+  $\forall$ N : $\mathbb{N}$, 4 $\le$ N $\to$ Even N $\to$
+    $\exists$ p m : $\mathbb{N}$, p.Prime $\wedge$ 0 < m $\wedge$ N = p + m $\wedge$ $\Omega$ m $\le$ K
+\end{lstlisting}
+
+We separate the purely analytic GRH theorem from the finite empirical Goldbach verification below $4 \times 10^{18}$ into two explicit layers.
+
+\begin{theorem}[Pure GRH, $N \ge 4 \times 10^{18}$; Lean: \code{chen\_above\_4e18\_pure\_grh}]
+\label{thm:pure-grh}
+Assuming solely \code{DirichletLNonvanishingRightOfHalf}, every even integer $N \ge 4 \times 10^{18}$ admits a representation
+\[
+  N = p + m, \qquad p \text{ prime}, \qquad m > 0, \qquad \Omega(m) \le 2.
+\]
+No auxiliary prime-counting tables, Schoenfeld bounds, zero-density literature axioms, or empirical verification hypotheses are assumed.
+\end{theorem}
+
+\begin{corollary}[All Even Integers, $N \ge 4$; Lean: \code{all\_even\_one\_plus\_two\_pure\_grh}]
+\label{cor:all-even}
+Assuming \code{DirichletLNonvanishingRightOfHalf} together with the explicit finite verification interface
+\begin{multline*}
+  \code{SmallEvenPremise} \;\coloneqq\; \forall N : \N,\; \mathrm{Even}\,N \to 4 \le N \to N < 4 \cdot 10^{18} \\
+  \to \exists p\,q : \N,\; p.\mathrm{Prime} \wedge q.\mathrm{Prime} \wedge p + q = N
+\end{multline*}
+(corresponding to \cite{OliveiraESilva2014}, with a zero-\code{native\_decide} Lean kernel verification on $4 \le N < 200$ included as a sanity check in \code{CitedPremisesK2.lean}), every even integer $N \ge 4$ satisfies \code{AllEvenPrimePlusAlmostPrime 2}.
+\end{corollary}
+
+\noindent\begin{minipage}{\linewidth}
+In Lean~4, the signatures take the exact form:
+\begin{lstlisting}[caption={Two-layer theorem signatures using predicates checked against \code{Challenge.lean}.},label=lst:main-theorems]
+theorem chen_above_4e18_pure_grh
+    (hGRH : External.DirichletLNonvanishingRightOfHalf) :
+    $\forall$ N : $\mathbb{N}$, 4 * 10 ^ 18 $\le$ N $\to$ Even N $\to$
+      $\exists$ p m : $\mathbb{N}$, p.Prime $\wedge$ 0 < m $\wedge$ N = p + m $\wedge$ $\Omega$ m $\le$ 2
+
+theorem all_even_one_plus_two_pure_grh
+    (hGRH : External.DirichletLNonvanishingRightOfHalf)
+    (hSmall : External.SmallEvenPremise) :
+    AllEvenPrimePlusAlmostPrime 2
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Three-Interval Proof Architecture}
+
+A central obstacle in formalizing an explicit all-even Chen theorem under GRH is the vast dynamic range separating $4 \times 10^{18}$ ($\log N \approx 42.833$) from the asymptotic regime where universal sieve constants stabilize. Rather than attempting a single uniform bound across all scales, we partition $[4, \infty)$ into four contiguous, overlapping regimes---one empirical interface below $4 \times 10^{18}$ and three completely formalized pure-GRH intervals above $4 \times 10^{18}$---as illustrated in Figure~\ref{fig:arch} and summarized in Table~\ref{tab:regimes}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.35cm and 0.24cm,
+  box/.style={
+    rectangle, rounded corners=4pt, draw=#1!80!black, fill=#1!8,
+    thick, align=center, minimum height=2.2cm, text width=3.32cm,
+    font=\footnotesize
+  },
+  arr/.style={-{Stealth[length=5.5pt]}, thick, draw=black!70}
+]
+  \node[box=smallgray] (r0) {
+    \textbf{Regime 0 (Interface)}\\[2pt]
+    $4 \le N < 4 \times 10^{18}$\\[2pt]
+    \code{SmallEvenPremise}\\
+    {\scriptsize Empirical Goldbach \cite{OliveiraESilva2014}}\\
+    {\scriptsize ($\Omega(q)=1 \le 2$)}
+  };
+  \node[box=westgreen, right=of r0] (r1) {
+    \textbf{West Track I (Fine)}\\[2pt]
+    $4 \times 10^{18} \le N \le 10^{1600}$\\
+    {\scriptsize $\log N \in [42.83, 3685]$}\\[2pt]
+    \code{CoverBridge}\\
+    {\scriptsize $1{,}885$ fine cells}\\
+    {\scriptsize Ord + Switched kernel}
+  };
+  \node[box=westgreen, right=of r1] (r2) {
+    \textbf{West Track II (Coarse)}\\[2pt]
+    $10^{1600} \le N \le 10^{25000}$\\
+    {\scriptsize $\log N \in [3684, 57600]$}\\[2pt]
+    {\scriptsize\ttfamily CoarseLinearBridge}\\
+    {\scriptsize $551$ coarse cells}\\
+    {\scriptsize $242$ pure-kernel certs}
+  };
+  \node[box=eastblue, right=of r2] (r3) {
+    \textbf{East Track (Tail)}\\[2pt]
+    $N \ge 10^{25000}$\\
+    {\scriptsize $\log N \ge 57564.6$}\\[2pt]
+    \code{EastTrackClosure}\\
+    {\scriptsize Bochner EF + 2-Stage BJS}\\
+    {\scriptsize Selberg $\Lambda^2$ + Dispersion}
+  };
+
+  \draw[arr] (r0) -- (r1);
+  \draw[arr] (r1) -- (r2);
+  \draw[arr] (r2) -- (r3);
+
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror},thick,linkblue]
+    ([yshift=-6pt]r1.south west) -- ([yshift=-6pt]r3.south east)
+    node[midway,below=7pt,font=\footnotesize\bfseries,text=linkblue]
+    {Theorem~\ref{thm:pure-grh}: 100\% Formalized Pure-GRH Proof (\code{chen\_above\_4e18\_pure\_grh})};
+\end{tikzpicture}
+\caption{End-to-end four-regime architecture of the formalization ($2{,}436$ kernel-verified finite cells = $1{,}885$ fine + $551$ coarse, plus the asymptotic pure-GRH tail). Exact dyadic Taylor endpoint bridges verify $e^{42.83} < 4 \times 10^{18}$, $e^{3684} < 10^{1600} < e^{3685}$, and $10^{25000} < e^{57600}$, guaranteeing zero gaps between consecutive intervals.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the four intervals covering all even integers $N \ge 4$.}
+\label{tab:regimes}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}clllp{4.7cm}@{}}
+\toprule
+Regime & $N$ Range & $\log N$ Bridge & Entry Module & Core Method \\
+\midrule
+0 & $[4,\, 4\times 10^{18})$ & --- & \code{SmallEvenPremise} & Finite Goldbach interface \cite{OliveiraESilva2014} \\
+1 & $[4\times 10^{18},\, 10^{1600}]$ & $[42.83,\, 3685]$ & \code{CoverBridge} & $1{,}885$ fine cells ($1{,}296$ quad + $589$ lin.), $3{,}440$ pure-GRH grid bins (SWAR $u \le 19$ + native RvM/Schoenfeld $u \ge 19$), \code{OrdinaryAllChunks} + \code{SwitchedAllChunks} \\
+2 & $[10^{1600},\, 10^{25000}]$ & $[3684,\, 57600]$ & \code{CoarseLinearBridge} & $551$ coarse plain-linear cells ($242$ kernel certs across \code{CoarseChunk00..07}, $\mathrm{step} \in \{2,\dots,64\}$) \\
+3 & $[10^{25000},\, \infty)$ & $[57564.6,\, \infty)$ & \code{EastTrackClosure} & Bochner EF + 2-stage BJS (128 panels) + Selberg $\Lambda^2$ dispersion \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Summary of Contributions and Contemporaneous Work}
+
+Our work makes four primary contributions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Pure-GRH Analytic Infrastructure in Native Lean~4:} We formalize a self-contained complex-analytic stack (\code{External\/SmoothExplicitFormula\/} and \code{PureGRH*}) establishing the Bochner--Weil smooth explicit formula, a sharp all-$x > 0$ Ces\`aro explicit formula, an explicit one-sided Riemann--von Mangoldt zero-counting bound (\code{PureGRHRvM.riemannVonMangoldt\_upper}), a native pure-GRH Schoenfeld-scale Chebyshev bound $|\psi(x) - x| \le \frac{199}{5000}\sqrt{x}\log^2 x$ for $x \ge e^{19}$ (\code{PureGRHSchoenfeld.abs\_chebyshev\_psi\_sub\_le\_schoenfeld\_of\_grh}) eliminating Schoenfeld's external tables \cite{Schoenfeld1976}, all-levels Mertens conditions ($p_* \in \{29, 151, 10^{10}, 10^{28}\}$), and sharp quadratic and linear arithmetic-progression explicit formulas directly from \code{DirichletLNonvanishingRightOfHalf}.
+  \item \textbf{Independent Asymptotic East Track ($N \ge 10^{25000}$):} We introduce a two-stage bilinear BJS factorization splitting primes at $z_0 = 10^{28}$ that bypasses the single-stage $C_1$ constant floor, paired with a smoothed Selberg $\Lambda^2$ and semiprime bilinear dispersion proof avoiding both Whitney hyperbola tilings and Robin's $\Omega$-bound (\code{EastTrackClosure.chen\_above\_1e25000\_pure\_grh}, 100\% proved under standard axioms only).
+  \item \textbf{Complete Single-Kernel West Track ($[4\times 10^{18}, 10^{25000}]$, $2{,}436$ Finite Cells):} We formalize every analytic, combinatorial, and numerical step across all $1{,}885$ fine switching cells on $[4\times 10^{18}, 10^{1600}]$ and all $551$ coarse plain-linear cells on $[10^{1600}, 10^{25000}]$, resolving three subtle analytic rigor issues (exact stopping-tree weights, folded-head deletion monotonicity, and non-negative clamped zero-density constants $G_\alpha \ge 0$), certifying all $9{,}950{,}345$ odd primes $\le 178{,}482{,}300$ via $16$ pure-kernel SWAR shards and all $3{,}440$ bins across all $6$ prime grids under pure GRH, and kernel-verifying every ordinary witness ($4{,}920$ decoupled modules in \code{OrdinaryAllChunks} plus \code{HeadProfSwarSound}, \code{Bins18Sound}, and \code{TreeMetaTabCheck}), every switched witness suite (\code{SwitchedAllChunks}), and all $242$ coarse certificate modules (\code{CoarseLinearBridge}).
+  \item \textbf{Kernel-Scale Verification Engineering \& Open Community Auditing:} Through normalized \code{SciHi} arithmetic, Braun trees, RLE witness trees, segmented GMP SWAR shards with \code{Elab.async false}, incremental \code{SciHi.mul} grids, micro-sharded coarse and trajectory witnesses, and $126\times$ DP deduplication, the entire formalization verifies inside Lean's trusted kernel with zero \code{native\_decide}, complemented by a standardized \code{reproduction-reports\/} directory inviting independent community verification PRs.
+\end{enumerate}
+
+\paragraph{\textbf{Contemporaneous Peer Work.}}
+This formalization was developed contemporaneously with the independent Chinese research team \textbf{Our Proof} (led by Zihao Shen and Nero Ziyu Li; repository \code{Our-Proof\/The-global-1-plus-2-Goldbach-conjecture}), who also tackled the global $1+2$ problem under GRH on the 60th anniversary of Chen's theorem (covering $2{,}020$ intervals on $[42.83, 4600]$ numerically and formalizing Sections~2 and~3 on $[42.83, 43]$ and $\log N \ge 4600$ in Lean). We welcome this contemporaneous independent effort by a fellow Chinese research group and encourage readers to compare and cross-check both approaches. While sharing the classical mathematical heritage of Chen's switching method \cite{Chen1973}, Rosser--Iwaniec linear sieves \cite{Iwaniec1980Rosser,Iwaniec1980Linear}, and GRH explicit formulas, our work provides an independent end-to-end Lean~4 formalization covering the entire range $[4\times 10^{18}, \infty)$ ($2{,}436$ kernel-verified finite cells plus the pure-GRH asymptotic tail) with distinct foundational choices:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Zero third-party Lean repository dependencies:} The codebase depends exclusively on \code{leanprover\/lean4:v4.36.0} and pinned \code{Mathlib} (\code{fc4f59e5}), importing zero external analytic number theory or zeta-function Lean packages.
+  \item \emph{Independent East Track:} Our asymptotic tail above $10^{25000}$ is proved via a native Bochner--Weil smooth explicit formula, two-stage bilinear BJS sieve, and smoothed Selberg $\Lambda^2$ + semiprime bilinear dispersion rather than sharp-cutoff linear-sieve reductions.
+  \item \emph{End-to-end Lean~4 coverage across all $2{,}436$ finite cells on $[4\times 10^{18}, 10^{25000}]$:} Rather than certifying intermediate ranges only in external numerical scripts or assuming unverified witness tables, every one of the $1{,}885$ fine switching cells on $[4\times 10^{18}, 10^{1600}]$ and every one of the $551$ coarse plain-linear cells on $[10^{1600}, 10^{25000}]$ is sound-proved and kernel-verified end-to-end in Lean~4.
+  \item \emph{Pure-GRH native RvM/Schoenfeld and zero \code{native\_decide}:} Every prime-counting, Riemann--von Mangoldt, Schoenfeld-scale, Mertens, and Euler-product estimate is derived strictly from \code{DirichletLNonvanishingRightOfHalf} plus kernel-checked finite prime bitmasks, and every computational check runs inside Lean's kernel (\code{decide} / \code{decide +kernel}) with zero \code{Lean.ofReduceBool} or \code{Lean.trustCompiler} axioms.
+\end{itemize}
+
+% =============================================================================
+\section{Pure-GRH Analytic Foundations in Native Lean 4.36.0}
+\label{sec:analytic}
+% =============================================================================
+
+A defining feature of our formalization is that \emph{every} analytic input required by both the East Track and the West Track is proved from scratch in native Lean~4.36.0 + Mathlib from \code{DirichletLNonvanishingRightOfHalf} alone, without external analytic packages or cited prime-counting axioms.
+
+\subsection{Bochner--Weil Smooth Explicit Formula and Odd-Squarefree Density}
+
+The sub-package \code{BuchstabSwitchingK2\/External\/SmoothExplicitFormula\/} formalizes contour-shifted Mellin explicit formulas via five core building blocks:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \code{RectangleResidueMultiplicity.lean} ($378$ LOC): Cauchy rectangle residue identity handling poles and zeros of arbitrary finite analytic multiplicity.
+  \item \code{MellinDirichletIdentity.lean} ($399$ LOC): absolute vertical Mellin inversion on $\operatorname{Re}(s) = 3/2$ connecting Dirichlet series $-L'/L(s,\chi)$ to smoothed von Mangoldt sums.
+  \item \code{RightHalfPlaneLandau.lean} ($2{,}050$ LOC): Blaschke and Borel--Carath\'eodory zero-density and logarithmic-derivative bounds in the right half-plane under GRH, including \code{local\_expansion\_LFunction\_at\_height}, \code{norm\_logDeriv\_LFunction\_quarter\_le\_of\_grh}, and good horizontal shift heights \code{exists\_good\_shift\_height\_LFunction}.
+  \item \code{BochnerKernel.lean} ($1{,}826$ LOC): constructs an explicit globally $C^2$, compactly supported autocorrelation kernel \code{bochnerAuto} from the polynomial base $b(v) = (\frac{361}{400} - v^2)(1 + v^2)$ on $[-\frac{19}{20}, \frac{19}{20}]$, giving a real, nonnegative Mellin transform for the auxiliary kernel on the critical line. The translated kernel acquires the phase $e^{-39i\gamma/20}$, preserving this value as the modulus of its transform. Both kernels have $O(|y|^{-4})$ Mellin decay along vertical lines via two-fold integration by parts. Rescaled onto $(0,1)$, \code{bochnerKernel} satisfies support inside $[\delta, 1-\delta]$ with $\delta = \frac{1}{50}$, unit mass $\int_0^1 \Phi_{\mathrm{Boch}}(u)\dd u = 1$ (\code{integral\_bochnerKernel}), and peak bound $\Phi_{\mathrm{Boch}}(u) \le \frac{47}{10}$ (\code{bochnerKernel\_le}).
+  \item \code{BochnerWeilExplicitFormula.lean} ($3{,}928$ LOC): shows \code{bochnerKernel\_smoothExplicitFormula} directly from \code{UpstreamGRHPremise}, yielding for every $x \ge X_0 = 10^{40}$, every $1 \le d \le \sqrt{x}$, and every $(a, d) = 1$,
+  \begin{equation}
+  \label{eq:bochner-ef}
+    \bigl|\code{smoothedRemAP}(\Phi_{\mathrm{Boch}}, x, d, a)\bigr|
+    \;\le\;
+    \Bigl(\frac{3}{2}\log d + 95\Bigr)\sqrt{x}.
+  \end{equation}
+\end{itemize}
+
+When assembling the combined linear-sieve remainder over all divisors $d \in \mathcal{D}_L$ and $q d \in q \mathcal{D}_U(q)$ in \code{KernelSieveAssemblyK2.lean} ($1{,}240$ LOC), every modulus $m \in \code{combinedModuli}(L, U)$ is odd and squarefree (\code{combinedModuli\_odd\_squarefree}). By explicit Chinese Remainder inclusion-exclusion over odd prime squares $\{3^2, 5^2, \dots, 19^2\}$ ($\frac{1}{2}\prod_{3 \le p \le 19}(1 - p^{-2}) = \frac{6115295232}{14933966047} \approx 0.409489 < \frac{41}{100}$), \code{card\_combinedModuli\_le\_sqfree} proves for every $D_{\max} \ge 10^{20}$:
+\begin{equation}
+\label{eq:sqfree-density}
+  \#\code{combinedModuli}(L, U) \;\le\; \frac{41}{100}\, D_{\max}.
+\end{equation}
+
+\subsection{Sharp Ces\`aro Explicit Formula and Pure-GRH Elimination of Schoenfeld}
+
+Prior conditional sieve formalizations frequently cite Schoenfeld's explicit RH Chebyshev bounds \cite{Schoenfeld1976} as an external premise. We eliminate this premise completely: \code{CesaroExplicitFormula.lean} ($2{,}323$ LOC) and \code{MertensAndEulerFromCesaro.lean} ($6{,}939$ LOC) supply all asymptotic Chebyshev, Mertens, and Euler-product bounds, while our native pure-GRH Riemann--von Mangoldt and Schoenfeld-scale stack (Section~\ref{subsec:pure-grh-schoenfeld}) supplies sharp $\sqrt{x}\log^2 x$ prime-counting control down to $x = e^{19}$.
+
+For the Ces\`aro kernel $\Phi_{\mathrm{Ces}}(u) = \max(0, 1 - u)$ with Mellin transform $\mathcal{M}[\Phi_{\mathrm{Ces}}](s) = \frac{1}{s(s+1)}$ and first integrated Chebyshev function $\psi_1(x) = \int_0^x \psi(t)\dd t = x \sum_{n \le x} \Lambda(n)(1 - n/x)$, shifting the Mellin contour to $\operatorname{Re}(s) = -\frac{1}{2}$ and bounding the critical-line zero sum via Hadamard product estimates (\code{hadamard\_zero\_sum\_bound\_zeta}) yields our sharp global Ces\`aro explicit bound (\code{abs\_cesaroPsi1\_sub\_half\_sq\_sharp\_of\_grh}):
+\begin{theorem}[Sharp Pure-GRH Ces\`aro Bound]
+\label{thm:cesaro-sharp}
+Under \code{UpstreamGRHPremise}, for \emph{every} real $x > 0$,
+\begin{equation}
+\label{eq:cesaro-sharp}
+  \left|\psi_1(x) - \frac{1}{2}x^2\right|
+  \;\le\;
+  \frac{3}{10}\,x^{3/2} + 25\,x + 24\sqrt{x}.
+\end{equation}
+\end{theorem}
+
+Differencing \eqref{eq:cesaro-sharp} over optimal intervals $[x, x+h]$ and $[x-h, x]$ with $h \asymp x^{3/4}$ produces power-saving sharp Chebyshev bounds directly from GRH (\code{abs\_chebyshev\_psi\_sub\_le\_of\_grh}, \code{abs\_chebyshev\_theta\_sub\_le\_of\_grh} for $x \ge 10^{20}$, and sharper forms in \code{PrimeGridSharedValid.lean} for $x \ge e^{19}$):
+\[
+  |\psi(x) - x| \le 39\,x^{3/4}, \qquad |\vartheta(x) - x| \le 40\,x^{3/4} \quad (x \ge 10^{20}),
+\]
+and $|\psi(x) - x| \le 1.12\,x^{3/4}$, $|\vartheta(x) - x| \le 1.28\,x^{3/4}$ for $x \ge e^{19}$. Combining \eqref{eq:cesaro-sharp} with discrete Abel summation and finite kernel sums below $202{,}500$, \code{MertensAndEulerFromCesaro.lean} establishes all Mertens and Euler-product inputs required by both tracks with zero Schoenfeld assumptions:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{All-levels Mertens conditions} for $g(p) = \frac{1}{p-1}$ (\code{AllLevelsMertensCond}):
+    \begin{align*}
+      p \ge 29 &: \quad K = 1 + \frac{1}{16} && (\code{allLevelsMertensCond\_from\_29\_of\_grh}),\\
+      p \ge 151 &: \quad K = 1 + \frac{1}{75} \le 1 + \frac{1}{74} && (\code{allLevelsMertensCond\_from\_151\_of\_grh}),\\
+      p \ge 10^{10} &: \quad \text{tail Mertens condition} && (\code{allLevelsMertensCondFrom\_ten\_pow\_10\_of\_grh}),\\
+      p \ge 10^{28} &: \quad K = 1 + \frac{71}{10^8} && (\code{allLevelsMertensCond\_from\_ten\_pow\_28}).
+    \end{align*}
+  \item \textbf{Reciprocal prime sums on $[w, z_1)$ ($w \ge 10^{20}$):}
+    $\bigl|\sum_{w \le p < z_1} \frac{1}{p-1} - \log\frac{\log z_1}{\log w}\bigr| \le \frac{451}{w^{1/4}\log w}$ (\code{abs\_sum\_prime\_inv\_pred1\_Ico\_sub\_le}).
+  \item \textbf{Euler-product survival $V_N(z) = \prod_{p < z,\, p \nmid N}(1 - \frac{1}{p-1})$ bounds:}
+    $V_N(y)\log y \ge \frac{72}{100}$ for all even $N$ and $y \ge 2000$ (\code{VN\_even\_mul\_log\_ge\_of\_grh}), together with sharp two-sided ratio enclosures for $V_N(z) / V_N(y)$ on $10^{20} \le z \le y$ (\code{VN\_ratio\_lb\_of\_large}, \code{VN\_ratio\_ub\_of\_large}).
+\end{itemize}
+
+\subsection{Native Pure-GRH Riemann--von Mangoldt and Schoenfeld-Scale Bounds (\texorpdfstring{$x \ge e^{19}$}{x >= e\textasciicircum 19})}
+\label{subsec:pure-grh-schoenfeld}
+
+While Theorem~\ref{thm:cesaro-sharp} yields $O(x^{3/4})$ Chebyshev bounds sufficient for all asymptotic tail ranges ($u \ge 110$), certifying the mid-range logarithmic prime grids on $u \in [19, 118)$ directly from pure GRH---without citing Schoenfeld's explicit RH tables \cite{Schoenfeld1976} as an external premise---requires $O(\sqrt{x}\log^2 x)$ control of $|\psi(x) - x|$ starting at $x = e^{19}$. We establish this completely from scratch inside Lean~4 via a four-module pure-GRH complex-analytic chain ($7{,}621$ LOC total):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Sharp Hadamard Zero Sum (\code{PureGRHHadamard.lean}, $1{,}816$ LOC):} Proves the sharp Euler--Mascheroni lower bound $\gamma > \frac{577}{1000}$ (\code{eulerMascheroniConstant\_gt\_577\_1000}), $\log\pi \ge \frac{11447}{10000}$ (\code{log\_pi\_ge\_11447\_10000}), the pole-free completed zeta function $\xi(s) = s(s-1)\Lambda_0(s)+1$ with functional equation and wide good shift heights (\code{exists\_good\_shift\_height\_xi\_wide}), and the critical-line zero sum bound (\code{hadamard\_zero\_sum\_94\_le}):
+  \[
+    \sum_{\rho \in S} \frac{\mathrm{ord}_\rho(\zeta)}{\frac{9}{4} + (\operatorname{Im}\rho)^2} \;\le\; \frac{51}{1000}
+  \]
+  for every finite set $S$ of critical-line zeros of $\zeta$.
+  \item \textbf{Strip Convexity (\code{PureGRHZetaConvexity.lean}, $1{,}326$ LOC):} Establishes axiom-free right-half-plane Dirichlet series bounds, Euler--Maclaurin bounds on $\operatorname{Re}(s)=1$ ($|\zeta(1+it)| \le 4 + \log(|t|+2)$ for $|t| \ge 1$), functional-equation plus reflection bounds on $\operatorname{Re}(s)=0$ ($|\zeta(it)| \le \frac{40}{17}(|t|+3)^{3/5}$), and a Gaussian three-lines Phragm\'en--Lindel\"of convexity bound (\code{norm\_riemannZeta\_strip\_le}):
+  \[
+    |\zeta(s)| \;\le\; \frac{16}{5}(|\operatorname{Im} s| + 3)^{\frac{3}{5}(1 - \frac{2}{3}\operatorname{Re} s)} \qquad (0 \le \operatorname{Re} s \le \tfrac{3}{2},\; |\operatorname{Im} s| \ge 14).
+  \]
+  \item \textbf{Explicit Riemann--von Mangoldt Upper Bound (\code{PureGRHRvM.lean}, $2{,}468$ LOC):} Combines Gauss's series for the complex digamma function along $\operatorname{Re}(s) = \frac{5}{2}$, an exact $\arctan(\operatorname{Im}\zeta/\operatorname{Re}\zeta)$ argument variation on $\operatorname{Re}(s) = \frac{5}{2}$, Backlund sign-change counting with Blaschke--Chebyshev \code{AbsMax} majorants on the horizontal edge, and the rectangle argument principle on $[-\frac{3}{2}, \frac{5}{2}] \times [-T', T']$ to prove:
+  \begin{theorem}[Native Pure-GRH RvM Upper Bound; Lean: \code{PureGRHRvM.\allowbreak riemannVonMangoldt\_upper}]
+  \label{thm:rvm-upper}
+  Under \code{RiemannZetaZerosOnLine}, for every real $T \ge 17$ and every finite set $S$ of critical-line zeros of $\zeta$ with $0 < \operatorname{Im}\rho \le T$,
+  \begin{equation}
+  \label{eq:rvm-upper}
+    \sum_{\rho \in S} \mathrm{ord}_\rho(\zeta)
+    \;\le\;
+    \frac{T}{2\pi}\log\!\left(\frac{T}{2\pi e}\right) + \frac{745}{1000}\log T + \frac{89}{10}.
+  \end{equation}
+  \end{theorem}
+  \item \textbf{Native Schoenfeld-Scale Chebyshev Bound (\code{PureGRHSchoenfeld.lean}, $2{,}011$ LOC):} Combines differenced Ces\`aro zero-weight estimates with \code{hadamard\_zero\_sum\_94\_le} on $|\gamma| \le 22$ and Theorem~\ref{thm:rvm-upper} on $|\gamma| > 22$ to deduce:
+  \begin{theorem}[Native Pure-GRH Schoenfeld Bound; Lean: \code{PureGRHSchoenfeld.\allowbreak abs\_chebyshev\_psi\_sub\_le\_schoenfeld\_of\_grh}]
+  \label{thm:pure-grh-schoenfeld}
+  Under \code{UpstreamGRHPremise}, for every real $x \ge e^{19}$,
+  \begin{equation}
+  \label{eq:pure-grh-schoenfeld}
+    |\psi(x) - x| \;\le\; \frac{199}{5000}\sqrt{x}\,(\log x)^2.
+  \end{equation}
+  \end{theorem}
+\end{enumerate}
+Theorem~\ref{thm:pure-grh-schoenfeld} matches \code{PsiSchoenfeldBound19} definitionally and supplies the exact analytic input to \code{PrimeGridMidSound.lean} with zero external Schoenfeld premises.
+
+\subsection{Ordinary Progression Explicit Formulas (Quadratic and Linear Weights)}
+
+The intermediate West Track requires sharp character-averaged and progression error bounds for smoothed von Mangoldt sums $\code{smoothedPsiAPCoprime}(\Phi, N, K, d, r)$ in both weight modes:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Quadratic mode} (\code{ordQuadKernel}): $w(u) = u(1-u)$ on $[0,1]$, with Mellin transform $\mathcal{M}[w](s) = \frac{1}{(s+1)(s+2)}$ and main term $\frac{N}{6}/\varphi(d)$.
+  \item \textbf{Linear mode} (\code{cesaroKernel}): $w(u) = 1 - u$ on $[0,1]$, with Mellin transform $\mathcal{M}[w](s) = \frac{1}{s(s+1)}$ and main term $\frac{N}{2}/\varphi(d)$.
+\end{itemize}
+In \code{OrdinaryProgression.lean} ($3{,}131$ LOC) and \code{OrdinaryProgressionBounds.lean} ($6{,}855$ LOC), we formalize Hadamard--Poisson critical-line zero-sum estimates for primitive Dirichlet $L$-functions and the completed Riemann zeta function under \code{UpstreamGRHPremise}, proving four sharp bounds for all odd $d \ge 1$, $(r, d)=1$, $K \ge 1$, $42.83 \le a \le \log N \le b$, and $\log d \le \log N$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Primitive character quadratic bound} (\code{quad\_primitive\_char\_error\_bound}): for $\chi \neq 1$ with conductor $f = \chi.\mathrm{conductor}$,
+  \begin{multline*}
+    \bigl\|\code{smoothedPsiCharCoprime}(w_{\mathrm{quad}}, N, K, \chi)\bigr\| \\
+    \le \sqrt{N}\Bigl(\frac{50}{193}\log f - \frac{1}{16} + (3b^2+30b+50)e^{-a/2} + \frac{b}{4}(\omega(K)-16)_+ e^{-a/2}\Bigr),
+  \end{multline*}
+  For the principal character $\chi=1$, the left side is $\|\code{smoothedPsiCharCoprime}(w_{\mathrm{quad}},N,K,\chi)-N/6\|$, and the leading term in parentheses is $\frac35-\frac{115}{386}$.
+  \item \textbf{Quadratic progression bound} (\code{quad\_progression\_error\_bound}):
+  \begin{multline*}
+    \Bigl|\code{smoothedPsiAPCoprime}(w_{\mathrm{quad}}, N, K, d, r) - \frac{N/6}{\varphi(d)}\Bigr| \\
+    \le \sqrt{N}\Bigl(\max\Bigl(\frac{3}{5},\, \frac{50}{193}\log d - \frac{115}{386} + \frac{3}{5}e^{-\frac{1}{2}\log d}\Bigr)
+    + (3b^2+30b+50)e^{-a/2} + \frac{b}{4}(\omega(K)-16)_+ e^{-a/2}\Bigr).
+  \end{multline*}
+  \item \textbf{Folded-block character average bound} (\code{quad\_folded\_block\_char\_avg\_bound}): for an odd prime $q \in (e^{\mathrm{lo}}, e^{\mathrm{hi}}]$ ($\mathrm{lo} > 0$), $p_{\mathrm{pow}} \ge 1$, $(q, d)=1$, and $M = q^{p_{\mathrm{pow}}} d$, averaging over $\chi \pmod M$ isolates the exact folded-prime contribution
+  \[
+    \max\Bigl(0,\; \frac{50}{193}p_{\mathrm{pow}}\mathrm{hi} - \frac{1}{16} + \frac{3}{5}\frac{e^{-p_{\mathrm{pow}}\mathrm{lo}}}{1-e^{-\mathrm{lo}}}\Bigr) + \frac{50}{193}\log d.
+  \]
+  \item \textbf{Linear progression bound} (\code{linear\_progression\_error\_bound}, \code{linear\_progression\_error\_bound\_plain}):
+  \begin{multline}
+  \label{eq:lin-prog}
+    \Bigl|\code{smoothedPsiAPCoprime}(w_{\mathrm{lin}}, N, K, d, r) - \frac{N/2}{\varphi(d)}\Bigr| \\
+    \le \sqrt{N}\Bigl(\max\Bigl(\frac{3127}{500},\, \frac{43}{80}\log d\Bigr) + \frac{\log N}{800}\Bigr) + (\log N)(\omega(K)-16)_+.
+  \end{multline}
+\end{enumerate}
+
+% =============================================================================
+\section{Asymptotic Proof for \texorpdfstring{$N \ge 10^{25000}$}{N >= 10\textasciicircum 25000} (East Track)}
+\label{sec:east}
+% =============================================================================
+
+The asymptotic East Track (\code{BuchstabSwitchingK2\/TailPureGRH\/}) proves $N = p + m$ ($\Omega(m) \le 2$) for every even $N \ge 10^{25000}$ directly from \code{UpstreamGRHPremise} with zero external premises.
+
+\subsection{Chen Switching Balance and Smoothed Reduction}
+
+For an even integer $N$ and sieve parameters $2 \le z \le y$ with $N \le y^3$, let $W(n) = \code{smoothedPrimeWeight}(\Phi_{\mathrm{Boch}}, N, n)$ denote the Bochner-smoothed shifted-prime weight supported on $[\frac{1}{50}N, \frac{49}{50}N]$. In \code{Sieve\/WeightedSmoothedSwitching.lean} and \code{Sieve\/RealToRatBridge.lean}, Chen's combinatorial switching inequality (\code{exists\_prime\_add\_omegaMult\_le\_two\_of\_weighted\_switchingWithS4\_pos}) proves that a representation $N = p + m$ with $\Omega(m) \le 2$ exists whenever
+\begin{equation}
+\label{eq:chen-balance}
+  A_N(z) - \frac{1}{2} U_N(z, y) - \frac{1}{2} B_N(z, y) - S_{\mathrm{sq}}(N, z, y) \;>\; 0,
+\end{equation}
+where $A_N(z)$ counts $W$-weighted shifted primes $N - p$ sifted by $P_N(z) = \{q < z : q\text{ prime},\, q \nmid N\}$, $U_N(z, y) = \sum_{z \le q < y,\, q \nmid N} A_{N,q}(z)$ is the medium-prime upper sum, $B_N(z, y)$ counts $W$-weighted shifted primes of the form $p_1 p_2 p_3$ with $z \le p_1 < y \le p_2 \le p_3$ (plus $p < y$ endpoints, which vanish identically when $y \le \frac{1}{50}N$), and $S_{\mathrm{sq}}$ bounds square-divisible exceptions ($\le \frac{47}{10} N \log N / (z - 1)$ via \code{sum\_midPrimes\_squareDivisible\_le}). We set
+\[
+  z = \lceil N^{1/11}\rceil, \qquad y = \lceil N^{1/3}\rceil, \qquad D_A = \frac{\sqrt{N}}{10^5 (\log N)^2}.
+\]
+
+\subsection{Two-Stage Bilinear BJS Sieve on the \texorpdfstring{$A - \frac{1}{2}U$}{A - (1/2)U} Side}
+
+A single-stage application of the Bordignon--Johnston--Starichkova (BJS) linear sieve \cite{BordignonJohnstonStarichkova2025} (\code{BuchstabSwitching.bjs\_linear\_sieve\_lower} / \code{upper}) encounters a fundamental floor: even after pre-sieving primes $< 151$ so that $\varepsilon_1 = \frac{1}{75} \le \frac{1}{74}$, the certified BJS constant $C_1(\varepsilon_1) \le 14{,}100$ makes $\varepsilon_1 C_1(\varepsilon_1) e^2 h_{\mathrm{bjs}}(s_q)$ large whenever $s_q = (\log D_U - \log q)/\log z$ approaches $1.64$ near the upper end of $q \in [z, y)$.
+
+To defeat this floor completely, \code{TailPureGRH.lean} ($2{,}864$ LOC), \code{BonferroniPreSievedRI.lean} ($2{,}221$ LOC), and \code{PreSievedRISpecs.lean} ($1{,}086$ LOC) implement a \textbf{two-stage bilinear sieve} splitting $P_N(z)$ at the fixed threshold $z_0 = 10^{28}$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Stage 1 (Small primes $[3, 10^{28})$):} We apply hybrid Bonferroni pre-sieving with parameters $(q_1, p_*, m) = (11, 1009, 3)$ (exact inclusion-exclusion below $11$, depth-$3$ truncated Bonferroni on $[11, 1009)$ with \code{bonfTailErr 11 1009 3} $\le 8.6 \times 10^{-4}$ and divisor cap $\le 10^{24}$), composed with a BJS linear sieve on $[1009, 10^{28})$ at Mertens parameter $\varepsilon_1 = \frac{1}{75}$ and large sifting parameter $s_0 = 13$ ($D_0 = z_0^{13} = 10^{364}$). At $s_0 = 13$, the super-exponential decay $e^2 h_{\mathrm{bjs}}(13) \le 3.9 \times 10^{-6}$ crushes $C_1(\frac{1}{75}) \le 14{,}100$ down to $7.4 \times 10^{-4}$, yielding Stage~1 errors $\mathrm{err}_{1,L}, \mathrm{err}_{1,U} \le 0.00172$.
+  \item \textbf{Stage 2 (Large primes $[10^{28}, z)$):} On $p \ge 10^{28}$, \code{allLevelsMertensCond\_from\_ten\_pow\_28} provides a tiny Mertens excursion $\varepsilon_2 = 71 / 10^8 = 7.1 \times 10^{-7}$ with $C_1(\varepsilon_2), C_2(\varepsilon_2) \le 3{,}680$. Hence pure Rosser--Iwaniec weights on $[10^{28}, z)$ with $D_{L2} = D_A / 10^{388}$ and $D_U = D_A / 10^{385}$ achieve $\mathrm{err}_{2,L} \le 0.00027$ and $\mathrm{err}_{2,U} \le 0.00262$ uniformly across all $q \in [z, y)$.
+\end{enumerate}
+
+Combining Stage~1 and Stage~2 via bilinear divisor multiplication (\code{twoStageLowerSieveSpec}, \code{twoStageUpperSubSieveFamily}) preserves squarefreeness and modulus caps $D_A$, yielding combined error bounds $\mathrm{err}_L \le 0.00376$ and $\mathrm{err}_U \le 0.00640$ (\code{twoStage\_calibrated\_totient\_bounds}). On the upper sum, \code{BuchstabQuadrature1p2.lean} ($1{,}905$ LOC) and \code{TailPureGRH.lean} certify a 3-tier $128$-panel rational partition \code{panels128Beta11} of $[\frac{1}{11}, \frac{1}{3}]$ at $\theta_U = 0.4830$ and $\beta = 0.090910$ via \code{decide +kernel} (\code{cert\_128panel\_1\_11\_4830}):
+\[
+  \mathrm{panelMainSumQ} \le 0.8006, \qquad \mathrm{panelLogSumQ} \le 0.6500, \qquad \mathrm{panelFSumQ} \le 101.30.
+\]
+Paired with $f(s_A) \ge 0.9986$ for $s_A \ge 5.30$ and reciprocal panel error $\delta_{\mathrm{rec}} = 10^{-10}$, \code{combined\_main\_128panel\_1\_11\_4830\_lower} establishes the main-term lower bound
+\begin{multline}
+\label{eq:east-AU}
+  \mathrm{Main}\bigl(A_N(z) - \tfrac{1}{2}U_N(z, y)\bigr)
+  \;\ge\; (0.9986 - 0.8006 - 0.00376 - 0.65 \times 0.00640 - 10^{-7})\,N\,\VN(z) \\
+  \;\ge\; 0.1900\,N\,\VN(z).
+\end{multline}
+
+\subsection{Smoothed \texorpdfstring{$B$}{B}-Set Selberg \texorpdfstring{$\Lambda^2$}{Lambda\textasciicircum 2} and Semiprime Bilinear Dispersion}
+
+On the switched $B$-set side, \code{SmoothedBSetDispersion.lean} ($12{,}421$ LOC) bounds $B_N(z, y)$ using Selberg's $\Lambda^2$ upper sieve (\code{BuchstabSwitching.selberg\_optimal\_upper\_bound}) on $P_N(y)$ with level
+\[
+  \xi = \lfloor N^{0.248}\rfloor \quad (D_B = \xi^2 \le N^{0.496}), \qquad R_0 = \lfloor N^{0.004}\rfloor.
+\]
+The proof consists of three clean components:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Main-Term $64 \times 32$ Certified Panel Integral:} Using pure-GRH prime-in-interval bounds, \code{sum\_bTriples\_bochner\_le\_1e25000} certifies via a $64 \times 32$ integer-scaled \code{decide +kernel} quadrature sum (\code{bPanelTermCeil64\_sum\_le}) that
+  \[
+    \sum_{(p_1, p_2, p_3) \in \code{bTriples}(N, z, y)} W(N - p_1 p_2 p_3) \;\le\; 0.5595\,N.
+  \]
+  We explicitly bound the Selberg asymptotic coupling constant $C_J \le 10^{14}$ (\code{C\_J\_le\_ten\_pow\_fourteen}), obtain $\VN(y)\JN(y,\xi) \ge 0.4141$ via \code{vj\_monotone\_lb\_uniform\_even\_N}, and combine with $\VN(z)/\VN(y) \ge 3.665$ from \code{VN\_ratio\_lb\_of\_large} to get $\VN(z)\JN(y,\xi) \ge 3.665 \times 0.4141 = 1.5176765$.
+  \item \textbf{Mellin-Separated Semiprime Bilinear Dispersion:} Separating the smooth test function $u \mapsto \log(N(1-u))\Phi_{\mathrm{Boch}}(1-u)$ via vertical Mellin inversion avoids Whitney hyperbola tilings completely. Splitting primitive character conductors $r \mid d$ at $R_0 = \lfloor N^{0.004}\rfloor$:
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{Low conductors ($1 < r \le R_0$):} Each $(p_1, p_2)$ inner prime sum over $p_3$ is bounded by \code{RightHalfPlaneLandau} under GRH (\code{sum\_three\_pow\_omega\_low\_conductors\_le}).
+    \item \emph{High conductors ($R_0 < r \le D_B$):} Factoring unordered triples into a prime $m = p_1 \in [z, y)$ and a semiprime $k = p_2 p_3$ gives $|b_k| \le 1$ by unique prime factorization---eliminating Robin's $\Omega$-bound altogether---and feeds directly into our unconditional multiplicative large sieve and bilinear dispersion engine (\code{External\/LargeSieve\/MultiplicativeLargeSieve.lean}, \code{External\/SmoothedBilinearDispersion.lean}) weighted by the Selberg $L^1$ bound \code{sum\_abs\_selbergLam\_pair\_odd\_le}.
+  \end{itemize}
+  Together with diagonal and coprimality defect bounds, the entire $B$-set remainder is at most $\frac{3}{10000}\frac{N}{\log N} \le \frac{1}{10000} N \VN(z)$.
+  \item \textbf{Closure of the $B$-Side Bound:} Theorem \code{smoothedBSet\_selberg\_upper\_tail\_1e25000} concludes
+  \begin{equation}
+  \label{eq:east-B}
+    \frac{1}{2} B_{\mathrm{ub}}
+    \;\le\; \frac{1}{2}\Bigl(\frac{0.5595}{3.665 \times 0.4141} + 0.0001\Bigr) N\,\VN(z)
+    \;\approx\; 0.18438\,N\,\VN(z)
+    \;<\; 0.185\,N\,\VN(z).
+  \end{equation}
+\end{enumerate}
+
+\subsection{One-Line East Track Closure}
+
+Combining \eqref{eq:east-AU} and \eqref{eq:east-B} yields a certified gap of $(0.1900 - 0.185) N \VN(z) = 0.005 N \VN(z) \ge 0.035 N / \log N$. Before rounding to $0.1900$ and $0.185$, the difference between the displayed coefficients of $N\VN(z)$ is approximately $0.00570208$. Since the combined Bochner explicit-formula and square-divisible remainders contribute at most $0.025 N / \log N$, \code{pureGRHTailRayCert} certifies a strict net margin of $0.01 N / \log N$ ($10000/1000000$). The file \code{EastTrackClosure.lean} ($21$ LOC) then closes the entire asymptotic tail in a single line:
+\begin{lstlisting}[caption={One-line East Track closure in \code{TailPureGRH\/EastTrackClosure.lean}.},label=lst:east]
+theorem chen_above_1e25000_pure_grh
+    (hGRH : BuchstabSwitchingK2.CitedPremises.UpstreamGRHPremise) :
+    $\forall$ N : $\mathbb{N}$, 10 ^ 25000 $\le$ N $\to$ Even N $\to$
+      $\exists$ p m : $\mathbb{N}$, p.Prime $\wedge$ 0 < m $\wedge$ N = p + m $\wedge$ $\Omega$ m $\le$ 2 :=
+  chen_above_1e25000_pure_grh_of_B_side hGRH
+    (smoothedBSet_selberg_upper_tail_1e25000 hGRH)
+\end{lstlisting}
+Auditing \code{\#print axioms chen\_above\_1e25000\_pure\_grh} confirms strictly the standard axioms \code{[propext, Classical.choice, Quot.sound]}.
+
+% =============================================================================
+\section{Complete Formalization of the Intermediate Range \texorpdfstring{$[4 \times 10^{18}, 10^{25000}]$}{[4e18, 10\textasciicircum 25000]} (West Track)}
+\label{sec:west}
+% =============================================================================
+
+Closing the vast intermediate range $[4 \times 10^{18}, 10^{25000}]$ ($\log N \in [42.83, 57600]$) strictly under GRH and inside a single Lean~4 kernel is the most delicate part of the proof. In \code{BuchstabSwitchingK2\/FiniteSlabs\/}, we partition this range into $2{,}436$ kernel-verified finite cells split at $10^{1600}$ ($\log N \approx 3684.1$): a high-resolution compact switching engine of $1{,}885$ fine cells on $[42.83, 3685]$ and a self-verifying coarse plain-linear bridge of $551$ cells on $[3684, 57600]$.
+
+\subsection{Weighted Chen Pointwise Inequality and Three Analytic Rigor Fixes}
+
+For either weight mode---quadratic $w_{\mathrm{quad}}(x) = x(1-x)$ (used on $[42.83, 106]$) or linear $w_{\mathrm{lin}}(x) = 1-x$ (used on $[106, 57600]$)---\code{OrdinaryBudget.lean} ($6{,}174$ LOC) proves the weighted Chen pointwise inequality (\code{chen\_pointwise\_weighted\_ineq}): for any $1 \le Z \le Y$ with $N < Z Y^3$, every $n = N - p$ surviving $P_N(Z)$ with $\Omega(n) \ge 3$ is accounted for by either a square prime factor $q^2 \mid n$ ($q > Z$), at least two medium prime factors $q \in (Z, Y]$, or a switched triple ($1$-medium with weight $\frac{1}{2}$ or $0$-medium with weight $1$). Partitioning primes into logarithmic bins $[(j-1)/s, j/s]$ ($s = \code{stepInv} \in \{16, 8, 4, 2, 1\}$), we formalize the exact discrete Rosser bin dynamic program in \code{RosserBinDP.lean} ($330$ LOC; \code{rosser\_sandwich}, \code{rosserExpectedGap\_le\_one\_and\_deletion\_mono}).
+
+During full formalization, three subtle analytic and combinatorial points required explicit rigor fixes that are now kernel-proved theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Rigor Fix \#1 (Exact Stopping-Tree Maximum Weights, \code{OddStoppingTree.lean}, $666$ LOC):} On the low quadratic band $[42.83, 59.25]$, $103$ cells utilize pruned odd-depth stopping trees on small primes to sharpen the ordinary lower sieve. Rather than assuming an unproved heuristic bound on the signed inclusion-exclusion weight $w_T(n) = \sum_{d \mid n,\, d \in T} \mu(d)$, we prove \code{indicator\_le\_evalTree}, \code{normalizedTreeGap\_mono}, and \code{abs\_evalTree\_le\_treeExactMaxWeight}, certifying the exact worst-case magnitude $\max_n |w_T(n)| \le \code{wCap}$ across every static \code{OddStoppingTree} witness (reaching $\max |w_T(n)| = 1014$ across the $1{,}556$ deduplicated trees represented in a $611$-node radix-compressed DAG \code{DagNodes.lean}).
+  \item \textbf{Rigor Fix \#2 (Folded-Head Deletion Monotonicity across $\sigma \in [0,1]$, \code{FoldedHead.lean}, $316$ LOC):} When folding small primes $p \le P_0 \in \{19, 47\}$ into character-averaged conductor moments, naive deletion monotonicity of $\varphi^*(p) p^{-\sigma}$ fails for $\sigma \in \{\frac{3}{4}, 1\}$. Using the exact folded primitive-moment factor, we prove \code{primitive\_moment\_real\_step} and \code{iterate\_folded\_deletions}, certifying that
+  \[
+    (p - 2)^{1-\sigma}\Bigl(2 - \frac{3}{p}\Bigr)^{\sigma} \;\ge\; 1 \;>\; \frac{p - 2}{p - 1}
+  \]
+  holds for every odd prime $p \ge 3$ and every $\sigma \in [0, 1]$, guaranteeing uniform deletion monotonicity across all $N$-divisibility patterns.
+  \item \textbf{Rigor Fix \#3 (Clamped Non-Negative Zero-Density $G_\alpha \ge 0$,} \code{Mellin\-Spectral.lean}\textbf{, $5{,}338$ LOC):} In the GRH Poisson zero-density bound for primitive $L$-functions (\code{grh\_poisson\_zero\_density\_primitive}), the raw analytical expression $2 D_{1/2+\alpha} + \frac{1}{3(1/2+\alpha)^2} - \log(6.28)$ (where $D_\sigma = -(\zeta'/\zeta)(\sigma)$) becomes negative for $\alpha \ge \frac{27}{20}$ (e.g.\ $-0.2817$ at $\alpha = \frac{27}{20}$ and $-1.2065$ at $\alpha = 2$). Multiplying a negative constant by positive spectral weights would be unsound. We define the literally clamped constant
+  \[
+    \code{clampedGAlpha}(\alpha) \;\coloneqq\; \max\Bigl(0,\; 2 D_{1/2+\alpha} + \frac{1}{3(\tfrac{1}{2}+\alpha)^2} - \log\frac{628}{100}\Bigr) \;\ge\; 0
+  \]
+  (\code{clampedGAlpha\_nonneg}), and regenerate every cell certificate under this clamped bound (changing the tightest cell margin at $[59.3125, 59.31640625]$ from $1.19 \times 10^{-5}$ to $1.06 \times 10^{-5}$, still strictly positive).
+\end{enumerate}
+
+\subsection{Switched Triple Sums and Mellin Spectral Splitting}
+
+The following analytic modules supply the envelopes and grid checks used in the switched triple sums on $[42.83,3685]$.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \code{ComplementaryWindows.lean} ($850$ LOC): complementary trapezoidal window partitions, exact weight normalizers, and endpoint fees.
+  \item \code{MellinSpectral.lean} ($5{,}338$ LOC): one- and two-fold integration-by-parts Fourier--Mellin decay bounds (\code{norm\_trapezoidFourier\_le\_pieces}), digamma estimates, clamped GRH Poisson zero-density (\code{grh\_poisson\_zero\_density\_primitive}), and critical-line spectral envelopes across fixed, wide, and cumulative zero-bin regimes.
+  \item \code{SwitchedRemainder.lean} ($1{,}649$ LOC): separate-level multi-group soundness (\code{switched\_group\_sound}, \code{foldSwitchGroups\_sound}) aggregating per-group main terms, remainders, and endpoint fees under outward \code{SCALE} $= 10^{10}$ and \code{SciHi} arithmetic.
+  \item \code{SwitchedCertCheck.lean} ($2{,}131$ LOC): pure-\code{Init} multi-precision rational checkers (\code{RatQ}, \code{SwSci18}, $10^{18}/10^{22}/10^{28}$ outward arithmetic) for kernel moments, volume ratios, switched gap DP, and spectral table validation.
+  \item \code{SwitchedAnalyticCore.lean} ($7{,}511$ LOC) and \code{SwitchedAnalyticBridge.lean} ($5{,}641$ LOC): prove trapezoid prime-sum envelopes (\code{trapezoid\_primeSum\_envelope\_of\_binPartition}, \code{trapezoid\_primeSum\_envelope\_of\_cumulativeBins}), mixed character $L^1$/$L^2$ bounds, $2g$-spacing peak identities, ordered-triple uniqueness (\code{prime\_triple\_unique}), and the full analytic bridge \code{switchedTripleSum\_le\_of\_certs} connecting \code{OrdinaryBudget.switchedTripleSum} to \code{foldSwitchGroups\_sound}.
+\end{itemize}
+
+\subsection{Three-Zone Pure-GRH Certification of All \texorpdfstring{$3{,}440$}{3,440} Prime-Grid Bins}
+
+A critical soundness boundary in any finite-slab proof is certifying the prime-bin summary tables (counts, reciprocal sums $\sum \frac{1}{p-1}$, square sums $\sum \frac{1}{p(p-1)}$, and survival products $\prod (1 - \frac{1}{p-1})$) across all six shared logarithmic grids: \code{sharedGrid16} ($285$ bins), \code{sharedGrid8} ($603$ bins), \code{sharedGrid4} ($458$ bins), \code{sharedGrid2} ($590$ bins), \code{sharedGrid1} ($303$ bins), and \code{sharedGridExt1} ($1{,}201$ bins), totaling \textbf{$3{,}440$ prime bins}. We certify all $3{,}440$ bins strictly under pure GRH (with zero Schoenfeld external premises) via three cleanly glued zones:
+
+\paragraph{\textbf{Zone 1: Exact SWAR Prime Certification for $u \le 19$ ($589$ bins; \code{PrimeBitmaskSieve*}, \code{PGridShards\/Shard01..16}).}}
+Since $13{,}368^2 = 178{,}703{,}424 > 178{,}482{,}300 = \lfloor e^{19} \rfloor$, eliminating multiples of odd primes $\le 13{,}367$ characterizes primality exactly up to $178{,}482{,}300$ (\code{prime\_gt\_13367\_not\_dvd}). Using a pure-\code{Init} GMP-backed odd-bitmask sieve with grouped SWAR accumulation (\code{PrimeBitmaskSieveCore.lean}, $407$ LOC; \code{PrimeBitmaskSieveCheck.lean}, $211$ LOC; \code{PrimeBitmaskSieve.lean}, $3{,}047$ LOC), we verify the $304$ elementary exponential floor endpoints $\code{eps16}(j) = \lfloor e^{j/16}\rfloor$ ($0 \le j \le 304$) at $10^{20}$ outward precision (\code{check\_eps16\_0\_304}) and split the bitmask reduction into $16$ parallel \code{decide +kernel} shards (\code{PGridShards\/Shard01..16.lean}, $2{,}249$ LOC total). Together these shards unconditionally kernel-certify all \textbf{$9{,}950{,}345$ odd primes $\le 178{,}482{,}300$} across all $304$ elementary bins and all $589/589$ grid bins with $u \le 19$ ($285 + 152 + 76 + 38 + 19 = 570$ in \code{SharedData} plus $19$ in \code{SharedDataExt}) with \textbf{zero \code{native\_decide}}.
+
+\paragraph{\textbf{Zone 2: Native Pure-GRH Mid-Range for $u \in [19, 118)$ ($1{,}213$ bins; \code{PrimeGridMidCheck}, \code{PrimeGridMidSound}).}}
+Across the critical mid-range $u \in [19, 118)$, \code{PrimeGridMidCheck.lean} ($275$ LOC) implements a pure-\code{Init} chunked \code{decide +kernel} checker for \code{PrimeBinData} boxes under the Schoenfeld-scale envelope $|\psi(x) - x| \le \frac{199}{5000}\sqrt{x}(\log x)^2$. In \code{PrimeGridMidSound.lean} ($2{,}978$ LOC), we prove direct-$\psi$ count, reciprocal-mass, shifted-mass, and survival soundness (using zero prime-power loss on upper bounds and an elementary mod-$30$ wheel plus odd-cube and geometric higher-power correction on lower bounds) and discharge \code{PsiSchoenfeldBound19} directly via Theorem~\ref{thm:pure-grh-schoenfeld} (\code{PureGRHSchoenfeld.\allowbreak abs\_chebyshev\_psi\_sub\_le\_schoenfeld\_of\_grh}). This certifies all $1{,}213$ mid-range bins under pure GRH alone: $451$ in \code{sharedGrid8} ($j \in [153, 603]$), $382$ in \code{sharedGrid4} ($j \in [77, 458]$), $198$ in \code{sharedGrid2} ($j \in [39, 236]$), $91$ in \code{sharedGrid1} ($j \in [20, 110]$), and $91$ in \code{sharedGridExt1} ($j \in [20, 110]$).
+
+\paragraph{\textbf{Zone 3: Asymptotic Tail and Pure-GRH Double-IBP Telescoping for $u \ge 110/118$ ($1{,}638$ bins; \code{PrimeGridTailCheck}, \code{PrimeGridSoundness}, \code{PrimeGridSharedValid}).}}
+For the remaining $1{,}638$ large-scale bins ($354$ in \code{sharedGrid2} $j \in [237, 590]$, $193$ in \code{sharedGrid1} $j \in [111, 303]$, and $1{,}091$ in \code{sharedGridExt1} $j \in [111, 1201]$), \code{PrimeGridTailCheck.lean} ($230$ LOC), \code{PrimeGridSoundness.lean} ($3{,}058$ LOC), and \code{PrimeGridSharedValid.lean} ($3{,}499$ LOC) verify all tail bins directly from Theorem~\ref{thm:cesaro-sharp}, while also formalizing a pure-GRH \textbf{double integration by parts (discrete Wronskian)} identity:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item Smooth $C^1$ trapezoidal-ramp prime sums achieve pure $O\bigl(1/(\delta u e^{u/2})\bigr)$ decay (eliminating $e^{-u/4}$ terms on macroscopic ramps);
+  \item Summing over arbitrary contiguous bin ranges $[j_1, j_2]$ ($19 \le \code{binLo}(\code{stepInv}, j_1)$) cancels all interior boundary terms identically (\emph{telescoping}), removing the $16.5\times$ per-bin boundary accumulation artifact.
+\end{itemize}
+Gluing Zones~1--3 at the end of \code{PrimeGridMidSound.lean} exports all six full-grid validity theorems (\code{sharedGrid16\_all\_valid}, \code{sharedGrid8\_all\_valid\_of\_psi}, \code{sharedGrid4\_all\_valid\_of\_psi}, \code{sharedGrid2\_all\_valid\_of\_psi}, \code{sharedGrid1\_all\_valid\_of\_psi}, and \code{sharedGridExt1\_all\_valid\_of\_psi}), certifying all $589 + 1{,}213 + 1{,}638 = \mathbf{3{,}440}$ bins strictly under pure GRH.
+
+\subsection{Fine West Track (\texorpdfstring{$[42.83, 3685]$}{[42.83, 3685]}, \texorpdfstring{$1{,}885$}{1,885} Cells) and Coarse Linear Bridge (\texorpdfstring{$[3684, 57600]$}{[3684, 57600]}, \texorpdfstring{$551$}{551} Cells)}
+
+\paragraph{\textbf{Fine Switching Cover and Ordinary 18-Chunk Kernel Witnesses ($[42.83, 3685]$, $1{,}885$ cells).}}
+The fine West Track cover consists of $1{,}885$ contiguous zero-gap rational $[a, b]$ cells: $1{,}814$ cells across $[42.83, 922]$ in \code{Chunk01..16} ($1{,}296$ quadratic cells on $[42.83, 106]$ and $518$ linear cells on $[106, 922]$) plus $71$ linear cells across $[922, 3685]$ in \code{Chunk17} ($35$ cells on $[922, 1738]$) and \code{Chunk18} ($36$ cells on $[1738, 3685]$, minimum margin $7.115 \times 10^{-3}$ at $[1114, 1138]$). In \code{CoverBridge.lean} ($891$ LOC), \code{cover\_42p83\_to\_3685\_valid} glues all $18$ chunks cleanly and proves the exact dyadic Taylor endpoint inequalities $e^{42.83} < 4 \times 10^{18}$ and $10^{1600} < e^{3685}$.
+
+Crucially, \emph{no precomputed certificate constant is trusted}. On the ordinary side, four audit modules---\code{OrdinaryCertCheck.lean} ($1{,}166$ LOC), \code{OrdinaryCertArith.lean} ($2{,}863$ LOC), \code{OrdinaryCertSound.lean} ($3{,}632$ LOC), and \code{OrdinaryCertAudit.lean} ($5{,}620$ LOC)---construct \code{OrdinaryBudget.\allowbreak PrimeGridHyp} and \code{OrdinaryBudget.\allowbreak ProgressionBoundHyp} directly from pure-kernel witnesses. To keep every \code{decide +kernel} reduction fast and low-memory, all $41{,}409$ ordinary DP rows (deduplicated to $328$ unique $(\code{stepInv}, z_{\mathrm{bin}}, P_0, \code{mode})$ configurations) and all $18$ cell chunks are decomposed into \textbf{$4{,}920$ decoupled trajectory and chunk witness modules} under \code{OrdAuditChunks\/}, stitched by \code{OrdinaryAllChunks.lean} (\code{finite\_slab\_4e18\_to\_1e1600\_of\_switched}, 100\% proved with \code{[propext, Classical.choice, Quot.sound]} only). Supporting ordinary metadata tables are likewise certified inside Lean's kernel:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \code{HeadProfSwarSound.lean}: verifies all $6/6$ folded head-profile tables (\code{headProf18} across $(\code{stepInv}, P_0) \in \{(16,47),\allowbreak (8,47),\allowbreak (8,19)\} \times \{\text{lower},\text{upper}\}$) bit-for-bit via GMP SWAR packed sum-of-subsets (\code{foldedHeadProf18\_valid});
+  \item \code{Bins18Sound} (paired with \code{PrimeBins18Data.lean}, $256$ LOC): discharges all $900/900$ fine $10^{18}$-scaled prime bins ($76 + 174 + 132 + 170 + 348 = 900$) directly from our pure-GRH 6-grid certification (\code{bins18Valid\_of\_grh});
+  \item \code{TreeMetaTabCheck.lean}: kernel-verifies all $1{,}556$ stopping-tree metadata entries (\code{numPrimes}, \code{wCap}, \code{gapHi}, \code{absMass}, \code{logAbs}, \code{primMass}, \code{logPrim}) via \code{sharedTreeMetaTab\_valid}.
+\end{itemize}
+
+\paragraph{\textbf{Switched 18-Chunk Pure-Kernel Witnesses (\code{SwAuditChunks\/}, \code{SwitchedAllChunks}).}}
+Mirroring the decoupled ordinary audit, the switched side factors every computational verification across specialized pure-kernel certificate and Mathlib soundness modules stitched by \code{SwitchedAllChunks}: \code{SwQuadSieveAll} (quadratic-band sieve witnesses), \code{SwQrAll} (quadratic-remainder table certificates and soundness), \code{SwEnvAll} (critical-line spectral envelope table certificates across all zero-bin modes and Taylor-$6$ higher-prime-power envelopes), \code{SwBinValidSound} (switched prime-bin validity soundness), \code{SwHeadSound} (pure-kernel SWAR GMP + $7\times 7$ Kronecker folded head-seed certification across all $4$ head configurations and $s_n \in \{0,\dots,4\}$), \code{SwGapTrajAll} (Rosser gap DP trajectories), and \code{SwMom*} (weighted-support conductor moment DP trajectories and Mathlib soundness).
+
+In version 2, \code{groupSharpFromProfRounded} uses the same rounded special-bin weight for the logarithmic main term and its Abel total-variation estimate. For an active special bin above $19\,\mathrm{fsiQ}$, the checker takes the larger of the previous upper bound and the outward-rounded product of $\log(j/(j-1))$ with that weight. The low-cut bridge transports an earlier kernel certificate when the cell and group bounds show that this correction is inactive. The remaining slices use the rounded checker directly. \code{SwitchedAllChunks} combines the centre bounds with the switched remainder estimates.
+\paragraph{\textbf{Self-Verifying Coarse Plain-Linear Bridge ($[3684, 57600]$ / $[10^{1600}, 10^{25000}]$, $551$ cells).}}
+Above $10^{1600}$, the logarithmic scale is large enough that plain-linear ($w(x) = 1 - x$) cells without quadratic weights, pruning trees, or prime-spacing optimizations maintain wide margins ($> +0.015$). The coarse bridge spans \textbf{$551$ contiguous cells} across step sizes $\mathrm{step} \in \{2, 4, 8, 16, 32, 64\}$---comprising $69$ cells in \code{CoarseChunk00} plus $482$ cells across \code{CoarseChunk01..07} partitioned into $161$ micro-shards, totaling \textbf{$242$ pure-kernel certificate modules} (\code{Certs\/Coarse*.lean}, bringing the West Track total to $1{,}885 + 551 = \mathbf{2{,}436}$ kernel-verified finite cells). Fourteen top-level engine and soundness modules ($22{,}590$ LOC total) verify every single prime grid, dyadic-octave head ($428$ odd primes $\le 2980$ verified by trial division), Rosser DP trajectory, spectral envelope, and switched principal mass from first principles inside Lean's kernel:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item Pure-\code{Init} engine: \code{CoarseTypes.lean} ($1{,}413$ LOC) and \code{CoarseDpTypes.lean} ($666$ LOC);
+  \item Ordinary soundness ($11{,}175$ LOC): the six-stage chain \code{CoarseElemSoundness} (elementary), \code{CoarseBinSoundness} (bins), \code{CoarseSieveSoundness} (sieve), \code{CoarseDpSoundness} (Rosser DP), \code{CoarseHeadSoundness} (dyadic-octave heads), and \code{CoarseOrdinarySoundness} (ordinary cells);
+  \item Five-stage switched soundness ($8{,}947$ LOC): \code{CoarseSwitchedPrep}, \code{CoarseSwitchedRem}, \code{CoarseSwitchedMass}, \code{CoarseSwitchedPrincipal}, and \code{CoarseSwitchedSoundness};
+  \item Top-level closure: \code{CoarseLinearBridge.lean} ($389$ LOC), proving the dyadic Taylor endpoint bridges $e^{3684} < 10^{1600} < e^{3685}$ and $10^{25000} < e^{57600}$ and exporting \code{coarse\_1e1600\_to\_1e25000\_pure\_grh}---100\% proved with \code{[propext, Classical.choice, Quot.sound]} only, seamlessly overlapping \code{CoverBridge} on the left and \code{EastTrackClosure} on the right.
+\end{itemize}
+
+% =============================================================================
+\section{Engineering and Algorithmic Optimizations for Kernel-Scale Verification}
+\label{sec:engineering}
+% =============================================================================
+
+Verifying tens of thousands of analytic and combinatorial inequalities inside Lean~4's trusted kernel---without escaping to \code{native\_decide} or floating-point arithmetic---imposes stringent memory, elaboration, and kernel-reduction constraints. Table~\ref{tab:optimizations} summarizes the seven measured engineering and algorithmic optimizations that reduced our formalization from prohibitive prototypes to a fast, reproducible kernel build.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the seven measured kernel-scale engineering optimizations.}
+\label{tab:optimizations}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.55cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{3.9cm} @{}}
+\toprule
+Optimization & Mechanism & Measured Impact & Affected Modules \\
+\midrule
+1. Compact \code{SciHi} + Braun + RLE Certs & Normalized 10-digit \code{SciHi} ($\text{SCALE}=10^{10}$), Braun lookup trees, winning-only \code{EnvTab} ($1$ vs $25$), RLE \code{WitRunTree} tokens & $\mathbf{17.9\times}$ size shrink ($132\,\text{MB} \to 7.34\,\text{MiB}$ on $[42.83,922]$); \code{CoverAll}: $0.37\,\text{s}$, $641.7\,\text{MB}$ RSS & \code{CertTypes}, \code{SharedData}, \code{Chunk01..18}, \code{CoverAll} \\
+\addlinespace[3pt]
+2. SWAR Prime \& Head Shards + \code{Elab.async false} & GMP-backed odd-bitmask sieve ($16$ shards) + packed-SOS folded head verification ($6/6$ ordinary profiles, $4$ switched head seeds), zero \code{native\_decide} & $\mathbf{10\text{--}18\times}$ peak RSS reduction ($0.65\text{--}2.16\,\text{GB}$/shard for $9{,}950{,}345$ primes) & \code{PrimeBitmask\-Sieve*}, \code{PGridShards\/Shard01..16}, \code{HeadProfSwarSound}, \code{SwHeadSound} \\
+\addlinespace[3pt]
+3. Incremental \code{SciHi.mul} Grids + Micro-Sharding & Iterative \code{sciIterMul} stepping of $e^h, e^{3h/4}$ across 128-bin batches + $161$ micro-shards across $551$ coarse cells & $\mathbf{90\times}$ kernel grid-check speedup; $242$ pure-kernel coarse certs on $[3684, 57600]$ & \code{CoarseTypes}, \code{Certs\/Coarse*}, \code{CoarseLinear\-Bridge} \\
+\addlinespace[3pt]
+4. DP Deduplication \& Decoupled Sharding & Deduplicating $41{,}409$ DP rows into $328$ configs + linear-pass lists + $4{,}920$ decoupled ordinary trajectory/chunk modules and modular switched suites & $\mathbf{126\times}$ DP check reduction; low-RAM parallel \code{decide +kernel} checking & \code{OrdinaryCert\-Check}, \code{OrdinaryAllChunks}, \code{SwAuditChunks\/*} \\
+\addlinespace[3pt]
+5. Modular Analytic Splitting & Separating pure-\code{Init} checkers from Mathlib proofs + \code{Elab.async false} on heavy analytic modules & $\mathbf{5.4\times}$ elaboration peak RAM reduction & \code{MellinSpectral}, \code{OrdinaryProgression\-Bounds}, \code{SwitchedAnalytic\-Bridge} \\
+\addlinespace[3pt]
+6. Native Pure-GRH RvM/Schoenfeld + Double-IBP & Native RvM + $|\psi(x)-x|\le\frac{199}{5000}\sqrt{x}\log^2 x$ ($x \ge e^{19}$) + discrete Wronskian telescoping across bins & Certifies all $3{,}440$ bins across all $6$ prime grids under pure GRH (zero Schoenfeld) & \code{PureGRH*}, \code{PrimeGridMid*}, \code{PrimeGrid\-SharedValid} \\
+\addlinespace[3pt]
+7. Kernel checks and elaboration limits & Exact reductions with \code{decide +kernel}; selected proofs set a local \code{maxHeartbeats} limit & The axiom audit checks 247 declarations against the three permitted axioms & \code{AxiomsCheckK2}, \code{SwAuditChunks} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{\textbf{Measured Per-Chunk Build Profile.}}
+Across the core $[42.83, 922]$ certificate suite (\code{chunk\_timings.tsv}), \code{CertTypes} compiles in $2.51\,\text{s}$ ($572.8\,\text{MB}$ RSS), \code{SharedData} ($488\,\text{KB}$) in $8.16\,\text{s}$ ($1.19\,\text{GB}$), \code{DagNodes} ($254\,\text{KB}$) in $9.14\,\text{s}$ ($1.17\,\text{GB}$), \code{TreeChunk01..04} in $15.9\text{--}132.4\,\text{s}$ ($0.75\text{--}1.08\,\text{GB}$), \code{Chunk01..16} in $114.2\text{--}197.2\,\text{s}$ ($1.71\text{--}3.01\,\text{GB}$ each, easily parallelized across cores), and the top-level \code{CoverAll} glue module in $0.37\,\text{s}$ ($641.7\,\text{MB}$ RSS). Representing all nonnegative upper bounds as normalized $10$-digit integers \code{mant} $\cdot 10^{\code{exp10}}$ (\code{SciHi}) avoids $90\text{--}215$-digit intermediate bignums on $[168, 3685]$ and routes integer arithmetic directly through Lean~4's C++ \code{reduce\_nat} primitives under \code{decide +kernel}.
+
+% =============================================================================
+\section{Trusted Computing Base, Independent Verification, and Reproducibility}
+\label{sec:tcb}
+% =============================================================================
+
+\subsection{Trusted Computing Base (TCB)}
+
+Every claim in this paper reduces to the following minimal, auditable TCB:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Compiler and Library Pin:} \code{leanprover\/lean4:v4.36.0} with \code{Mathlib} at commit {\footnotesize\texttt{fc4f59e5\-77feb1a4\-956671bc\-04ac18aa\-af8cd842}}. Zero third-party Lean repositories are imported.
+  \item \textbf{Axioms:} Strictly \code{[propext, Classical.choice, Quot.sound]}. Zero custom \code{axiom} declarations, zero \code{sorryAx} (except on the standalone specification signature in \code{Challenge.lean}), zero \code{Lean.ofReduceBool}, and zero \code{Lean.trustCompiler} (\code{native\_decide} is strictly prohibited across the entire codebase).
+  \item \textbf{Statement Agreement:} \code{AxiomsCheckK2.lean} verifies by \code{Iff.rfl} that the library's copies of \code{AllEvenPrimePlus\-AlmostPrime}, \code{DirichletLNonvanishing\-RightOfHalf}, \code{DirichletLZeros\-OnLine}, \code{PrimitiveDirichletL\-ZerosOnLine}, and \code{RiemannZeta\-ZerosOnLine} agree definitionally with \code{Challenge.lean} (which copies the four GRH statements verbatim from \code{lsernau\/grh-lean} commit {\footnotesize\texttt{72fead10\-2f663d5c\-7a407964\-a13dc0cf\-9d977207}}).
+  \item \textbf{Kernel replay and export.} The Lean toolchain replayed the \code{AllEvenOnePlusTwo} module with \code{leanchecker} in 5.55\,s. Exporting the all-even theorem took 300.23\,s and produced 151,053 theorem records (5,665,725,784 bytes). These timings cover the Lean replay and the export. Independent external-kernel verification remains pending.
+  \item \textbf{Artifact metrics.} The release tree (\RepoURL{}, revision \FinalCommit{}) contains 6,960 Lean source files (599,884 lines) and 6,953 compiled \code{.olean} files. The entry point imports 6,755 project source modules transitively. All 1,427 switched-audit source/object pairs passed the presence and freshness check. The top-level \code{AllEvenOnePlusTwo} module compiled in 3.24\,s with its dependencies already built. All four checks in \code{quick\_verify.py} passed.
+\end{itemize}
+
+\subsection{Three-Level Reproducibility Guide for Third-Party Auditors}
+
+An independent verifier can audit the formalization at three progressively deeper levels of trust:
+
+The source revision for these measurements is \href{https://github.com/Visio-Vanitas/buchstab-switching/tree/c47c50856b45ccc869e226bc2b252ff3b251286d/k2}{\texttt{c47c50856b45ccc869e2\allowbreak 26bc2b252ff3b251286d}}.
+
+\paragraph{\textbf{Level 1: Replay the release artifacts.}}
+From the repository root, enter \code{k2} and run the statement, axiom, and module replay checks against the built dependencies.
+\begin{lstlisting}[language=bash,mathescape=false,caption={Statement audit and Lean kernel replay.}]
+cd k2
+lake env lean AxiomsCheckK2.lean
+lake env leanchecker BuchstabSwitchingK2.AllEvenOnePlusTwo
+
+
+
+
+
+\end{lstlisting}
+The release also includes an export procedure for the two-premise all-even theorem.
+
+\paragraph{\textbf{Level 2: Rebuild from source with the Mathlib cache.}}
+To re-elaborate and type-check every project Lean file from source while fetching only Mathlib's upstream \code{.olean} cache:
+\begin{lstlisting}[language=bash,mathescape=false,caption={Level 2 from-source project build with upstream Mathlib cache.}]
+lake exe cache get
+lake build Challenge BuchstabSwitchingK2
+lake env lean AxiomsCheckK2.lean
+lake env leanchecker BuchstabSwitchingK2.AllEvenOnePlusTwo
+\end{lstlisting}
+
+\paragraph{\textbf{Level 3: Full Offline Verification and Hygiene Suite.}}
+To perform a full zero-network rebuild (including \code{quick\_verify.py}, which runs four independent Python stdlib audits: [1/4] AST zero-float and \code{Decimal} \code{Inexact}/\code{Rounded} trap audit, [2/4] conjecture-isolation hygiene, [3/4] exact rational JSON-to-Lean certificate match, and [4/4] zero-\code{sorry}/zero-\code{axiom}/zero-\code{native\_decide} Lean scan):
+\begin{lstlisting}[language=bash,mathescape=false,caption={Level 3 full hygiene audit and offline rebuild.}]
+python3 scripts/quick_verify.py
+lake clean
+lake build Challenge BuchstabSwitchingK2
+lake env lean AxiomsCheckK2.lean
+lake env leanchecker BuchstabSwitchingK2.AllEvenOnePlusTwo
+\end{lstlisting}
+
+\subsection{Community Independent Verification (\texorpdfstring{\code{reproduction-reports\/}}{reproduction-reports/})}
+
+Formal verification achieves its fullest scientific value when anyone can independently re-check the proof on their own hardware rather than trusting a single build server. In keeping with Professor Hua Loo-Keng's ideal of ``mathematics for the millions,'' the repository maintains a dedicated \code{reproduction-reports\/} directory containing a standardized report template (\code{reproduction-reports\/TEMPLATE.md}) and a public summary ledger (\code{reproduction-reports\/README.md}). We warmly invite researchers, formal-methods engineers, and mathematical enthusiasts to reproduce the proof at Level~1, Level~2, or Level~3 and submit a Pull Request adding \code{reproduction-reports\/<github-handle>-<YYYY-MM-DD>.md} documenting their environment (OS, CPU, RAM), verified commit SHA, Lean toolchain (\code{v4.36.0}), \code{lake build} wall time, \code{AxiomsCheckK2} axiom printout, \code{quick\_verify.py} audit output, and optional \code{leanchecker-paranoid} / \code{nanoda\_bin} dual-kernel results.
+
+% =============================================================================
+\section*{Acknowledgments}
+We thank Zhihu for providing a forum for our discussions and the many members of the online community who encouraged and supported our work. We thank Alibaba Cloud for providing the development and evaluation environment, and we are grateful to MiniMax and to the teams and companies behind the AI models used in this research for their model support and assistance. We pay special tribute to the late Professor Hua Loo-Keng, whose enduring ideal of ``mathematics for the millions'' continues to guide our work, and to the late Professor Chen Jingrun, whose pioneering achievements on the Goldbach conjecture continue to inspire us.
+
+\section*{AI-use declaration}
+This article presents natural-language proofs and exposition based on the Lean 4 proofs produced using large language models as part of a project undertaken by Contributors from Million Youth's Goldbach Organization.
+
+% =============================================================================
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+% =============================================================================
+\appendix
+\section{Module Dependency and Artifact Inventory}
+\label{app:inventory}
+
+Table~\ref{tab:inventory} lists the principal modules. Suite totals count source lines in the indicated groups.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{6.35cm} r >{\raggedright\arraybackslash}p{7.25cm} @{}}
+\caption{Principal Lean~4 modules in \code{BuchstabSwitchingK2} and shared \code{BuchstabSwitching} sieve library (\code{leanprover\/lean4:v4.36.0}, Mathlib \code{fc4f59e5}).}
+\label{tab:inventory}\\
+\toprule
+Module Path & LOC & Primary Role \& Key Declarations \\
+\midrule
+\endfirsthead
+\toprule
+Module Path & LOC & Primary Role \& Key Declarations \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\textbf{Specification, Entry Points, and Axiom Audits}} \\
+\code{Challenge.lean} & $59$ & Mathlib-only GRH \& $1+2$ challenge definitions \\
+\code{AxiomsCheckK2.lean} & $533$ & \code{Iff.rfl} agreement + \code{\#print axioms} audit \\
+\code{BuchstabSwitchingK2\/Main.lean} & $117$ & Earlier conditional reduction \\
+\code{AllEvenOnePlusTwo.lean} & $53$ & Two release theorems and finite-premise variants \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Pure-GRH Analytic Foundations (\code{External\/SmoothExplicitFormula\/} \& \code{External\/})}} \\
+\code{RectangleResidueMultiplicity.lean} & $378$ & Cauchy rectangle residue theorem (arbitrary order) \\
+\code{MellinDirichletIdentity.lean} & $399$ & Vertical $\sigma=3/2$ Mellin--Dirichlet inversion \\
+\code{KernelMellinDecay.lean} & $949$ & Mellin holomorphy, uncertainty, IBP decay \\
+\code{RightHalfPlaneLandau.lean} & $2{,}050$ & Blaschke / Borel--Carath\'eodory zero \& $L'/L$ bounds \\
+\code{PrimitiveExplicitFormulaProof.lean} & $1{,}522$ & Contour shifting $\sigma_0=3/2 \to \sigma_1=1/4$ \\
+\code{BochnerKernel.lean} & $1{,}826$ & $C^2$ Bochner autocorrelation kernel ($\delta=1/50$, $\Phi_{\max}=47/10$) \\
+\code{BochnerWeilExplicitFormula.lean} & $3{,}928$ & \code{bochnerKernel\_smoothExplicitFormula} ($X_0=10^{40}$, $\kappa_1=\frac{3}{2}$, $\kappa_0=95$) \\
+\code{CesaroExplicitFormula.lean} & $2{,}323$ & Ces\`aro $\psi_1$ inversion and $x^{3/4}$ Chebyshev bounds \\
+\code{KernelSieveAssemblyK2.lean} & $1{,}240$ & Combined sieve assembly \& $\frac{41}{100}$ odd-squarefree density \\
+\code{LargeSieve\/AdditiveLargeSieve.lean} & $1{,}246$ & Unconditional additive large sieve \\
+\code{LargeSieve\/MultiplicativeLargeSieve.lean} & $300$ & Unconditional multiplicative large sieve \\
+\code{SmoothedBilinearDispersion.lean} & $307$ & High-conductor bilinear character dispersion \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Native Pure-GRH RvM, Schoenfeld ($u \ge 19$), and 6-Grid Certification (\code{FiniteSlabs\/})}} \\
+\code{PureGRHHadamard.lean} & $1{,}816$ & Sharp $\gamma, \log\pi$, $\xi(s)$, \code{hadamard\_zero\_sum\_94\_le} ($\le \frac{51}{1000}$) \\
+\code{PureGRHZetaConvexity.lean} & $1{,}326$ & Phragm\'en--Lindel\"of strip convexity \code{norm\_riemannZeta\_strip\_le} \\
+\code{PureGRHRvM.lean} & $2{,}468$ & Explicit \code{riemannVonMangoldt\_upper} ($T \ge 17$) \\
+\code{PureGRHSchoenfeld.lean} & $2{,}011$ & \code{abs\_chebyshev\_psi\_sub\_le\_schoenfeld\_of\_grh} ($\frac{199}{5000}\sqrt{x}\log^2 x$) \\
+\code{PrimeBitmaskSieve} (\code{Core}, \code{Check}, main) & $3{,}665$ & Pure-\code{Init} GMP SWAR sieve engine ($9{,}950{,}345$ primes, $u \le 19$) \\
+\code{PGridShards\/Shard01..16.lean} & $2{,}249$ & $16$ pure-kernel SWAR shards certifying $589/589$ bins ($u \le 19$) \\
+\code{PrimeGridMidCheck} + \code{MidSound} & $3{,}253$ & Mid-range pure-GRH cert ($1{,}213$ bins) + all $6$ full-grid theorems ($3{,}440$ bins) \\
+\code{PrimeGridTailCheck} + \code{Soundness} + \code{SharedValid} & $6{,}787$ & Tail prime bins ($1{,}638$ bins) + double-IBP telescoping \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{East Track: Asymptotic Pure-GRH Proof for $N \ge 10^{25000}$ (\code{TailPureGRH\/})}} \\
+\code{MertensAndEulerFromCesaro.lean} & $6{,}939$ & Sharp $\psi_1$ bound \eqref{eq:cesaro-sharp}, Mertens from $29,151,10^{10}$, $V_N$ bounds \\
+\code{PreSievedRISpecs.lean} & $1{,}086$ & Squarefree pre-sieved Rosser--Iwaniec specifications \\
+\code{BonferroniPreSievedRI.lean} & $2{,}221$ & Truncated Bonferroni hybrid pre-sieve $(11, 1009, 3)$ \\
+\code{BuchstabQuadrature1p2.lean} & $1{,}905$ & Stieltjes panel quadrature for $f(s)$ and $F(s)$ \\
+\code{TailPureGRH.lean} & $2{,}864$ & 2-stage bilinear BJS ($z_0=10^{28}$, $s_0=13$, $128$ panels) \\
+\code{SmoothedBSetDispersion.lean} & $12{,}421$ & Selberg $\Lambda^2$ ($\xi=\lfloor N^{0.248}\rfloor$), $64\times 32$ panels, dispersion \\
+\code{EastTrackClosure.lean} & $21$ & 1-line \code{chen\_above\_1e25000\_pure\_grh} (100\% proved) \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Fine West Track: $[4\times 10^{18}, 10^{1600}]$ ($1{,}885$ Cells, \code{FiniteSlabs\/})}} \\*
+\code{CertTypes.lean} + \code{GridInterval.lean} & $1{,}726$ & Pure-\code{Init} \code{SCALE}=$10^{10}$, \code{SciHi}, Braun, RLE, $\R$-soundness \\
+\code{RosserBinDP.lean} & $330$ & Discrete bin Rosser sieve sandwich \& monotonicity \\
+\code{OddStoppingTree.lean} + \code{FoldedHead.lean} & $982$ & Rigor Fixes \#1--\#2: exact max tree weight \& folded-head mono. \\
+\code{OrdinaryBudget.lean} & $6{,}174$ & Weighted Chen pointwise inequality \& ordinary budget \\
+\code{OrdinaryProgression.lean} + \code{Bounds.lean} & $9{,}986$ & Quadratic, folded-block, and linear progression explicit bounds \\
+\code{ComplementaryWindows.lean} & $850$ & Complementary trapezoidal window decompositions \\
+\code{MellinSpectral.lean} & $5{,}338$ & Rigor Fix \#3: clamped $G_\alpha \ge 0$ \& spectral bounds \\
+\code{SwitchedRemainder.lean} & $1{,}649$ & Multi-group switched remainder soundness \\
+\code{SharedData.lean} + \code{SharedDataExt.lean} & $1{,}421$ & Shared prime grids, moments, $1{,}556$ tree metadata \\
+\code{DagNodes.lean} + \code{TreeCerts.lean} & $2{,}054$ & $611$-node radix DAG + \code{TreeChunk01..04} ($1{,}024$ LOC) \\
+\code{Certs\/Chunk01..18.lean} & $25{,}193$ & $1{,}885$ fine switching cells covering $[42.83, 3685]$ \\
+\code{CoverAll.lean} + \code{CoverBridge.lean} & $979$ & \code{cover\_42p83\_to\_3685\_valid} + dyadic Taylor endpoint bridges \\
+\code{OrdinaryCert} (\code{Check}, \code{Arith}, \code{Sound}, \code{Audit}) & $13{,}281$ & Self-verifying ordinary DP ($41{,}409$ rows) \& progression audit \\
+\code{PrimeBins18Data.lean} & $256$ & $900$ fine $10^{18}$-scaled prime bins across $5$ \code{stepInv} grids \\
+\code{OrdAuditChunks\/*} + \code{OrdinaryAllChunks} & $135{,}533$ & $4{,}920$ decoupled pure-kernel witness modules (100\% proved) \\
+\code{HeadProfSwarSound} + \code{Bins18Sound} + \code{TreeMetaTabCheck} & $6{,}737$ & Ordinary metadata: $6/6$ SWAR heads, $900/900$ bins, $1{,}556$ tree meta \\
+\code{SwitchedCertCheck} + \code{AnalyticCore} + \code{Bridge} & $15{,}283$ & Switched pure-\code{Init} checker, envelopes, \code{switchedTripleSum\_le\_of\_certs} \\
+\code{SwAuditChunks\/*} + \code{SwitchedAllChunks} & $168{,}396$ & \code{SwQuadSieveAll}, \code{SwQrAll}, \code{SwEnvAll}, \code{SwBinValidSound}, \code{SwHeadSound}, \code{SwGapTrajAll}, \code{SwMom*} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Coarse Linear Bridge: $[10^{1600}, 10^{25000}]$ ($551$ Cells, \code{FiniteSlabs\/})}} \\*
+\code{CoarseTypes.lean} + \code{CoarseDpTypes.lean} & $2{,}079$ & First-principles coarse plain-linear checker \& DP types \\
+\code{Coarse} (\code{Elem}, \code{Bin}, \code{Sieve}, \code{Dp}, \code{Head}, \code{OrdinarySoundness}) & $11{,}175$ & $6$-stage ordinary soundness chain across $[3684, 57600]$ \\
+\code{CoarseSwitched} (\code{Prep}, \code{Rem}, \code{Mass}, \code{Principal}, \code{Soundness}) & $8{,}947$ & $5$-stage switched soundness chain across $[3684, 57600]$ \\
+\code{CoarseLinearBridge.lean} & $389$ & \code{coarse\_1e1600\_to\_1e25000\_pure\_grh} (100\% proved) \\
+\code{Certs\/Coarse*.lean} ($242$ modules) & $33{,}759$ & $551$ coarse cells ($69$ in \code{CoarseChunk00} + $482$ in \code{01..07} via $161$ micro-shards) \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Shared Sieve Library (\code{BuchstabSwitching\/})}} \\
+\code{BuchstabSeries\/*} & $1{,}619$ & Unconditional proof of Buchstab delay-ODE series \\
+\code{LinearSieveBJS\/*} + \code{Induction\/*} & $5{,}541$ & Explicit BJS linear sieve \& finite termination \\
+\code{SelbergDiagonalization\/*} + \code{Bridge\/*} & $4{,}496$ & Selberg $\Lambda^2$ quadratic form \& uniform $V_N J_N$ ray \\
+\code{OddSquarefreeBounds\/*} & $3{,}487$ & Odd squarefree harmonic \& $3^{\omega(d)}$ bounds \\
+\end{longtable}
+}
+
+\end{document}

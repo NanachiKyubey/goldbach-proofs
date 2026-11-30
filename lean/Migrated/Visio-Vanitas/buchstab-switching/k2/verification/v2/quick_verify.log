@@ -1,0 +1,13 @@
+[1/4] AST ZERO-FLOAT & DECIMAL-TRAP AUDIT
+  PASS scripts/certify_pure_grh_1p2.py: ZERO_FLOAT_LEAKS=[]
+  PASS scripts/quick_verify.py: ZERO_FLOAT_LEAKS=[]
+  PASS scripts/sieve_core/__init__.py: ZERO_FLOAT_LEAKS=[]
+  PASS scripts/sieve_core/constants.py: ZERO_FLOAT_LEAKS=[]
+  PASS scripts/sieve_core/interval.py: ZERO_FLOAT_LEAKS=[]
+  PASS Decimal Inexact/Rounded traps armed, Iv.sqrt outward check on [2, 200)
+[2/4] NAMING & PURE-GRH ISOLATION HYGIENE: PASS (0 forbidden terms, 0 B1/B2/plateau symbols)
+[3/4] PURE-GRH CERTIFICATE CONSISTENCY: PASS (Bochner-Sqfree premise-free quad 10^287 net=+0.001138, Bochner premise-free quad 10^301 net=+0.004041, PolySpline premise-free quad 10^478 net=+0.004049, Parzen quad 10^316 net=+0.001251, Sharp 10^1668)
+[4/4] LEAN 4 KERNEL HYGIENE
+  PASS 6959 Lean files contain zero sorry/admit/axiom/native_decide
+
+QUICK VERIFICATION SUMMARY: ALL 4 CHECKS PASSED.

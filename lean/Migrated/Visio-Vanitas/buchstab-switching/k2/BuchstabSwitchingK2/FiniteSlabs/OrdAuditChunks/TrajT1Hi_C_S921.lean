@@ -1,0 +1,20 @@
+import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.StepHelpers
+import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.LoopRSplit
+import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.TrajT1Hi_C_Segs
+import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.TrajT1Hi_C_D153
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxRecDepth 16384
+set_option Elab.async false
+
+namespace BuchstabSwitchingK2.FiniteSlabs
+namespace TrajT1Hi
+
+theorem crstep_141_1 : addCountBin18.loopR c_140 141 (1 + cpref_141_0.length) cseg_141_1 cr_141_0 = c_141 := by decide +kernel
+theorem cnonempty_141 : c_140.1.isEmpty = false := by decide
+theorem crmax_141 : ((c_140.1.length - 1) / 141 == 0) = false := by decide
+theorem ccoeffs_141 : binCountCoeffs18 (bins18For 1 141) ((c_140.1.length - 1) / 141) = cpref_141_1 := by decide +kernel
+
+end TrajT1Hi
+end BuchstabSwitchingK2.FiniteSlabs

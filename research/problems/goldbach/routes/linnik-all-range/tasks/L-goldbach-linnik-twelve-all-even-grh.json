@@ -1,0 +1,18 @@
+{
+  "id": "L-goldbach-linnik-twelve-all-even-grh",
+  "statement": "(∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) → (∀ n : ℕ, 4 ≤ n → n ≤ 4 * 10 ^ 18 → Even n → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) → ∀ N : ℕ, 28 ≤ N → Even N → (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ ∃ a : Fin 12 → ℕ, N = p + q + ∑ i : Fin 12, 2 ^ (a i + 1))",
+  "plain_statement": {
+    "zh": "在 Dirichlet L 函数的 GRH 与 4·10¹⁸ 以内二元哥德巴赫验证这两个假设下，每个偶数 N ≥ 28 都可写成 N = p + q + 2^{k₁} + … + 2^{k₁₂}，其中 p、q 为素数，k_i ≥ 1（允许重复）。",
+    "en": "Assuming GRH for Dirichlet L-functions and binary Goldbach for even n ≤ 4·10¹⁸, every even N ≥ 28 equals p + q + 2^{k₁} + … + 2^{k₁₂} with primes p, q and k_i ≥ 1 (repetitions allowed)."
+  },
+  "brief": {
+    "zh": "已知 Linnik–Goldbach 结果（Li–Liu 2026 在 GRH 下 K = 5）只对充分大的 N 成立。本题给出对所有偶数 N ≥ 28 成立的显式版本。由 L-goldbach-linnik-twelve-all-range-reduction 拆为二进制桥梁 L-goldbach-linnik-twelve-binary-bridge 与高区 L-goldbach-linnik-twelve-high-range-grh。上游 Lean 归约与零浮点证书见 Visio-Vanitas/buchstab-switching 的 1+1/ 目录。",
+    "en": "Known Linnik–Goldbach results (Li–Liu 2026: K = 5 under GRH) hold only for sufficiently large N; this target is an explicit version valid for every even N ≥ 28. L-goldbach-linnik-twelve-all-range-reduction splits it into the binary bridge L-goldbach-linnik-twelve-binary-bridge and the high range L-goldbach-linnik-twelve-high-range-grh. Upstream Lean reduction and zero-float certificates: Visio-Vanitas/buchstab-switching, directory 1+1/."
+  },
+  "source": "https://github.com/Visio-Vanitas/buchstab-switching/blob/00452dcaecaf65745301ae0013a5e173d2c97699/1%2B1/manuscript/linnik_goldbach_all_range.pdf",
+  "program": "grh",
+  "role": "target",
+  "parallel": true,
+  "depends_on": [],
+  "imports": []
+}

@@ -1,0 +1,15 @@
+{
+  "lean_files": 6960,
+  "lines": 599884,
+  "olean_files": 6953,
+  "entrypoint_source_modules": 6755,
+  "audit_chunk_pairs": 1427,
+  "missing_or_stale_chunk_pairs": 0,
+  "challenge_sha256": "0b8c7f87471eac7790454fd7228c484bb51fdf72852e5fca36e0358b83f8d61e",
+  "axiom_lists_checked": 247,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

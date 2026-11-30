@@ -1,0 +1,17 @@
+import BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks.SwCellCheckCore
+import BuchstabSwitchingK2.FiniteSlabs.Certs.Chunk18
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 100000
+
+namespace BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks
+open BuchstabSwitchingK2.FiniteSlabs
+
+private theorem c_17 : checkCellSlice inv128Val 18 1 8 ((chunk18.certs.drop 17).take 1) [] = true := by decide +kernel
+
+theorem swCellCheck_18_17_ok : ∀ c ∈ (chunk18.certs.drop 17).take 1, CellCheckValid inv128Val 18 c :=
+  (checkCellSlice_mem_valid (Nat.zero_lt_succ 0) (Nat.zero_lt_succ 7) ⟨128, rfl⟩ ⟨16, rfl⟩ c_17)
+
+end BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks

@@ -1,0 +1,20 @@
+{
+  "id": "L-goldbach-b22-extended-exterior-reduction",
+  "statement": "let Q := fun n : ℕ => ⌊(n : ℝ)^(1/3 : ℝ)⌋₊;\nlet H : ℕ → ℕ := fun n => 256 * Q n * (Nat.log 2 (n+2))^2;\nlet B := fun n : ℕ => max (Q n) ⌊(n : ℝ)^(5/12 : ℝ)⌋₊;\nlet L := fun n : ℕ => 1 + Real.log (n : ℝ);\nlet M := fun n : ℕ => max (B n) ⌊(n : ℝ) / ((H n : ℝ) * (L n)^6)⌋₊;\nlet U := fun n : ℕ => ⌊(n : ℝ)^(1/16 : ℝ)⌋₊;\nlet A := fun n : ℕ => ⌊(n : ℝ)^(1/4 : ℝ)⌋₊;\nlet w := fun n m : ℕ =>\n  ∑ a ∈ m.divisors.filter (fun a => A n < a ∧ a ≤ Q n ∧ U n < m/a),\n    (∑ d ∈ a.divisors.filter (fun d => U n < d),\n      ((ArithmeticFunction.moebius d : ℤ) : ℝ)) * ArithmeticFunction.vonMangoldt (m/a);\nlet v := fun n m : ℕ => if ⌊(n : ℝ)/(L n)^12⌋₊ < m then w n m else 0;\nlet E := fun x : ℝ => Complex.exp (((2*Real.pi*x : ℝ) : ℂ)*Complex.I);\nlet S := fun (n : ℕ) (u : ℕ → ℝ) (t : ℝ) =>\n  ∑ k ∈ Finset.range (n+1), (u k : ℂ) * E ((k : ℝ)*t);\nlet W := fun n D : ℕ => {t : ℝ | ∃ q a : ℕ, 1 ≤ q ∧ q ≤ D ∧ a ≤ q ∧\n  Nat.Coprime a q ∧ |t-(a : ℝ)/(q : ℝ)| ≤ (H n : ℝ)/((q : ℝ)*(n : ℝ))};\nlet J := fun (n D : ℕ) (u : ℕ → ℝ) =>\n  intervalIntegral ((W n D)ᶜ.indicator fun t => S n u t * S n u t * E (-(n : ℝ)*t))\n    (0 : ℝ) 1 MeasureTheory.volume;\n∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →\n  ∀ D : ℕ, B n ≤ D → D ≤ M n →\n    ‖J n (Q n) (w n) - J n D (w n)‖ + ‖J n D (w n) - J n D (v n)‖ ≤ e * (n : ℝ)",
+  "plain_statement": {
+    "zh": "对每个充分大的偶数 n，在 B22 的已核验分母上界 B 与扩展上界 D₊ 之间任取 D。先把宽弧分母上界从原来的 ⌊n^(1/3)⌋ 改为 D，再删去任一不超过 ⌊n/(1+ln n)^12⌋ 的加数。原权重下这两步的积分误差范数之和为 o(n)，阈值与 D 无关。",
+    "en": "For every sufficiently large even n, take any denominator cutoff D between the verified B22 cutoff B and the enlarged cutoff D₊. Extend the original wide arcs to D, then remove additive summands at most floor(n/(1+log n)^12). The sum of the two error norms is o(n) uniformly over D, with the original weights."
+  },
+  "brief": {
+    "zh": "保留 B22 的弧半径 H/(qn) 与 Vaughan 权重。令 B=max(⌊n^(1/3)⌋,⌊n^(5/12)⌋)，D₊=max(B,⌊n/(H(1+ln n)^6)⌋)。取 D=B 恢复已核验的新增弧带估计。倍区间求和把扩展弧带预算的分母平方代价降为线性，Parseval 控制端点误差。剩余任务是在 D=D₊ 时对原权重截断后的弧外积分取得逐偶数 o(n) 界。",
+    "en": "Keep the original arc radii H/(qn) and Vaughan weights. Set B=max(floor(n^(1/3)),floor(n^(5/12))) and D₊=max(B,floor(n/(H(1+log n)^6))). Taking D=B gives the verified denominator-shell estimate. Dyadic subdivision reduces the upper-denominator cost to linear, and Parseval controls the additive endpoints. The remaining task is the pointwise signed bound for the trimmed exterior integral at D=D₊."
+  },
+  "source": "https://www.goldbach.tech/?lemma=L-goldbach-cut-ec8ca83430e2a9ce530c235f",
+  "program": "correlation",
+  "parallel": true,
+  "depends_on": [
+    "L-goldbach-type2-moving-diagonal-moment"
+  ],
+  "role": "lemma",
+  "track": "frontier-type2-dyadic-matrix"
+}

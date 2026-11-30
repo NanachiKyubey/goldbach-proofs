@@ -1,0 +1,20 @@
+{
+  "id": "L-twin-primes-overlap",
+  "file": "lean/Conjectures/TwinPrimes/Overlap.lean",
+  "module": "Conjectures.TwinPrimes.Overlap",
+  "statement": "∀ n m H : ℕ, n ≤ m → ((Finset.Ico n (n+H)) ∩ (Finset.Ico m (m+H))).card = H-(m-n)",
+  "plain_statement": {
+    "zh": "新路线 · 有限跳跃 · TP-0040 · 数出两个离散窗口的交长",
+    "en": "New route · Finite increments · TP-0040 · Count the overlap of two discrete windows"
+  },
+  "brief": {
+    "zh": "端点取半开区间，截断减法自然实现正部。",
+    "en": "Use half-open endpoints. Truncated subtraction gives the positive part."
+  },
+  "source": "https://arxiv.org/abs/2610.32672",
+  "program": "foundation",
+  "role": "lemma",
+  "parallel": false,
+  "depends_on": [],
+  "imports": []
+}

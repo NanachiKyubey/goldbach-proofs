@@ -1,0 +1,151 @@
+=== REGIME 1: 4 <= N < 4 * 10^18 ===
+  Oliveira e Silva, Herzog, Pardi (Math. Comp. 83, 2014): K = 1 <= 3.
+
+=== REGIME 2: Contiguous Finite Slab Ladder [4*10^18, 10^600) ===
+  -- Sub-regime 2a (21 slabs: exact prime sums + P_sub IE) --
+  2a-01: [4.0e18, 4.5e18) z=19 a=1 odd=5 y=   618709 | main>=0.04237 err<=0.03923 net>=0.00314 sieve_net>=0.0130 tol=1.0x
+  2a-02: [4.5e18, 5.0e18) z=19 a=1 odd=5 y=   640825 | main>=0.04205 err<=0.03847 net>=0.00358 sieve_net>=0.0148 tol=1.0x
+  2a-03: [5.0e18, 7.0e18) z=23 a=0 odd=7 y=   672652 | main>=0.04105 err<=0.03922 net>=0.00183 sieve_net>=0.0080 tol=1.0x
+  2a-04: [7.0e18, 10^19) z=23 a=0 odd=7 y=   757573 | main>=0.04211 err<=0.03813 net>=0.00399 sieve_net>=0.0174 tol=1.1x
+  2a-05: [10^19, 1.5e19) z=23 a=0 odd=7 y=   867204 | main>=0.04075 err<=0.03630 net>=0.00445 sieve_net>=0.0195 tol=1.1x
+  2a-06: [1.5e19, 2.0e19) z=23 a=0 odd=7 y=   954482 | main>=0.03990 err<=0.03321 net>=0.00670 sieve_net>=0.0293 tol=1.2x
+  2a-07: [2.0e19, 3.0e19) z=23 a=0 odd=7 y=  1092609 | main>=0.03993 err<=0.03392 net>=0.00602 sieve_net>=0.0264 tol=1.1x
+  2a-08: [3.0e19, 5.0e19) z=23 a=0 odd=7 y=  1295431 | main>=0.03820 err<=0.03236 net>=0.00584 sieve_net>=0.0256 tol=1.1x
+  2a-09: [5.0e19, 8.0e19) z=23 a=0 odd=7 y=  1515145 | main>=0.04133 err<=0.03412 net>=0.00722 sieve_net>=0.0316 tol=1.2x
+  2a-10: [8.0e19, 10^20) z=23 a=0 odd=7 y=  1632140 | main>=0.04071 err<=0.03009 net>=0.01063 sieve_net>=0.0465 tol=1.3x
+  2a-11: [10^20, 2.0e20) z=23 a=0 odd=7 y=  2056368 | main>=0.03832 err<=0.03218 net>=0.00615 sieve_net>=0.0269 tol=1.1x
+  2a-12: [2.0e20, 4.0e20) z=23 a=0 odd=7 y=  2590861 | main>=0.04017 err<=0.03275 net>=0.00742 sieve_net>=0.0325 tol=1.2x
+  2a-13: [4.0e20, 7.0e20) z=29 a=1 odd=7 y=  2890015 | main>=0.04073 err<=0.02813 net>=0.01261 sieve_net>=0.0578 tol=1.4x
+  2a-14: [7.0e20, 10^21) z=29 a=1 odd=7 y=  3254873 | main>=0.03969 err<=0.02456 net>=0.01514 sieve_net>=0.0695 tol=1.6x
+  2a-15: [10^21, 2.0e21) z=29 a=1 odd=7 y=  4100883 | main>=0.03752 err<=0.02538 net>=0.01215 sieve_net>=0.0557 tol=1.4x
+  2a-16: [2.0e21, 5.0e21) z=29 a=1 odd=7 y=  5565754 | main>=0.03634 err<=0.02457 net>=0.01178 sieve_net>=0.0540 tol=1.4x
+  2a-17: [5.0e21, 10^22) z=23 a=0 odd=7 y=  7575723 | main>=0.03461 err<=0.02301 net>=0.01160 sieve_net>=0.0508 tol=1.5x
+  2a-18: [10^22, 2.0e22) z=31 a=0 odd=7 y=  8640843 | main>=0.03452 err<=0.01897 net>=0.01556 sieve_net>=0.0740 tol=1.8x
+  2a-19: [2.0e22, 5.0e22) z=31 a=0 odd=7 y= 11727428 | main>=0.03244 err<=0.01815 net>=0.01429 sieve_net>=0.0680 tol=1.7x
+  2a-20: [5.0e22, 10^23) z=31 a=0 odd=7 y= 14775634 | main>=0.03410 err<=0.01827 net>=0.01583 sieve_net>=0.0753 tol=1.8x
+  2a-21: [10^23, 2.0e23) z=37 a=1 odd=7 y= 17549959 | main>=0.03641 err<=0.01873 net>=0.01769 sieve_net>=0.0871 tol=1.9x
+  -- Sub-regime 2b (40 slabs: Odd Bonf + multi-cutoff Even Bonf / P_sub) --
+  2b-01: [2.0e23, 4.0e23) M=13 a= 3 odd= 5 z=    66 | main>=0.03324 err<=0.01417 net>=0.01908 sieve_net>=0.1095 tol=2.3x
+  2b-02: [4.0e23, 10^24) M=13 a= 3 odd= 5 z=    71 | main>=0.03267 err<=0.01416 net>=0.01852 sieve_net>=0.1079 tol=2.3x
+  2b-03: [10^24, 2.0e24) M=13 a= 3 odd= 5 z=    75 | main>=0.03245 err<=0.01304 net>=0.01942 sieve_net>=0.1164 tol=2.4x
+  2b-04: [2.0e24, 3.0e24) M=13 a= 3 odd= 5 z=    77 | main>=0.03319 err<=0.01200 net>=0.02119 sieve_net>=0.1270 tol=2.7x
+  2b-05: [3.0e24, 10^25) M=12 a= 2 odd= 5 z=   122 | main>=0.02832 err<=0.01199 net>=0.01633 sieve_net>=0.1076 tol=2.3x
+  2b-06: [10^25, 3.0e25) M=13 a= 3 odd= 5 z=    92 | main>=0.03018 err<=0.01121 net>=0.01898 sieve_net>=0.1180 tol=2.6x
+  2b-07: [3.0e25, 10^26) M=13 a= 3 odd= 5 z=   100 | main>=0.02935 err<=0.01038 net>=0.01898 sieve_net>=0.1192 tol=2.8x
+  2b-08: [10^26, 3.0e26) M=13 a= 3 odd= 5 z=   109 | main>=0.02902 err<=0.00944 net>=0.01959 sieve_net>=0.1267 tol=3.0x
+  2b-09: [3.0e26, 10^27) M=13 a= 3 odd= 5 z=   120 | main>=0.02810 err<=0.00852 net>=0.01959 sieve_net>=0.1291 tol=3.3x
+  2b-10: [10^27, 3.0e27) M=13 a= 4 odd= 5 z=   130 | main>=0.02862 err<=0.00821 net>=0.02041 sieve_net>=0.1356 tol=3.4x
+  2b-11: [3.0e27, 10^28) M=13 a= 4 odd= 5 z=   143 | main>=0.02779 err<=0.00776 net>=0.02004 sieve_net>=0.1361 tol=3.5x
+  2b-12: [10^28, 3.0e28) M=13 a= 4 odd= 5 z=   156 | main>=0.02779 err<=0.00717 net>=0.02063 sieve_net>=0.1420 tol=3.8x
+  2b-13: [3.0e28, 10^29) M=13 a= 4 odd= 5 z=   171 | main>=0.02731 err<=0.00701 net>=0.02031 sieve_net>=0.1424 tol=3.9x
+  2b-14: [10^29, 3.0e29) M=13 a= 4 odd= 5 z=   186 | main>=0.02707 err<=0.00654 net>=0.02054 sieve_net>=0.1465 tol=4.1x
+  2b-15: [3.0e29, 10^30) M=14 a= 5 odd= 5 z=   139 | main>=0.02664 err<=0.00584 net>=0.02080 sieve_net>=0.1403 tol=4.5x
+  2b-16: [10^30, 10^32) M=15 a= 5 odd= 5 z=   136 | main>=0.01884 err<=0.00728 net>=0.01156 sieve_net>=0.0774 tol=2.5x
+  2b-17: [10^32, 10^34) M=15 a= 5 odd= 5 z=   185 | main>=0.01839 err<=0.00558 net>=0.01282 sieve_net>=0.0914 tol=3.3x
+  2b-18: [10^34, 10^36) M=15 a= 5 odd= 5 z=   252 | main>=0.01736 err<=0.00464 net>=0.01273 sieve_net>=0.0960 tol=3.7x
+  2b-19: [10^36, 10^39) M=16 a= 6 odd= 5 z=   274 | main>=0.01343 err<=0.00430 net>=0.00913 sieve_net>=0.0699 tol=3.1x
+  2b-20: [10^39, 10^42) M=16 a= 2 odd= 7 z=   422 | main>=0.01263 err<=0.00315 net>=0.00948 sieve_net>=0.0779 tol=4.0x
+  2b-21: [10^42, 10^45) M=17 a= 3 odd= 7 z=   444 | main>=0.01117 err<=0.00204 net>=0.00913 sieve_net>=0.0757 tol=5.4x
+  2b-22: [10^45, 10^48) M=17 a= 3 odd= 7 z=   667 | main>=0.01076 err<=0.00189 net>=0.00887 sieve_net>=0.0783 tol=5.7x
+  2b-23: [10^48, 10^50) M=19 a= 6 odd= 7 z=   429 | main>=0.00904 err<=0.00116 net>=0.00788 sieve_net>=0.0647 tol=7.8x
+  2b-24: [10^50, 10^52) M=19 a= 6 odd= 7 z=   546 | main>=0.00848 err<=0.00092 net>=0.00757 sieve_net>=0.0645 tol=9.2x
+  2b-25: [10^52, 10^54) M=19 a= 6 odd= 7 z=   696 | main>=0.00836 err<=0.00090 net>=0.00746 sieve_net>=0.0663 tol=9.3x
+  2b-26: [10^54, 10^56) M=19 a= 6 odd= 7 z=   886 | main>=0.00783 err<=0.00071 net>=0.00712 sieve_net>=0.0656 tol=11.1x
+  2b-27: [10^56, 10^58) M=19 a= 7 odd= 7 z=  1129 | main>=0.00744 err<=0.00061 net>=0.00684 sieve_net>=0.0651 tol=12.3x
+  2b-28: [10^58, 10^60) M=19 a= 7 odd= 7 z=  1439 | main>=0.00691 err<=0.00056 net>=0.00636 sieve_net>=0.0625 tol=12.5x
+  2b-29: [10^60, 10^62) M=19 a= 7 odd= 7 z=  1833 | main>=0.00638 err<=0.00047 net>=0.00591 sieve_net>=0.0601 tol=13.7x
+  2b-30: [10^62, 10^64) M=19 a= 7 odd= 7 z=  2336 | main>=0.00587 err<=0.00041 net>=0.00547 sieve_net>=0.0573 tol=14.5x
+  2b-31: [10^64, 10^66) M=19 a= 7 odd= 7 z=  2977 | main>=0.00553 err<=0.00037 net>=0.00516 sieve_net>=0.0559 tol=15.0x
+  2b-32: [10^66, 10^68) M=19 a= 7 odd= 7 z=  3793 | main>=0.00502 err<=0.00035 net>=0.00468 sieve_net>=0.0521 tol=14.4x
+  2b-33: [10^68, 10^70) M=19 a= 8 odd= 7 z=  4833 | main>=0.00462 err<=0.00028 net>=0.00434 sieve_net>=0.0497 tol=16.5x
+  2b-34: [10^70, 10^72) M=19 a= 8 odd= 7 z=  6159 | main>=0.00407 err<=0.00020 net>=0.00387 sieve_net>=0.0456 tol=20.5x
+  2b-35: [10^72, 10^74) M=19 a= 8 odd= 7 z=  7848 | main>=0.00363 err<=0.00019 net>=0.00345 sieve_net>=0.0418 tol=20.1x
+  2b-36: [10^74, 10^76) M=19 a= 8 odd= 7 z= 10000 | main>=0.00334 err<=0.00016 net>=0.00318 sieve_net>=0.0396 tol=21.2x
+  2b-37: [10^76, 10^78) M=19 a= 1 odd= 9 z= 12743 | main>=0.00280 err<=0.00015 net>=0.00266 sieve_net>=0.0340 tol=19.7x
+  2b-38: [10^78, 10^80) M=19 a= 1 odd= 9 z= 16238 | main>=0.00243 err<=0.00012 net>=0.00231 sieve_net>=0.0303 tol=20.9x
+  2b-39: [10^80, 10^82) M=19 a= 9 odd= 7 z= 20692 | main>=0.00203 err<=0.00011 net>=0.00193 sieve_net>=0.0258 tol=19.3x
+  2b-40: [10^82, 10^84) M=19 a= 2 odd= 9 z= 26367 | main>=0.00186 err<=0.00011 net>=0.00176 sieve_net>=0.0242 tol=17.6x
+  -- Sub-regime 2c (66 slabs: OddBonferroni + EvenBonferroni / Selberg J_full) --
+  2c-01: [10^84, 10^86) M=18 Brun(a=2,caps=(5,9,11)) (F:42 S:6) | main>=0.02439 err<=0.00194 net>=0.02245 tol=12.5x
+  2c-02: [10^86, 10^88) M=18 Brun(a=2,caps=(5,9,11)) (F:40 S:8) | main>=0.02117 err<=0.00402 net>=0.01715 tol=5.2x
+  2c-03: [10^88, 10^90) M=18 Brun(a=2,caps=(5,9,11)) (F:36 S:12) | main>=0.01877 err<=0.00451 net>=0.01427 tol=4.1x
+  2c-04: [10^90, 10^92) M=18 Brun(a=2,caps=(5,9,11)) (F:34 S:14) | main>=0.01777 err<=0.00512 net>=0.01266 tol=3.4x
+  2c-05: [10^92, 10^94) M=18 Brun(a=2,caps=(5,9,11)) (F:33 S:15) | main>=0.01604 err<=0.00489 net>=0.01116 tol=3.2x
+  2c-06: [10^94, 10^96) M=17 Brun(a=2,caps=(5,9,11)) (F:22 S:26) | main>=0.01485 err<=0.00802 net>=0.00684 tol=1.8x
+  2c-07: [10^96, 10^98) M=17 Brun(a=2,caps=(5,9,11)) (F:18 S:30) | main>=0.01364 err<=0.00968 net>=0.00396 tol=1.4x
+  2c-08: [10^98, 10^100) M=17 Brun(a=2,caps=(5,9,11)) (F:11 S:37) | main>=0.01633 err<=0.00917 net>=0.00716 tol=1.7x
+  2c-09: [10^100, 10^102) M=17 Brun(a=2,caps=(5,9,11)) (F:11 S:37) | main>=0.01965 err<=0.00939 net>=0.01026 tol=2.0x
+  2c-10: [10^102, 10^104) M=17 Brun(a=2,caps=(5,9,11)) (F:10 S:38) | main>=0.02175 err<=0.00944 net>=0.01232 tol=2.3x
+  2c-11: [10^104, 10^106) M=17 Brun(a=2,caps=(5,9,11)) (F:10 S:38) | main>=0.02277 err<=0.00927 net>=0.01350 tol=2.4x
+  2c-12: [10^106, 10^108) M=17 Brun(a=2,caps=(5,9,11)) (F:9 S:39) | main>=0.02436 err<=0.00975 net>=0.01462 tol=2.4x
+  2c-13: [10^108, 10^110) M=17 Brun(a=2,caps=(5,9,11)) (F:9 S:39) | main>=0.02598 err<=0.00915 net>=0.01684 tol=2.8x
+  2c-14: [10^110, 10^112) M=17 Brun(a=4,caps=(5,9,11)) (F:9 S:39) | main>=0.02795 err<=0.00959 net>=0.01836 tol=2.9x
+  2c-15: [10^112, 10^114) M=17 Brun(a=4,caps=(5,9,11)) (F:9 S:39) | main>=0.02967 err<=0.00929 net>=0.02039 tol=3.1x
+  2c-16: [10^114, 10^116) M=17 Brun(a=4,caps=(5,9,11)) (F:10 S:38) | main>=0.03046 err<=0.00838 net>=0.02209 tol=3.6x
+  2c-17: [10^116, 10^118) M=17 Brun(a=4,caps=(5,9,11)) (F:10 S:38) | main>=0.03209 err<=0.00846 net>=0.02364 tol=3.7x
+  2c-18: [10^118, 10^120) M=17 Brun(a=4,caps=(5,9,11)) (F:10 S:38) | main>=0.03234 err<=0.00845 net>=0.02389 tol=3.8x
+  2c-19: [10^120, 10^122) M=16 Brun(a=2,caps=(5,9,11)) (F:1 S:47) | main>=0.04222 err<=0.01348 net>=0.02874 tol=3.1x
+  2c-20: [10^122, 10^124) M=16 Brun(a=2,caps=(5,9,11)) (F:2 S:46) | main>=0.04425 err<=0.01227 net>=0.03198 tol=3.6x
+  2c-21: [10^124, 10^126) M=16 Brun(a=2,caps=(5,9,11)) (F:2 S:46) | main>=0.04568 err<=0.01216 net>=0.03352 tol=3.7x
+  2c-22: [10^126, 10^128) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06401 err<=0.01453 net>=0.04949 tol=4.4x
+  2c-23: [10^128, 10^131) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.05925 err<=0.01454 net>=0.04471 tol=4.0x
+  2c-24: [10^131, 10^134) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06154 err<=0.01415 net>=0.04740 tol=4.3x
+  2c-25: [10^134, 10^137) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06413 err<=0.01407 net>=0.05006 tol=4.5x
+  2c-26: [10^137, 10^141) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06049 err<=0.01416 net>=0.04633 tol=4.2x
+  2c-27: [10^141, 10^145) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06418 err<=0.01445 net>=0.04974 tol=4.4x
+  2c-28: [10^145, 10^149) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06663 err<=0.01380 net>=0.05283 tol=4.8x
+  2c-29: [10^149, 10^154) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06409 err<=0.01394 net>=0.05016 tol=4.6x
+  2c-30: [10^154, 10^159) M=15 Brun(a=2,caps=(5,9,11)) (F:0 S:48) | main>=0.06709 err<=0.01337 net>=0.05373 tol=5.0x
+  2c-31: [10^159, 10^164) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.07055 err<=0.01336 net>=0.05720 tol=5.2x
+  2c-32: [10^164, 10^169) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.07375 err<=0.01360 net>=0.06015 tol=5.4x
+  2c-33: [10^169, 10^175) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.07224 err<=0.01375 net>=0.05849 tol=5.2x
+  2c-34: [10^175, 10^181) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.07547 err<=0.01376 net>=0.06171 tol=5.4x
+  2c-35: [10^181, 10^187) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.07872 err<=0.01400 net>=0.06473 tol=5.6x
+  2c-36: [10^187, 10^194) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.07742 err<=0.01392 net>=0.06351 tol=5.5x
+  2c-37: [10^194, 10^201) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.08076 err<=0.01417 net>=0.06660 tol=5.7x
+  2c-38: [10^201, 10^208) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.08352 err<=0.01416 net>=0.06937 tol=5.8x
+  2c-39: [10^208, 10^216) M=15 Brun(a=4,caps=(5,9,11)) (F:0 S:48) | main>=0.08273 err<=0.01431 net>=0.06842 tol=5.7x
+  2c-40: [10^216, 10^224) M=15 Brun(a=2,caps=(5,9,13)) (F:0 S:48) | main>=0.08586 err<=0.01455 net>=0.07132 tol=5.9x
+  2c-41: [10^224, 10^232) M=15 Brun(a=2,caps=(5,9,11,13)) (F:0 S:48) | main>=0.08873 err<=0.01453 net>=0.07421 tol=6.1x
+  2c-42: [10^232, 10^240) M=15 Brun(a=2,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09144 err<=0.01451 net>=0.07693 tol=6.3x
+  2c-43: [10^240, 10^249) M=15 Brun(a=2,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09064 err<=0.01464 net>=0.07601 tol=6.1x
+  2c-44: [10^249, 10^258) M=15 Brun(a=2,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09320 err<=0.01483 net>=0.07837 tol=6.2x
+  2c-45: [10^258, 10^268) M=15 Brun(a=2,caps=(5,9,13)) (F:0 S:48) | main>=0.09242 err<=0.01474 net>=0.07769 tol=6.2x
+  2c-46: [10^268, 10^278) M=15 Brun(a=2,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09509 err<=0.01492 net>=0.08017 tol=6.3x
+  2c-47: [10^278, 10^289) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09493 err<=0.01504 net>=0.07990 tol=6.3x
+  2c-48: [10^289, 10^300) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09720 err<=0.01500 net>=0.08220 tol=6.4x
+  2c-49: [10^300, 10^312) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09732 err<=0.01509 net>=0.08223 tol=6.4x
+  2c-50: [10^312, 10^324) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09931 err<=0.01503 net>=0.08429 tol=6.6x
+  2c-51: [10^324, 10^337) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.09945 err<=0.01509 net>=0.08436 tol=6.5x
+  2c-52: [10^337, 10^350) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10126 err<=0.01501 net>=0.08625 tol=6.7x
+  2c-53: [10^350, 10^364) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10137 err<=0.01505 net>=0.08632 tol=6.7x
+  2c-54: [10^364, 10^378) M=15 Brun(a=4,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10311 err<=0.01513 net>=0.08798 tol=6.8x
+  2c-55: [10^378, 10^393) M=15 Brun(a=6,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10295 err<=0.01500 net>=0.08795 tol=6.8x
+  2c-56: [10^393, 10^409) M=15 Brun(a=6,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10332 err<=0.01504 net>=0.08828 tol=6.8x
+  2c-57: [10^409, 10^425) M=15 Brun(a=6,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10543 err<=0.01511 net>=0.09033 tol=6.9x
+  2c-58: [10^425, 10^442) M=15 Brun(a=6,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10561 err<=0.01514 net>=0.09047 tol=6.9x
+  2c-59: [10^442, 10^460) M=15 Brun(a=6,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10579 err<=0.01518 net>=0.09061 tol=6.9x
+  2c-60: [10^460, 10^478) M=15 Brun(a=6,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10720 err<=0.01525 net>=0.09196 tol=7.0x
+  2c-61: [10^478, 10^497) M=15 Brun(a=6,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10710 err<=0.01528 net>=0.09182 tol=7.0x
+  2c-62: [10^497, 10^517) M=15 Brun(a=8,caps=(5,9,13)) (F:0 S:48) | main>=0.10694 err<=0.01532 net>=0.09162 tol=6.9x
+  2c-63: [10^517, 10^537) M=15 Brun(a=8,caps=(5,9,13)) (F:0 S:48) | main>=0.10830 err<=0.01538 net>=0.09292 tol=7.0x
+  2c-64: [10^537, 10^558) M=15 Brun(a=8,caps=(5,9,13)) (F:0 S:48) | main>=0.10821 err<=0.01542 net>=0.09280 tol=7.0x
+  2c-65: [10^558, 10^579) M=15 Brun(a=8,caps=(5,9,11,13)) (F:0 S:48) | main>=0.10937 err<=0.01548 net>=0.09390 tol=7.0x
+  2c-66: [10^579, 10^600) M=15 Brun(a=8,caps=(5,9,11,13)) (F:0 S:48) | main>=0.11001 err<=0.01553 net>=0.09448 tol=7.0x
+  Regime 2 PASSED across 127 contiguous slabs (min net_lo=0.001763, min sieve_net_lo=0.003969, min GRH rem tol=1.04x)
+
+=== REGIME 3: N >= 10^600 (Closed (H*) Q0_100 + Lean Certified C2 <= 495 + Selberg J_full) ===
+  X_LS = 10^600, M = 16, target eps <= 1/100, closed (H*) eps* <= 0.0099009901 -> Lean cap C2 <= 495.000000 (C2 break-even=1853.2)
+  s_A >= 6.3440, delta_V <= 0.000067061937, lb_A >= 0.969494, 0.5*sum_Aq <= 0.885952
+  main_coeff >= 0.046903, tot_err <= 0.000078, NET COEFF >= 0.046825 (GRH rem tol=608.7x)
+  Cross-check (100:old, C2 <= 348.365884): NET COEFF >= 0.051880 (GRH rem tol=674.3x)
+  Cross-check (100:new, C2 <= 235.091292): NET COEFF >= 0.055785 (GRH rem tol=725.0x)
+  Regime 3 PASSED: net switching coefficient >= 0.046825 > 0 for ALL even N >= 10^600
+
+=== ROBUSTNESS & PERTURBATION SUMMARY ===
+  Global min raw slab margin      : 0.001763
+  Global min V_N(z)-normalized net: 0.003969 (>= 0.39% across all finite slabs)
+  Global min GRH error tolerance  : 1.04x (all slabs survive >= 1.04x remainder inflation)
+  Asymptotic Regime 3 tolerance   : C_2 <= 1853.2 (vs used 495.000000), GRH rem tol=608.7x
+
+ALL REGIMES CERTIFIED (100% outward-rounded Decimal/Fraction/int, trapped Inexact/Rounded, 0 float/math): K = 3 for all even N >= 4.

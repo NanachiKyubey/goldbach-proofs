@@ -1,0 +1,12 @@
+import GBLinnikHighQ5S1_128
+import GBLinnikHighQ5W1Data
+import GBLinnikPairKernel
+namespace GBLinnikHighQ5
+set_option maxRecDepth 40000
+set_option maxHeartbeats 0
+open GBLinnikPairKernel
+def win1_128_0Caps : List Nat := [483879071274283816003795,738716643512445217920921,1127765824129842371076236,1721709894663059887680914,2628457875605976210567400,4012749666587877226206256,6126086341475583793708570,9352423398039409716720400]
+theorem win1_128_0 :
+    check 11 W1 (w2 W1) (w3 W1) (body (w3 W1) v1_128 0) win1_128_0Caps=true := by decide +kernel
+
+end GBLinnikHighQ5

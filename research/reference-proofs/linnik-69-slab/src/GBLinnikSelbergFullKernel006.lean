@@ -1,0 +1,18 @@
+import GBLinnikSelbergFastFactors
+open GBLinnikSelbergFiniteReference GBLinnikSelbergWeighted
+namespace GBLinnikSelbergFullKernel
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+theorem selbergBlock16800_17000 : batchVector 16800 17000 = #v[82, 9160999552, 154824402201977, 75943208391223, 113970008749783, 57123045597908, 133563419053598, 64170568437079, 95624177116556, 48265557158916] := by
+  rw [← fastBatchVector_eq (by decide : 16800 ≤ 17000) (by decide : 17000 ≤ 220000)]
+  decide +kernel
+theorem selbergBlock17000_17200 : batchVector 17000 17200 = #v[78, 8597527522, 147035085947566, 76160687448797, 111180573753227, 53234157417224, 116371500863625, 61717541071415, 92289777136438, 43476842985254] := by
+  rw [← fastBatchVector_eq (by decide : 17000 ≤ 17200) (by decide : 17200 ≤ 220000)]
+  decide +kernel
+theorem selbergBlock17200_17400 : batchVector 17200 17400 = #v[83, 9292468342, 160748964871163, 75028757652940, 116512581162623, 58282610645736, 134913294022007, 61823756457315, 93517239531574, 47917938668218] := by
+  rw [← fastBatchVector_eq (by decide : 17200 ≤ 17400) (by decide : 17400 ≤ 220000)]
+  decide +kernel
+theorem selbergBlock17400_17600 : batchVector 17400 17600 = #v[79, 8145062329, 142544351815821, 73516709326877, 110581007117062, 58655380697327, 117915102902635, 60182466093220, 95379329693420, 47663860468365] := by
+  rw [← fastBatchVector_eq (by decide : 17400 ≤ 17600) (by decide : 17600 ≤ 220000)]
+  decide +kernel
+end GBLinnikSelbergFullKernel

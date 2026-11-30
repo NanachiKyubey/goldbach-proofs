@@ -1,0 +1,10 @@
+[Unit]
+Description=Process officially accepted Goldbach proof merges
+Wants=goldbach-ci-proof-merge.path
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=1min
+
+[Install]
+WantedBy=timers.target

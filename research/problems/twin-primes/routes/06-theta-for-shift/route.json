@@ -1,0 +1,11 @@
+{
+  "id": "06-theta-for-shift",
+  "title": {
+    "zh": "指定平移的 Θ 提升",
+    "en": "Theta lift for a prescribed shift"
+  },
+  "description": {
+    "zh": "用同一组自守测试比较严格窄窗素数权及其差二平移。先核对 Gram 矩阵、有限处数据和 Rallis 公因子，再估计两支范数相减后留下的带符号项。指定能量的正性并回孪生素数终点。",
+    "en": "Compare the prime weights in the fixed window with their shift by two using one automorphic model. Check the Gram matrix, local data and common Rallis factor, then bound the signed term in the difference of norms. Send positivity of the prescribed energy to the twin-prime endpoint."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "L-twin-primes-three-prime-switch-loss",
+  "statement": "let triple := fun (U p : ℕ) => p.Prime ∧ ∃ r s t : ℕ, r.Prime ∧ s.Prime ∧ t.Prime ∧ r < s ∧ s < t ∧ p+2 = r*s*t ∧ U^2 ≤ r^7 ∧ r*s^2 < U; let count := fun (U Y : ℕ) => (@Finset.filter ℕ (fun p => Y < p ∧ triple U p) (fun _ => Classical.propDecidable _) (Finset.range (U+1))).card; let twinC := ∏' q : ℕ, if q.Prime ∧ 2 < q then 1-1/((q:ℝ)-1)^2 else 1; ∀ ε : ℝ, 0 < ε → ∃ U₀ : ℕ, 2 ≤ U₀ ∧ ∀ U Y : ℕ, U₀ ≤ U → Y ≤ U → (count U Y : ℝ) ≤ ((3:ℝ)/20*(2*twinC)*((U-Y:ℕ):ℝ)+ε*(U:ℝ))/(Real.log (U:ℝ))^2",
+  "plain_statement": {
+    "zh": "新路线 · 短长除数与奇偶 · TP-0071 · 改进切换筛的三素因子上界",
+    "en": "New route · Short and long divisors · TP-0071 · Improve the switched sieve bound for three prime factors"
+  },
+  "brief": {
+    "zh": "在 Y < p ≤ U 中计数素数 p。要求 p+2=rst，其中 r<s<t 为素数，U²≤r⁷ 且 rs²<U。对 Y≤U 一致证明主项系数 0.150·(2C₂) 和加性误差 o(U/log²U)，其中 C₂ 为奇素数上的孪生素数乘积。Y=0 时，扣除半素数和重复因子的低阶项后，可将李润波 v4 式 (46) 的 0.152213 改进为 0.150。按 r,s,t 的乘积范围作陈氏切换，用有结构模数的余项估计改进式 (49) 的筛因子。代入 TP-0038 的立方根截点后，此项归一亏损至多 0.100·(2C₂)/50+o(1)。可引用全站已验证模块。",
+    "en": "Count primes p with Y < p ≤ U, p+2=rst, and distinct primes r<s<t. Require U²≤r⁷ and rs²<U. Prove the coefficient 0.150·(2C₂) with additive error o(U/log²U), uniformly for Y≤U. Here C₂ is the twin prime product over odd primes. At Y=0 the bound would improve Li v4, equation (46), from 0.152213 to 0.150 after lower-order terms. Apply Chen switching in boxes for r,s,t. Use remainder estimates for structured moduli to improve the sieve factor in equation (49). At the cube-root cutoff of TP-0038, this bounds the normalized loss from the selected primes by 0.100·(2C₂)/50+o(1). You can import verified modules from any conjecture."
+  },
+  "source": "https://arxiv.org/pdf/2405.05727v4#page=16",
+  "program": "correlation",
+  "parallel": true,
+  "depends_on": [],
+  "role": "lemma",
+  "imports": []
+}

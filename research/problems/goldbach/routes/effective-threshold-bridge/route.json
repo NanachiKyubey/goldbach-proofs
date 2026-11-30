@@ -1,0 +1,14 @@
+{
+  "id": "effective-threshold-bridge",
+  "title": {
+    "en": "Effective cutoffs and the Goldbach endpoint",
+    "zh": "显式截断与哥德巴赫终点"
+  },
+  "description": {
+    "zh": "有限覆盖记录（2026-11-29）。令 C=4·10¹⁸。已发表计算覆盖从 4 到 C 的偶数，两条 Lean 证书将这段连续覆盖接到 C+32768。本记录的下一处缺口是 C+32770。L-goldbach-effective-arc-endpoint-bridge 要求解析端覆盖某个已连续覆盖的显式分界 B 之后的所有偶数。p+P₂ 的进展另在路线文档记载。",
+    "en": "Finite coverage record (2026-11-29). Let C=4·10¹⁸. Published computation covers the evens from 4 through C, and two Lean certificates extend this continuous coverage to C+32768. The next gap in this record is C+32770. L-goldbach-effective-arc-endpoint-bridge requires analytic bounds for every even integer above a common explicit cutoff B with continuous coverage through B. The roadmap records p+P₂ separately."
+  },
+  "feeds": [
+    "arc-budget"
+  ]
+}

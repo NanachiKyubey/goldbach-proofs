@@ -1,0 +1,57 @@
+== toolchain
+$ lean --version
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+[exit 0]
+$ lake --version
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+[exit 0]
+== Mathlib cache
+[cache exit 0] (Mathlib only; the project itself is compiled below)
+== build
+$ lake build Challenge AllEvenOnePlusFour
+⚠ [18292/18309] Replayed Challenge
+warning: Challenge.lean:60:8: declaration uses `sorry`
+Build completed successfully (18309 jobs).
+[exit 0]
+== setup 1: comparator.json (challenge Challenge.lean, theorem all_even_one_plus_four)
+$ bash -c lake env leanexport Challenge -- $(tr -d '\r' < export-targets.txt) > '/c/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/challenge.export'
+[exit 0]
+$ bash -c lake env leanexport AllEvenOnePlusFour -- $(tr -d '\r' < export-targets.txt) > '/c/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/solution.export'
+PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant all_even_one_plus_four not found in environment.
+[exit 127]
+sha256: 970a0d21cfbe8ebb4b409518d987ceb8526cb4308814889d159469eb802cca84 challenge.export; a445d4858a1c7ba12794d0e721bda7c038c3851bb486a14f93b7bdc0f4b15b88 solution.export
+external kernels available: leanchecker-paranoid.exe leanchecker.exe nanoda_bin.exe 
+$ lake comparator --inadvisably-no-sandbox --config C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/comparator.runtime.json --challenge-from-export C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/challenge.export --solution-from-export C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/solution.export
+WARNING: Sandbox disabled, this run is not trustworthy.
+error: Const not found in solution: 'all_even_one_plus_four'
+[exit 1]
+== setup 2: comparator/reduction.json (challenge comparator/ChallengeReduction.lean, the conditional reduction)
+$ env LEAN_PATH=C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/comparator lake env lean --root=comparator -o .lake/comparator/ChallengeReductionStatement.olean comparator/ChallengeReductionStatement.lean
+[exit 0]
+$ env LEAN_PATH=C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/comparator lake env lean --root=comparator -o .lake/comparator/ChallengeReductionWeights.olean comparator/ChallengeReductionWeights.lean
+[exit 0]
+$ env LEAN_PATH=C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/comparator lake env lean --root=comparator -o .lake/comparator/ChallengeReduction.olean comparator/ChallengeReduction.lean
+comparator/ChallengeReduction.lean:56:8: warning: declaration uses `sorry`
+comparator/ChallengeReduction.lean:60:8: warning: declaration uses `sorry`
+[exit 0]
+$ bash -c LEAN_PATH='C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/comparator' lake env leanexport ChallengeReduction -- $(tr -d '\r' < comparator/reduction-export-targets.txt) > '/c/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/red-challenge.export'
+[exit 0]
+$ bash -c lake env leanexport AllEvenOnePlusFour -- $(tr -d '\r' < comparator/reduction-export-targets.txt) > '/c/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/red-solution.export'
+[exit 0]
+sha256: bbdc89ac80f77a351e817c36b839cf6c5f32ea768b6f5a89a52823300b66c6fd red-challenge.export; 574f8e3a0f432daa08b7a6a7c5a219623dff4fc6ea7c08285d582f562423ef3d red-solution.export
+$ lake comparator --inadvisably-no-sandbox --config C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/reduction.runtime.json --challenge-from-export C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/red-challenge.export --solution-from-export C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/red-solution.export
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+[exit 0]
+== rehearsal: setup 2 with the challenge itself as solution (must be rejected for sorryAx)
+$ lake comparator --inadvisably-no-sandbox --config C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/reduction.runtime.json --challenge-from-export C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/red-challenge.export --solution-from-export C:/bs-work/repo/k4/lean/AllEvenOnePlusFour/.lake/exp/red-challenge.export
+WARNING: Sandbox disabled, this run is not trustworthy.
+error: Illegal axiom detected: 'sorryAx'
+[exit 1]
+== DONE

@@ -1,0 +1,4 @@
+import GBLinnikMajorAnalyticCompactPrimeSinglePart0
+import GBLinnikMajorAnalyticCompactPrimeSinglePart1
+import GBLinnikMajorAnalyticCompactPrimeSinglePart2
+import GBLinnikMajorAnalyticCompactPrimeSinglePart3

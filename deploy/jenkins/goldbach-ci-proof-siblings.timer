@@ -1,0 +1,9 @@
+[Unit]
+Description=Process pending duplicate proof PR closures
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=15s
+
+[Install]
+WantedBy=timers.target

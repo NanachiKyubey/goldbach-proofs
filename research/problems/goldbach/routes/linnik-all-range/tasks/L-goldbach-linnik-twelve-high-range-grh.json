@@ -1,0 +1,18 @@
+{
+  "id": "L-goldbach-linnik-twelve-high-range-grh",
+  "statement": "(∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) → ∀ N : ℕ, (2 ^ 13 - 2) * 2 ^ 61 + 4 * 10 ^ 18 < N → Even N → (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ ∃ a : Fin 12 → ℕ, N = p + q + ∑ i : Fin 12, 2 ^ (a i + 1))",
+  "plain_statement": {
+    "zh": "在 GRH 下，每个偶数 N > (2¹³ − 2)·2⁶¹ + 4·10¹⁸ 都是两个素数加恰好 12 个二的正整数次幂之和。",
+    "en": "Under GRH, every even N > (2¹³ − 2)·2⁶¹ + 4·10¹⁸ is two primes plus exactly 12 positive powers of two."
+  },
+  "brief": {
+    "zh": "这是父题的解析核心。L-goldbach-linnik-twelve-high-range-reduction 把它拆为初等上界 L-goldbach-linnik-twelve-unsplit-upper 与 GRH 下界 L-goldbach-linnik-twelve-weighted-lower-grh。上游手稿第 3 节与 scripts/certify_linnik_r.py 给出 69 个有限块 L ∈ [71, 139] 与 L ≥ 140 尾部的零浮点证书。",
+    "en": "The analytic core of the target. L-goldbach-linnik-twelve-high-range-reduction splits it into the elementary upper bound L-goldbach-linnik-twelve-unsplit-upper and the GRH lower bound L-goldbach-linnik-twelve-weighted-lower-grh. Section 3 of the upstream manuscript and scripts/certify_linnik_r.py give zero-float certificates for the 69 slabs L ∈ [71, 139] and the tail L ≥ 140."
+  },
+  "source": "https://github.com/Visio-Vanitas/buchstab-switching/blob/00452dcaecaf65745301ae0013a5e173d2c97699/1%2B1/notes/LINNIK_GOLDBACH_SPEC.md",
+  "program": "grh",
+  "role": "conditional",
+  "parallel": true,
+  "depends_on": [],
+  "imports": []
+}

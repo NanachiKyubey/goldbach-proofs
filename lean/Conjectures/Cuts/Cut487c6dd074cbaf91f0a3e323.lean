@@ -1,0 +1,20 @@
+import Mathlib
+
+-- child 1 zh: 深次弧系数的均值部分被 ε·n 单侧控制：对每个 ε>0，充分大偶数 n 的均值 (1/(n+1))·Σ_{m=n}^{2n} c_m 至多 ε·n。
+-- child 1 en: The mean of the deep-minor coefficients on [n,2n] is at most epsilon*n for every large even n.
+-- child 2 zh: 深次弧系数在 n 处的单侧线性下界：对每个 ε>0，充分大偶数 n 满足 c_n ≥ −ε·n。
+-- child 2 en: The one-sided linear lower bound at n: c_n is at least -epsilon*n for every large even n.
+-- 组合方式：均值上界 + 点态下界 ⇒ 均值超出 c_n 的部分至多 εn/2，即冻结命题。
+
+theorem Conjectures.Cuts.Cut487c6dd074cbaf91f0a3e323
+    (h₁ : (have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℝ) => ∑ x5 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x1 x5) : ℂ) * x2 ((↑x5 : ℝ) * x4); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x6 : ℕ → ℕ := fun (x6 : ℕ) => (256 : ℕ) * x5 x6 * x4 x6; have x7 : ℕ → Set ℝ := fun (x7 : ℕ) => {x8 : ℝ | ∃ (x9 : ℕ) (x10 : ℕ), (1 : ℕ) ≤ x9 ∧ x9 ≤ x5 x7 ∧ x10 ≤ x9 ∧ x10.Coprime x9 ∧ |x8 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x6 x7) : ℝ) / ((↑x9 : ℝ) * (↑x7 : ℝ))}; have x8 : ℕ → ℕ → ℝ := fun (x8 x9 : ℕ) => (∫ (x10 : ℝ) in (0 : ℝ)..(1 : ℝ), (x7 x8)ᶜ.indicator (fun (x11 : ℝ) => x3 x8 x11 ^ (2 : ℕ) * x2 (-(↑x9 : ℝ) * x11)) x10).re; ∀ (x9 : ℝ), (0 : ℝ) < x9 → ∃ (x11 : ℕ), ∀ x12 ≥ x11, Even x12 → (1 : ℝ) / ((↑x12 : ℝ) + (1 : ℝ)) * ∑ x15 ∈ Finset.Icc x12 ((2 : ℕ) * x12), x8 x12 x15 ≤ x9 * (↑x12 : ℝ)))
+    (h₂ : (have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℝ) => ∑ x5 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x1 x5) : ℂ) * x2 ((↑x5 : ℝ) * x4); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x6 : ℕ → ℕ := fun (x6 : ℕ) => (256 : ℕ) * x5 x6 * x4 x6; have x7 : ℕ → Set ℝ := fun (x7 : ℕ) => {x8 : ℝ | ∃ (x9 : ℕ) (x10 : ℕ), (1 : ℕ) ≤ x9 ∧ x9 ≤ x5 x7 ∧ x10 ≤ x9 ∧ x10.Coprime x9 ∧ |x8 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x6 x7) : ℝ) / ((↑x9 : ℝ) * (↑x7 : ℝ))}; have x8 : ℕ → ℕ → ℝ := fun (x8 x9 : ℕ) => (∫ (x10 : ℝ) in (0 : ℝ)..(1 : ℝ), (x7 x8)ᶜ.indicator (fun (x11 : ℝ) => x3 x8 x11 ^ (2 : ℕ) * x2 (-(↑x9 : ℝ) * x11)) x10).re; ∀ (x9 : ℝ), (0 : ℝ) < x9 → ∃ (x11 : ℕ), ∀ x12 ≥ x11, Even x12 → -(x8 x12 x12) ≤ x9 * (↑x12 : ℝ))) :
+    (have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℝ) => ∑ x5 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x1 x5) : ℂ) * x2 ((↑x5 : ℝ) * x4); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x6 : ℕ → ℕ := fun (x6 : ℕ) => (256 : ℕ) * x5 x6 * x4 x6; have x7 : ℕ → Set ℝ := fun (x7 : ℕ) => {x8 : ℝ | ∃ (x9 : ℕ) (x10 : ℕ), (1 : ℕ) ≤ x9 ∧ x9 ≤ x5 x7 ∧ x10 ≤ x9 ∧ x10.Coprime x9 ∧ |x8 - (↑x10 : ℝ) / (↑x9 : ℝ)| ≤ (↑(x6 x7) : ℝ) / ((↑x9 : ℝ) * (↑x7 : ℝ))}; have x8 : ℕ → ℕ → ℝ := fun (x8 x9 : ℕ) => (∫ (x10 : ℝ) in (0 : ℝ)..(1 : ℝ), (x7 x8)ᶜ.indicator (fun (x11 : ℝ) => x3 x8 x11 ^ (2 : ℕ) * x2 (-(↑x9 : ℝ) * x11)) x10).re; ∀ (x9 : ℝ), (0 : ℝ) < x9 → ∃ (x11 : ℕ), ∀ x12 ≥ x11, Even x12 → (1 : ℝ) / ((↑x12 : ℝ) + (1 : ℝ)) * ∑ x15 ∈ Finset.Icc x12 ((2 : ℕ) * x12), x8 x12 x15 - x9 / (2 : ℝ) * (↑x12 : ℝ) ≤ x8 x12 x12) := by
+  refine fun x9 hx9 => ?_
+  obtain ⟨N₁, hN₁⟩ := h₁ (x9 / 4) (by linarith)
+  obtain ⟨N₂, hN₂⟩ := h₂ (x9 / 4) (by linarith)
+  refine ⟨max N₁ N₂, fun x12 hx12 hEven => ?_⟩
+  have hA := hN₁ x12 (le_trans (le_max_left N₁ N₂) hx12) hEven
+  have hB := hN₂ x12 (le_trans (le_max_right N₁ N₂) hx12) hEven
+  have hC : (x9 / 4) * (↑x12 : ℝ) - x9 / (2 : ℝ) * (↑x12 : ℝ) = -((x9 / 4) * (↑x12 : ℝ)) := by ring
+  linarith [hA, hB, hC]

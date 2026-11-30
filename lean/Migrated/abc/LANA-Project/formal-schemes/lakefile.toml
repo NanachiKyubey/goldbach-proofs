@@ -1,0 +1,17 @@
+name = "formal-schemes"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["FormalSchemes"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+[[lean_lib]]
+name = "FormalSchemes"

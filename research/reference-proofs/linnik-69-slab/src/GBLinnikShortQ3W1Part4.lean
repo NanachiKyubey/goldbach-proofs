@@ -1,0 +1,8 @@
+import GBLinnikShortQ3WeightsCommon
+import GBLinnikShortQ3W1Data
+namespace GBLinnikShortQ3Weights
+open GBLinnikShortQ3Core GBLinnikGateFree.Octant GBLinnikOctantCache2048
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 0 in
+theorem w1p4_checked : (List.range' 1024 256).map (octantWeightUsing a b (tiltOf (1:Fin 3)/3) 256 T) = w1p4 := by decide +kernel
+end GBLinnikShortQ3Weights

@@ -1,0 +1,35 @@
+name = "Adapter"
+packagesDir = "../../.lake/packages"
+defaultTargets = ["Adapter"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "GRH"
+path = "../lsernau/grh-lean/grh_show_term"
+
+[[require]]
+name = "TernaryGoldbach"
+path = "../calr3/ternary-goldbach"
+
+[[require]]
+name = "RSBounds"
+path = "../calr3/ternary-goldbach/.lake/packages/RSBounds"
+
+[[require]]
+name = "BuchstabSwitchingK2"
+path = "../Visio-Vanitas/buchstab-switching/k2"
+
+[[lean_lib]]
+name = "Adapter"
+globs = ["GRH", "SmallEvenInputBinaryGoldbach"]

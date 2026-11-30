@@ -1,0 +1,17 @@
+import Mathlib
+
+/-! Cut of `L-goldbach-cut-bbbaaa64935c388162443f2a` into initial segment (n <= 10^12) and tail (n > 10^12). -/
+
+theorem Conjectures.Cuts.Cut332eedc908f80b37fd1f6bbc
+    (h1 : have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => Finset.Icc ((x1 + (2 : ℕ)) / (3 : ℕ)) ((2 : ℕ) * x1 / (3 : ℕ)); have x2 : ℕ → Finset ℕ := fun (x2 : ℕ) => {x3 ∈ x1 x2 | ⌊(↑x2 : ℝ) ^ (1 / 3 : ℝ)⌋₊ < x3.minFac ∧ Nat.Prime x3.minFac ∧ Nat.Prime (x3 / x3.minFac)}; have x3 : ℕ → ℝ := fun (x3 : ℕ) => (↑(x1 x3).card : ℝ) * (↑x3.totient : ℝ) / (↑x3 : ℝ) * ∏ x4 ∈ Finset.filter Nat.Prime (Finset.Icc (2 : ℕ) x3.sqrt) with ¬x4 ∣ x3, ((1 : ℝ) - (2 : ℝ) / (↑x4 : ℝ)); have x4 : ℕ → ℕ := fun (x4 : ℕ) => ⌊Real.exp (Real.log (↑x4 : ℝ) / (2 : ℝ) - (2 : ℝ) * Real.log (↑x4 : ℝ) ^ (2 / 3 : ℝ))⌋₊; have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (2 / 5 : ℝ)⌋₊; have x6 : ℕ → Finset ℕ := fun (x6 : ℕ) => {x7 ∈ x2 x6 | x6 - x7 ∈ x2 x6}; have x7 : ℕ → Finset ℕ := fun (x7 : ℕ) => {x8 ∈ x6 x7 | x8.minFac ≤ x4 x7 ∧ (x7 - x8).minFac ≤ x4 x7 ∧ (x5 x7 < x8.minFac ∨ x5 x7 < (x7 - x8).minFac)}; ∃ (x8 : ℕ), ∀ x9 ≥ x8, x9 ≤ (10 : ℕ) ^ (12 : ℕ) → Even x9 → (↑{x12 ∈ x7 x9 | x12.Coprime (x9 - x12)}.card : ℝ) + (↑x9 : ℝ) ^ (2 / 3 : ℝ) ≤ (189 / 500 : ℝ) * x3 x9)
+    (h2 : have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => Finset.Icc ((x1 + (2 : ℕ)) / (3 : ℕ)) ((2 : ℕ) * x1 / (3 : ℕ)); have x2 : ℕ → Finset ℕ := fun (x2 : ℕ) => {x3 ∈ x1 x2 | ⌊(↑x2 : ℝ) ^ (1 / 3 : ℝ)⌋₊ < x3.minFac ∧ Nat.Prime x3.minFac ∧ Nat.Prime (x3 / x3.minFac)}; have x3 : ℕ → ℝ := fun (x3 : ℕ) => (↑(x1 x3).card : ℝ) * (↑x3.totient : ℝ) / (↑x3 : ℝ) * ∏ x4 ∈ Finset.filter Nat.Prime (Finset.Icc (2 : ℕ) x3.sqrt) with ¬x4 ∣ x3, ((1 : ℝ) - (2 : ℝ) / (↑x4 : ℝ)); have x4 : ℕ → ℕ := fun (x4 : ℕ) => ⌊Real.exp (Real.log (↑x4 : ℝ) / (2 : ℝ) - (2 : ℝ) * Real.log (↑x4 : ℝ) ^ (2 / 3 : ℝ))⌋₊; have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (2 / 5 : ℝ)⌋₊; have x6 : ℕ → Finset ℕ := fun (x6 : ℕ) => {x7 ∈ x2 x6 | x6 - x7 ∈ x2 x6}; have x7 : ℕ → Finset ℕ := fun (x7 : ℕ) => {x8 ∈ x6 x7 | x8.minFac ≤ x4 x7 ∧ (x7 - x8).minFac ≤ x4 x7 ∧ (x5 x7 < x8.minFac ∨ x5 x7 < (x7 - x8).minFac)}; ∃ (x8 : ℕ), ∀ x9 ≥ x8, (10 : ℕ) ^ (12 : ℕ) < x9 → Even x9 → (↑{x12 ∈ x7 x9 | x12.Coprime (x9 - x12)}.card : ℝ) + (↑x9 : ℝ) ^ (2 / 3 : ℝ) ≤ (189 / 500 : ℝ) * x3 x9) :
+    (have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => Finset.Icc ((x1 + (2 : ℕ)) / (3 : ℕ)) ((2 : ℕ) * x1 / (3 : ℕ)); have x2 : ℕ → Finset ℕ := fun (x2 : ℕ) => {x3 ∈ x1 x2 | ⌊(↑x2 : ℝ) ^ (1 / 3 : ℝ)⌋₊ < x3.minFac ∧ Nat.Prime x3.minFac ∧ Nat.Prime (x3 / x3.minFac)}; have x3 : ℕ → ℝ := fun (x3 : ℕ) => (↑(x1 x3).card : ℝ) * (↑x3.totient : ℝ) / (↑x3 : ℝ) * ∏ x4 ∈ Finset.filter Nat.Prime (Finset.Icc (2 : ℕ) x3.sqrt) with ¬x4 ∣ x3, ((1 : ℝ) - (2 : ℝ) / (↑x4 : ℝ)); have x4 : ℕ → ℕ := fun (x4 : ℕ) => ⌊Real.exp (Real.log (↑x4 : ℝ) / (2 : ℝ) - (2 : ℝ) * Real.log (↑x4 : ℝ) ^ (2 / 3 : ℝ))⌋₊; have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (2 / 5 : ℝ)⌋₊; have x6 : ℕ → Finset ℕ := fun (x6 : ℕ) => {x7 ∈ x2 x6 | x6 - x7 ∈ x2 x6}; have x7 : ℕ → Finset ℕ := fun (x7 : ℕ) => {x8 ∈ x6 x7 | x8.minFac ≤ x4 x7 ∧ (x7 - x8).minFac ≤ x4 x7 ∧ (x5 x7 < x8.minFac ∨ x5 x7 < (x7 - x8).minFac)}; ∃ (x8 : ℕ), ∀ x9 ≥ x8, Even x9 → (↑{x12 ∈ x7 x9 | x12.Coprime (x9 - x12)}.card : ℝ) + (↑x9 : ℝ) ^ (2 / 3 : ℝ) ≤ (189 / 500 : ℝ) * x3 x9) := by
+  dsimp only [] at h1 h2 ⊢
+
+  obtain ⟨N1, H1⟩ := h1 
+  obtain ⟨N2, H2⟩ := h2 
+  refine ⟨max N1 N2, ?_⟩
+  intro n hn
+  by_cases h : n ≤ (10 : ℕ) ^ (12 : ℕ)
+  · exact H1 n (le_trans (le_max_left _ _) hn) h
+  · exact H2 n (le_trans (le_max_right _ _) hn) (lt_of_not_ge h)

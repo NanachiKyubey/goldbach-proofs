@@ -31,6 +31,12 @@ h2 { font-size: 1.1rem; margin-bottom: 1rem; }
 .hint { color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
 .upload button { margin-top: 1rem; }
 .upload-feedback { margin-top: .8rem; padding: .65rem; border-radius: .4rem; background: #f6e0dd; color: #842e2b; }
+.tip { display: flex; gap: .75rem; align-items: flex-start; margin-top: 1rem; padding: .75rem .85rem; border: 1px solid #b68a4d; border-radius: .5rem; background: #fdf5e3; }
+.tip strong { display: block; margin-bottom: .15rem; }
+.tip p + p { margin-top: .3rem; }
+.tip a { font-weight: 650; overflow-wrap: anywhere; }
+.tip .tip-button { display: inline-block; padding: .45rem .85rem; border: 1px solid var(--ink); border-radius: .4rem; background: var(--ink); color: var(--sheet); text-decoration: none; }
+.tip .tip-button:hover { box-shadow: 0 0 0 2px #b68a4d80; }
 button:disabled { opacity: .65; cursor: wait; }
 button { font: inherit; font-weight: 650; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: .4rem; background: white; color: var(--ink); cursor: pointer; }
 button.primary { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
@@ -48,6 +54,9 @@ button:hover { box-shadow: 0 0 0 2px #b68a4d80; }
 .preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .submission-info { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; }
 .submission-info strong { display: block; margin-bottom: .15rem; }
+.submitter { margin-top: .3rem; }
+.submitter a { display: inline-flex; align-items: center; gap: .35rem; }
+.submitter-avatar { border-radius: 50%; }
 .status { display: inline-block; background: #e8e6e0; }
 .status.pending { background: #f8e6bf; color: #634211; }
 .status.approved { background: #deebde; color: #224d31; }

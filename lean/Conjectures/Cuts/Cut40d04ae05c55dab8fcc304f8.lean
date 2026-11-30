@@ -1,0 +1,22 @@
+import Mathlib
+
+-- child 1 zh: 折半 eps 版的剩余三次碰撞计数上界（指数 x3/2）。
+-- child 1 en: Remaining cubic collision count bound with halved exponent eps/2.
+-- child 2 zh: 对 N>=2 与 e>0，有 N^(e/2) <= N^e。
+-- child 2 en: For N >= 2 and e > 0 one has N^(e/2) <= N^e.
+
+theorem Conjectures.Cuts.Cut40d04ae05c55dab8fcc304f8
+    (h₁ : (∀ (x1 : Polynomial ℤ),   x1.natDegree = (3 : ℕ) →     ∀ (x3 : ℝ),       (0 : ℝ) < x3 →         ∃ (x5 : ℝ),           (0 : ℝ) < x5 ∧             ∀ (x6 : ℕ),               (2 : ℕ) ≤ x6 →                 ∀ x8 ⊆ Finset.Icc (1 : ℕ) x6,                   let x10 : ℕ → ℤ := fun (x10 : ℕ) => Polynomial.eval (↑x10 : ℤ) x1;                   have x11 : Finset (Fin (4 : ℕ) → ℕ) := Fintype.piFinset fun (x11 : Fin (4 : ℕ)) => x8;                   let x12 : (Fin (4 : ℕ) → ℕ) → ℤ := fun (x12 : Fin (4 : ℕ) → ℕ) => ∑ x13 : Fin (4 : ℕ), x10 (x12 x13);                   have x13 : Finset ((Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) := {x13 ∈ x11.product x11 | x12 x13.1 = x12 x13.2 ∧ ∀ (x14 : Fin (4 : ℕ) × Fin (4 : ℕ)), x13.1 x14.1 ≠ x13.2 x14.2};                   have x14 : Finset ((Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) := {x14 ∈ x13 | ∀ (x15 x16 : Fin (4 : ℕ) × Fin (4 : ℕ)), x15.1 ≠ x15.2 → x16.1 ≠ x16.2 → x14.1 x15.1 + x14.1 x15.2 ≠ x14.2 x16.1 + x14.2 x16.2 ∧ x14.1 x15.1 ^ (2 : ℕ) + x14.1 x15.2 ^ (2 : ℕ) ≠ x14.2 x16.1 ^ (2 : ℕ) + x14.2 x16.2 ^ (2 : ℕ)};                   let x15 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ) → Prop := fun (x15 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) => ∃ (x16 : Fin (4 : ℕ) × Fin (4 : ℕ)), x10 (x15.1 x16.1) = x10 (x15.2 x16.2);                   let x16 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ) → Prop := fun (x16 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) => ∃ (x17 : Fin (4 : ℕ) × Fin (4 : ℕ)) (x18 : Fin (4 : ℕ) × Fin (4 : ℕ)), x17.1 ≠ x17.2 ∧ x18.1 ≠ x18.2 ∧ x10 (x16.1 x17.1) + x10 (x16.1 x17.2) = x10 (x16.2 x18.1) + x10 (x16.2 x18.2);                   (↑{x17 ∈ x14 | (¬x15 x17 ∧ ¬x16 x17) ∧ ¬(∑ x18 : Fin (4 : ℕ), x17.1 x18 = ∑ x18 : Fin (4 : ℕ), x17.2 x18 ∧ ∑ x18 : Fin (4 : ℕ), x17.1 x18 ^ (2 : ℕ) = ∑ x18 : Fin (4 : ℕ), x17.2 x18 ^ (2 : ℕ))}.card : ℝ) ≤ x5 * (↑x6 : ℝ) ^ (x3 / 2) * (↑x8.card : ℝ) ^ (5 : ℕ)))
+    (h₂ : ∀ (N : ℕ), (2 : ℕ) ≤ N → ∀ (e : ℝ), (0 : ℝ) < e → (↑N : ℝ) ^ (e / 2) ≤ (↑N : ℝ) ^ e)
+    : (∀ (x1 : Polynomial ℤ),   x1.natDegree = (3 : ℕ) →     ∀ (x3 : ℝ),       (0 : ℝ) < x3 →         ∃ (x5 : ℝ),           (0 : ℝ) < x5 ∧             ∀ (x6 : ℕ),               (2 : ℕ) ≤ x6 →                 ∀ x8 ⊆ Finset.Icc (1 : ℕ) x6,                   let x10 : ℕ → ℤ := fun (x10 : ℕ) => Polynomial.eval (↑x10 : ℤ) x1;                   have x11 : Finset (Fin (4 : ℕ) → ℕ) := Fintype.piFinset fun (x11 : Fin (4 : ℕ)) => x8;                   let x12 : (Fin (4 : ℕ) → ℕ) → ℤ := fun (x12 : Fin (4 : ℕ) → ℕ) => ∑ x13 : Fin (4 : ℕ), x10 (x12 x13);                   have x13 : Finset ((Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) := {x13 ∈ x11.product x11 | x12 x13.1 = x12 x13.2 ∧ ∀ (x14 : Fin (4 : ℕ) × Fin (4 : ℕ)), x13.1 x14.1 ≠ x13.2 x14.2};                   have x14 : Finset ((Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) := {x14 ∈ x13 | ∀ (x15 x16 : Fin (4 : ℕ) × Fin (4 : ℕ)), x15.1 ≠ x15.2 → x16.1 ≠ x16.2 → x14.1 x15.1 + x14.1 x15.2 ≠ x14.2 x16.1 + x14.2 x16.2 ∧ x14.1 x15.1 ^ (2 : ℕ) + x14.1 x15.2 ^ (2 : ℕ) ≠ x14.2 x16.1 ^ (2 : ℕ) + x14.2 x16.2 ^ (2 : ℕ)};                   let x15 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ) → Prop := fun (x15 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) => ∃ (x16 : Fin (4 : ℕ) × Fin (4 : ℕ)), x10 (x15.1 x16.1) = x10 (x15.2 x16.2);                   let x16 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ) → Prop := fun (x16 : (Fin (4 : ℕ) → ℕ) × (Fin (4 : ℕ) → ℕ)) => ∃ (x17 : Fin (4 : ℕ) × Fin (4 : ℕ)) (x18 : Fin (4 : ℕ) × Fin (4 : ℕ)), x17.1 ≠ x17.2 ∧ x18.1 ≠ x18.2 ∧ x10 (x16.1 x17.1) + x10 (x16.1 x17.2) = x10 (x16.2 x18.1) + x10 (x16.2 x18.2);                   (↑{x17 ∈ x14 | (¬x15 x17 ∧ ¬x16 x17) ∧ ¬(∑ x18 : Fin (4 : ℕ), x17.1 x18 = ∑ x18 : Fin (4 : ℕ), x17.2 x18 ∧ ∑ x18 : Fin (4 : ℕ), x17.1 x18 ^ (2 : ℕ) = ∑ x18 : Fin (4 : ℕ), x17.2 x18 ^ (2 : ℕ))}.card : ℝ) ≤ x5 * (↑x6 : ℝ) ^ x3 * (↑x8.card : ℝ) ^ (5 : ℕ)) := by
+  intro P hP e he
+  obtain ⟨C, hC, hmain⟩ := h₁ P hP e he
+  refine ⟨C, hC, ?_⟩
+  intro N hN A hA
+  have hb := hmain N hN A hA
+  have hx : (↑N : ℝ) ^ (e / 2) ≤ (↑N : ℝ) ^ e := h₂ N hN e he
+  have hstep : C * (↑N : ℝ) ^ (e / 2) * (↑A.card : ℝ) ^ (5 : ℕ) ≤
+      C * (↑N : ℝ) ^ e * (↑A.card : ℝ) ^ (5 : ℕ) := by
+    apply mul_le_mul_of_nonneg_right _ (pow_nonneg (Nat.cast_nonneg _) 5)
+    exact mul_le_mul_of_nonneg_left hx (le_of_lt hC)
+  linarith

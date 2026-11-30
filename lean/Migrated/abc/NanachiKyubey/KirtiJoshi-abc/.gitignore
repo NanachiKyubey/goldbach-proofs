@@ -1,0 +1,12 @@
+refer/
+docs/Email.txt
+
+# The platform workspace belongs to this project; keep local credentials and caches out.
+/prove2me_workspace/*
+!/prove2me_workspace/.gitignore
+!/prove2me_workspace/Definitions/
+!/prove2me_workspace/Theorems/
+!/prove2me_workspace/Solutions/
+!/prove2me_workspace/lean-toolchain
+!/prove2me_workspace/lakefile.lean
+!/prove2me_workspace/lake-manifest.json

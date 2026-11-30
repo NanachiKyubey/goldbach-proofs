@@ -1,0 +1,15 @@
+name = "goldbach-docbuild"
+reservoir = false
+version = "1.0.0"
+
+# Keep documentation dependencies separate from the theorem project.
+[[require]]
+name = "doc-gen4"
+git = "https://github.com/leanprover/doc-gen4.git"
+# Official v4.36.0 tag, matching the parent lean-toolchain.
+rev = "b3ed25bf7905565f793c47f2a13737d742d96f14"
+
+[[lean_exe]]
+name = "goldbach-docs"
+root = "GoldbachDocs"
+supportInterpreter = true

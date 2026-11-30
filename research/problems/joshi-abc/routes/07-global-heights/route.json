@@ -1,0 +1,11 @@
+{
+  "id": "07-global-heights",
+  "title": {
+    "zh": "全局高度与 abc",
+    "en": "Global heights and abc"
+  },
+  "description": {
+    "zh": "分别冻结族上的结论、固定指数和每个 ε 的统一常数。用局部 Θ 见证格的指数检验 ℓ=7 路线的单槽损失。还需同一实际包络中的成员关系、其余槽的权重和跨处误差界。",
+    "en": "Distinguish family bounds, a fixed exponent, and constants uniform in all triples for each ε. Use the local theta witness index to test the one-slot loss for ℓ=7. The route requires membership in the same actual hull, weights for the remaining slots, and a bound on the error across places."
+  }
+}

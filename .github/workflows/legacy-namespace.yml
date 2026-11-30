@@ -1,0 +1,33 @@
+name: Legacy namespace guard
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'lean/**'
+      - 'research/**'
+      - '.github/workflows/legacy-namespace.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lean/**'
+      - 'research/**'
+      - '.github/workflows/legacy-namespace.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  no-legacy-namespace:
+    if: github.repository == 'CGandGameEngineLearner/goldbach-proofs'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reject legacy PEqualNP references
+        run: |
+          if rg -n --glob '*.lean' --glob '*.json' 'PEqualNP\.' lean research; then
+            echo 'legacy PEqualNP namespace remains in Lean or catalogue data' >&2
+            exit 1
+          fi

@@ -1,0 +1,11 @@
+{
+  "id": "04-divisor-split",
+  "title": {
+    "zh": "短长除数与奇偶",
+    "en": "Short and long divisors"
+  },
+  "description": {
+    "zh": "保持带符号的 Möbius 导数。分别研究模数平均和越过奇偶障碍的估计。TP-0071 给 TP-0038 的严格窗分配三不同素因子亏损预算。",
+    "en": "Keep the signed Möbius derivative and identify which long divisors can cancel the short main term. TP-0071 sets a budget for the case of three distinct prime factors in the strict window of TP-0038."
+  }
+}

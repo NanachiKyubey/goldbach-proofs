@@ -15,7 +15,7 @@ from http.cookies import CookieError, SimpleCookie
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from github_identity import GithubProofError, PROOF_FILENAME, new_challenge, proof_text, verify_gist
+from github_identity import GITHUB_DEVICE_URL, GithubProofError, PROOF_FILENAME, new_challenge, proof_text, verify_gist
 import sponsors
 
 
@@ -83,8 +83,9 @@ def redirect(url, cookie=None):
 
 
 class ZhihuOAuth:
-    def __init__(self, db_path, config):
+    def __init__(self, db_path, config, *, github_device=None):
         self.db = db_path
+        self.github_device = github_device
         self.config = {k: config[k] for k in ("app_id", "app_key")} if config else None
         with closing(sqlite3.connect(self.db)) as db:
             db.executescript("""
@@ -156,7 +157,7 @@ class ZhihuOAuth:
             return db.execute("SELECT 1 FROM sessions WHERE sid=? AND expires>? AND subject IS NOT NULL",
                               (sid, int(time.time()))).fetchone() is not None
 
-    def handle(self, method, path, params, headers):
+    def handle(self, method, path, params, headers, *, network=None):
         lang = "en" if params.get("lang") == "en" else "zh"
         canonical = headers.get("Host", "").lower() in ("www.goldbach.tech", "www.goldbach.tech:443")
         if not canonical:
@@ -172,7 +173,14 @@ class ZhihuOAuth:
             db.row_factory = sqlite3.Row
             row = db.execute("SELECT * FROM sessions WHERE sid=? AND expires>?", (sid, int(time.time()))).fetchone()
             if row:
-                lang = row["lang"]
+                if params.get("lang") in ("zh", "en"):
+                    # An explicit language in the URL wins, and is remembered for the sign-in round trip.
+                    if method == "GET" and row["lang"] != lang:
+                        db.execute("UPDATE sessions SET lang=? WHERE sid=?", (lang, sid))
+                        db.commit()
+                        row = db.execute("SELECT * FROM sessions WHERE sid=?", (sid,)).fetchone()
+                else:
+                    lang = row["lang"]
             def err(status, zh, en):
                 return page(status, en if lang == "en" else zh, f'<a href="{BASE}?lang={lang}">返回 / Return</a>', lang)
             if path == sponsors.DESK or path.startswith(sponsors.DESK + "/"):
@@ -216,7 +224,8 @@ class ZhihuOAuth:
                                    os.environ.get("GOLDBACH_INITIAL_ADMIN_UID"))
                 dest = {"s": sponsors.DESK, "h": "/?lang="+lang}.get(row["state"].split(":")[0],BASE)
                 return redirect(dest, self.session(db, lang, profile))
-            if method != "POST" or path not in (BASE+"/start", BASE+"/challenge", BASE+"/bind", BASE+"/unlink"):
+            if method != "POST" or path not in (BASE+"/start", BASE+"/challenge", BASE+"/bind", BASE+"/unlink",
+                                               BASE+"/github-start", BASE+"/github-bind"):
                 return err(404, "此页面不存在", "Page not found")
             if (not row or headers.get("Origin") != ORIGIN or
                     not hmac.compare_digest(digest(params.get("csrf", "")), digest(row["csrf"]))):
@@ -234,8 +243,37 @@ class ZhihuOAuth:
                 db.execute("DELETE FROM links WHERE subject=?", (row["subject"],))
                 db.execute("DELETE FROM sessions WHERE subject=?", (row["subject"],))
                 return redirect(BASE+"?lang="+lang)
+            if path in (BASE+"/github-start", BASE+"/github-bind"):
+                if self.github_device is None:
+                    return err(503, "GitHub 授权暂不可用", "GitHub authorization unavailable")
+                if db.execute("SELECT 1 FROM links WHERE subject=?", (row["subject"],)).fetchone():
+                    return err(409, "请先解除原绑定", "Unlink the existing account first")
+                purpose = f"zhihu:{sid}"
+                try:
+                    if path.endswith("/github-start"):
+                        if not network:
+                            return err(400, "无法发起 GitHub 授权", "Unable to start GitHub authorization")
+                        grant = self.github_device.start(purpose, network)
+                        return self.device_page(row, grant, grant["ticket"])
+                    if params.get("public") != "yes":
+                        return err(400, "请确认公开署名", "Confirm public attribution")
+                    ticket = params.get("ticket", "")
+                    result = self.github_device.poll(purpose, ticket)
+                    if result["state"] != "authorized":
+                        return self.device_page(row, result, ticket)
+                except GithubProofError as exc:
+                    return err(exc.status, "GitHub 授权未完成，请重新打开署名页",
+                               "GitHub authorization did not complete. Reopen the attribution page.")
+                db.execute("BEGIN IMMEDIATE")
+                current = db.execute("SELECT subject FROM sessions WHERE sid=? AND expires>?",
+                                     (sid, int(time.time()))).fetchone()
+                if not current or current["subject"] != row["subject"]:
+                    return err(403, "请重新打开绑定页面", "Reopen the account linking page")
+                return self.publish_link(db, row, result["github_uid"], result["handle"], err)
             try:
                 if path.endswith("/challenge"):
+                    if self.github_device is not None:
+                        return redirect(BASE)
                     challenge, handle = new_challenge(), params.get("handle", "").strip().lower()
                     proof_text(challenge, handle)
                     db.execute("UPDATE sessions SET challenge=?,handle=? WHERE sid=?", (challenge, handle, sid))
@@ -248,21 +286,42 @@ class ZhihuOAuth:
             if not db.execute("UPDATE sessions SET challenge=NULL WHERE sid=? AND challenge=? AND expires>?",
                               (sid, row["challenge"], int(time.time()))).rowcount:
                 return err(409, "验证请求已失效", "Verification expired")
-            p = json.loads(row["profile"])
-            try:
-                db.execute("""INSERT INTO links VALUES(?,?,?,?,?,?)
-                              ON CONFLICT(subject) DO UPDATE SET name=excluded.name,
-                              handle=excluded.handle,avatar_url=excluded.avatar_url,profile_url=excluded.profile_url
-                              WHERE links.github_id=excluded.github_id""",
-                           (row["subject"], gid, login, p["name"], p["avatar_url"], p["profile_url"]))
-                if not db.execute("SELECT changes()").fetchone()[0]:
-                    raise sqlite3.IntegrityError("different linked account")
-            except sqlite3.IntegrityError:
-                return err(409, "账号已有绑定，请先解除原绑定", "Unlink the existing account first")
-            return redirect(BASE)
+            return self.publish_link(db, row, gid, login, err)
 
     @staticmethod
-    def management(db, row):
+    def publish_link(db, row, gid, login, err):
+        p = json.loads(row["profile"])
+        try:
+            db.execute("""INSERT INTO links VALUES(?,?,?,?,?,?)
+                          ON CONFLICT(subject) DO UPDATE SET name=excluded.name,
+                          handle=excluded.handle,avatar_url=excluded.avatar_url,profile_url=excluded.profile_url
+                          WHERE links.github_id=excluded.github_id""",
+                       (row["subject"], gid, login, p["name"], p["avatar_url"], p["profile_url"]))
+            if not db.execute("SELECT changes()").fetchone()[0]:
+                raise sqlite3.IntegrityError("different linked account")
+        except sqlite3.IntegrityError:
+            return err(409, "账号已有绑定，请先解除原绑定", "Unlink the existing account first")
+        return redirect(BASE)
+
+    @staticmethod
+    def device_page(row, result, ticket):
+        en = row["lang"] == "en"
+        title = "Authorize your GitHub account" if en else "授权你的 GitHub 账号"
+        instruction = ("Enter this code on GitHub. Return here after approving."
+                       if en else "在 GitHub 输入下面的代码，确认授权后返回此页。")
+        label = ("Show my Zhihu name, avatar and available profile link on the public leaderboard."
+                 if en else "同意在公开贡献榜展示我的知乎昵称、头像及可用的主页链接。")
+        submit = "I authorized GitHub · publish attribution" if en else "已授权 GitHub，公开署名"
+        body = (f'<p>{instruction} <code>{escape(result["user_code"])}</code></p>'
+                f'<p><a href="{GITHUB_DEVICE_URL}" target="_blank" rel="noreferrer">GitHub</a></p>'
+                f'<form method="post" action="{BASE}/github-bind">'
+                f'<input type="hidden" name="csrf" value="{row["csrf"]}">'
+                f'<input type="hidden" name="ticket" value="{escape(ticket)}">'
+                f'<label><input type="checkbox" name="public" value="yes" required> {label}</label>'
+                f'<button>{submit}</button></form>')
+        return page(200, title, body, row["lang"])
+
+    def management(self, db, row):
         en = row["lang"] == "en"
         def tr(zh, english):
             return english if en else zh
@@ -281,6 +340,8 @@ class ZhihuOAuth:
             if linked:
                 body += f'<p>GitHub · @{escape(linked["handle"])}</p>'
                 body += form("unlink", "", tr("解除绑定并撤下知乎署名", "Unlink and remove public attribution"))
+            elif self.github_device is not None:
+                body += form("github-start", "", tr("使用 GitHub 授权", "Authorize with GitHub"))
             else:
                 body += form("challenge", '<label>GitHub <input name="handle" maxlength="39" required></label>',
                              tr("生成账号验证文本", "Generate account verification text"))

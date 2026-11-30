@@ -1,0 +1,15 @@
+import Mathlib
+
+-- child 1 zh: 下段 x1 不超过四分之七。
+-- child 1 en: Lower segment up to seven quarters.
+-- child 2 zh: 上段 x1 超过四分之七。
+-- child 2 en: Upper segment above seven quarters.
+
+theorem Conjectures.Cuts.Cut5b5fc6a92ea2123b8dc4e3e7
+    (hA : ∀ (x1 : ℝ),   (1 : ℝ) < x1 →     (3 / 2 : ℝ) ≤ x1 →       x1 < (2 : ℝ) →         Irrational x1 → x1 ≤ (7 / 4 : ℝ) →           (∃ (x6 : ℝ) (x7 : ℝ), (0 : ℝ) < x6 ∧ (0 : ℝ) < x7 ∧ ∀ (x8 : ℕ), (0 : ℕ) < x8 → ∀ (x10 : ℤ), x6 / ↑x8 ^ x7 ≤ |x1 - ↑x10 / ↑x8|) →             have x7 : ℕ → ℝ := fun (x7 : ℕ) => Int.fract (↑x7 / x1);             have x8 : ℕ → Finset ℝ := fun (x8 : ℕ) => Insert.insert (0 : ℝ) ((Finset.range (x8 + (1 : ℕ))).biUnion fun (x9 : ℕ) => {x7 x9, Int.fract (x7 x9 + (1 : ℝ) / x1)});             have x9 : ℝ → ℕ → Prop := fun (x9 : ℝ) (x10 : ℕ) => Int.fract (x9 - x7 x10) < (1 : ℝ) / x1;             ∃ (x10 : ℝ), (0 : ℝ) < x10 ∧ ∃ (x11 : ℕ), ∀ x12 ≥ x11, ∃ (x14 : Finset ℕ), ↑x14.card ≤ x10 * √↑x12 ∧ ∀ x15 ∈ Finset.Icc (4 : ℕ) x12, Even x15 → x15 ∉ x14 → ∀ x19 ∈ x8 x15, ∃ (x21 : ℕ) (x22 : ℕ), Nat.Prime x21 ∧ Nat.Prime x22 ∧ x21 + x22 = x15 ∧ x9 x19 x21 ∧ x9 x19 x22)
+    (hB : ∀ (x1 : ℝ),   (1 : ℝ) < x1 →     (3 / 2 : ℝ) ≤ x1 →       x1 < (2 : ℝ) →         Irrational x1 → (7 / 4 : ℝ) < x1 →           (∃ (x6 : ℝ) (x7 : ℝ), (0 : ℝ) < x6 ∧ (0 : ℝ) < x7 ∧ ∀ (x8 : ℕ), (0 : ℕ) < x8 → ∀ (x10 : ℤ), x6 / ↑x8 ^ x7 ≤ |x1 - ↑x10 / ↑x8|) →             have x7 : ℕ → ℝ := fun (x7 : ℕ) => Int.fract (↑x7 / x1);             have x8 : ℕ → Finset ℝ := fun (x8 : ℕ) => Insert.insert (0 : ℝ) ((Finset.range (x8 + (1 : ℕ))).biUnion fun (x9 : ℕ) => {x7 x9, Int.fract (x7 x9 + (1 : ℝ) / x1)});             have x9 : ℝ → ℕ → Prop := fun (x9 : ℝ) (x10 : ℕ) => Int.fract (x9 - x7 x10) < (1 : ℝ) / x1;             ∃ (x10 : ℝ), (0 : ℝ) < x10 ∧ ∃ (x11 : ℕ), ∀ x12 ≥ x11, ∃ (x14 : Finset ℕ), ↑x14.card ≤ x10 * √↑x12 ∧ ∀ x15 ∈ Finset.Icc (4 : ℕ) x12, Even x15 → x15 ∉ x14 → ∀ x19 ∈ x8 x15, ∃ (x21 : ℕ) (x22 : ℕ), Nat.Prime x21 ∧ Nat.Prime x22 ∧ x21 + x22 = x15 ∧ x9 x19 x21 ∧ x9 x19 x22) :
+    (∀ (x1 : ℝ),   (1 : ℝ) < x1 →     (3 / 2 : ℝ) ≤ x1 →       x1 < (2 : ℝ) →         Irrational x1 →           (∃ (x6 : ℝ) (x7 : ℝ), (0 : ℝ) < x6 ∧ (0 : ℝ) < x7 ∧ ∀ (x8 : ℕ), (0 : ℕ) < x8 → ∀ (x10 : ℤ), x6 / ↑x8 ^ x7 ≤ |x1 - ↑x10 / ↑x8|) →             have x7 : ℕ → ℝ := fun (x7 : ℕ) => Int.fract (↑x7 / x1);             have x8 : ℕ → Finset ℝ := fun (x8 : ℕ) => Insert.insert (0 : ℝ) ((Finset.range (x8 + (1 : ℕ))).biUnion fun (x9 : ℕ) => {x7 x9, Int.fract (x7 x9 + (1 : ℝ) / x1)});             have x9 : ℝ → ℕ → Prop := fun (x9 : ℝ) (x10 : ℕ) => Int.fract (x9 - x7 x10) < (1 : ℝ) / x1;             ∃ (x10 : ℝ), (0 : ℝ) < x10 ∧ ∃ (x11 : ℕ), ∀ x12 ≥ x11, ∃ (x14 : Finset ℕ), ↑x14.card ≤ x10 * √↑x12 ∧ ∀ x15 ∈ Finset.Icc (4 : ℕ) x12, Even x15 → x15 ∉ x14 → ∀ x19 ∈ x8 x15, ∃ (x21 : ℕ) (x22 : ℕ), Nat.Prime x21 ∧ Nat.Prime x22 ∧ x21 + x22 = x15 ∧ x9 x19 x21 ∧ x9 x19 x22) := by
+  intro x1 h1 h2 h3 h4 h5
+  by_cases h : x1 ≤ (7 / 4 : ℝ)
+  · exact hA x1 h1 h2 h3 h4 h h5
+  · exact hB x1 h1 h2 h3 h4 (not_le.mp h) h5

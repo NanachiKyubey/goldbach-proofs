@@ -1,0 +1,34 @@
+name = "iut4-sec1"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Iut4Sec1", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+[[lean_lib]]
+name = "Iut4Sec1"
+
+# Comparator challenge/solution roots for the ten-target Section 1 suite.
+# They declare matching names and must remain in separate environments.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "Comparator"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "Comparator"
+
+# Local replacement for checkdecls that omits the duplicate comparator roots.
+[[lean_exe]]
+name = "checkdecls"
+root = "CheckDecls"
+supportInterpreter = true
+weakLinkArgs = ["-lLake"]

@@ -1,0 +1,15 @@
+import Mathlib
+
+-- child 1 zh: 同一结论，仅限参数 x1 ≤ (1 : ℝ) 的情形。
+-- child 1 en: The same conclusion restricted to the parameter range x1 <= (1 : ℝ).
+-- child 2 zh: 同一结论，仅限参数 x1 > (1 : ℝ) 的情形。
+-- child 2 en: The same conclusion restricted to the parameter range x1 > (1 : ℝ).
+
+theorem Conjectures.Cuts.Cute62744aa2467186491301c1e
+    (h₁ : ∀ (x1 x2 : ℝ),   (0 : ℝ) < x1 →     (0 : ℝ) < x2 → x1 ≤ (1 : ℝ) →       ∃ (x5 : ℝ),         (0 : ℝ) < x5 ∧           ∃ (x6 : ℕ),             ∀ x7 ≥ x6,               have x9 : ℕ → NNReal := fun (x9 : ℕ) => (Finset.range x9).sup fun (x10 : ℕ) => if x10.Coprime x9 then NNReal.mk |∑ x11 ∈ Finset.Ioc (0 : ℕ) x7 with x11 % x9 = x10, (ArithmeticFunction.vonMangoldt : ℕ → ℝ) x11 - (↑x7 : ℝ) / (↑x9.totient : ℝ)| (abs_nonneg (∑ x11 ∈ Finset.Ioc (0 : ℕ) x7 with x11 % x9 = x10, (ArithmeticFunction.vonMangoldt : ℕ → ℝ) x11 - (↑x7 : ℝ) / (↑x9.totient : ℝ))) else (0 : NNReal);               have x10 : ℕ := ⌊(↑x7 : ℝ) ^ (1 / 2 : ℝ)⌋₊;               have x11 : ℕ := ⌊(↑x7 : ℝ) ^ (1 / 2 : ℝ) / Real.log (↑x7 : ℝ) ^ x2⌋₊;               ∑ x12 ∈ Finset.Ioc x11 x10 with ∀ x13 ∈ x12.primeFactors, x13 ^ (4 : ℕ) ≤ x7, (↑(x9 x12) : ℝ) ≤ x5 * (↑x7 : ℝ) / Real.log (↑x7 : ℝ) ^ x1)
+    (h₂ : ∀ (x1 x2 : ℝ),   (0 : ℝ) < x1 →     (0 : ℝ) < x2 → (1 : ℝ) < x1 →       ∃ (x5 : ℝ),         (0 : ℝ) < x5 ∧           ∃ (x6 : ℕ),             ∀ x7 ≥ x6,               have x9 : ℕ → NNReal := fun (x9 : ℕ) => (Finset.range x9).sup fun (x10 : ℕ) => if x10.Coprime x9 then NNReal.mk |∑ x11 ∈ Finset.Ioc (0 : ℕ) x7 with x11 % x9 = x10, (ArithmeticFunction.vonMangoldt : ℕ → ℝ) x11 - (↑x7 : ℝ) / (↑x9.totient : ℝ)| (abs_nonneg (∑ x11 ∈ Finset.Ioc (0 : ℕ) x7 with x11 % x9 = x10, (ArithmeticFunction.vonMangoldt : ℕ → ℝ) x11 - (↑x7 : ℝ) / (↑x9.totient : ℝ))) else (0 : NNReal);               have x10 : ℕ := ⌊(↑x7 : ℝ) ^ (1 / 2 : ℝ)⌋₊;               have x11 : ℕ := ⌊(↑x7 : ℝ) ^ (1 / 2 : ℝ) / Real.log (↑x7 : ℝ) ^ x2⌋₊;               ∑ x12 ∈ Finset.Ioc x11 x10 with ∀ x13 ∈ x12.primeFactors, x13 ^ (4 : ℕ) ≤ x7, (↑(x9 x12) : ℝ) ≤ x5 * (↑x7 : ℝ) / Real.log (↑x7 : ℝ) ^ x1) :
+    (∀ (x1 x2 : ℝ),   (0 : ℝ) < x1 →     (0 : ℝ) < x2 →       ∃ (x5 : ℝ),         (0 : ℝ) < x5 ∧           ∃ (x6 : ℕ),             ∀ x7 ≥ x6,               have x9 : ℕ → NNReal := fun (x9 : ℕ) => (Finset.range x9).sup fun (x10 : ℕ) => if x10.Coprime x9 then NNReal.mk |∑ x11 ∈ Finset.Ioc (0 : ℕ) x7 with x11 % x9 = x10, (ArithmeticFunction.vonMangoldt : ℕ → ℝ) x11 - (↑x7 : ℝ) / (↑x9.totient : ℝ)| (abs_nonneg (∑ x11 ∈ Finset.Ioc (0 : ℕ) x7 with x11 % x9 = x10, (ArithmeticFunction.vonMangoldt : ℕ → ℝ) x11 - (↑x7 : ℝ) / (↑x9.totient : ℝ))) else (0 : NNReal);               have x10 : ℕ := ⌊(↑x7 : ℝ) ^ (1 / 2 : ℝ)⌋₊;               have x11 : ℕ := ⌊(↑x7 : ℝ) ^ (1 / 2 : ℝ) / Real.log (↑x7 : ℝ) ^ x2⌋₊;               ∑ x12 ∈ Finset.Ioc x11 x10 with ∀ x13 ∈ x12.primeFactors, x13 ^ (4 : ℕ) ≤ x7, (↑(x9 x12) : ℝ) ≤ x5 * (↑x7 : ℝ) / Real.log (↑x7 : ℝ) ^ x1) := by
+  intro x1 x2 hx1 hx2
+  by_cases hle : x1 ≤ (1 : ℝ)
+  · exact h₁ x1 x2 hx1 hx2 hle
+  · exact h₂ x1 x2 hx1 hx2 (not_le.mp hle)

@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "title": "A Lean 4 Formalization of the 1+2 Problem under Dirichlet GRH for N ≥ 4 × 10¹⁸",
+    "dedication": "Dedicated to the 60th Anniversary of Chen's Theorem (1966–2026): Mathematics for the Millions.",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-11-29",
+    "creators": [
+      {
+        "name": "Luo, Zhengwang",
+        "affiliation": "Sichuan University"
+      },
+      {
+        "name": "Song, Xidan",
+        "affiliation": "Wuhan University"
+      },
+      {
+        "name": "Contributors from Million Youth's Goldbach Organization"
+      }
+    ],
+    "description": "Dedicated to the 60th Anniversary of Chen's Theorem (1966–2026): Mathematics for the Millions.\n\nWe present an independent, end-to-end formalization in Lean 4 (v4.36.0) and Mathlib of the 1+2 problem for even integers N >= 4 * 10^18 under the Generalized Riemann Hypothesis (GRH) for Dirichlet L-functions. Our main result is structured cleanly in two layers: (Theorem 1, Pure GRH) assuming solely DirichletLNonvanishingRightOfHalf (matched via Iff.rfl against Challenge.lean), every even integer N >= 4 * 10^18 can be written as N = p + m with p prime, m > 0, and Omega(m) <= 2; (Corollary 2, All Even Integers) paired with the explicit finite verification interface SmallEvenPremise on 4 <= N < 4 * 10^18 (reflecting the empirical Goldbach verification of Oliveira e Silva, Herzog, and Pardi up to 4 * 10^18), every even integer N >= 4 satisfies AllEvenPrimePlusAlmostPrime 2.\n\nThe entire proof builds from a completely independent codebase with zero external third-party Lean repositories beyond Mathlib, zero native_decide, zero floating-point arithmetic, zero Schoenfeld external premises, zero unverified witness tables, and only the three standard Lean axioms [propext, Classical.choice, Quot.sound]. On the asymptotic East Track (N >= 10^25000, EastTrackClosure.chen_above_1e25000_pure_grh), we combine a native Bochner–Weil smooth explicit formula, a sharp pure-GRH Cesaro explicit formula, a two-stage bilinear Bordignon–Johnston–Starichkova linear sieve with 128-panel kernel-certified Stieltjes quadrature, and a smoothed Selberg Lambda^2 + semiprime bilinear dispersion bound. On the intermediate West Track (4 * 10^18 <= N <= 10^25000, 2,436 total kernel-verified finite cells = 1,885 fine + 551 coarse), we prove a native pure-GRH Riemann–von Mangoldt upper bound (PureGRHRvM) and Schoenfeld-scale Chebyshev bound |psi(x) - x| <= (199/5000)*sqrt(x)*(log x)^2 for x >= e^19 (PureGRHSchoenfeld), certify all 9,950,345 odd primes <= 178,482,300 via 16 pure-kernel SWAR bitmask shards (u <= 19) together with all 3,440 bins across all 6 shared prime grids under pure GRH alone (PrimeGridMidCheck/Sound and PrimeGridSharedValid), verify all 1,885 fine switching cells on [4 * 10^18, 10^1600] (incorporating three analytic rigor fixes: exact stopping-tree max weights, folded-head deletion monotonicity across sigma in [0, 1], and clamped non-negative zero-density constants G_alpha >= 0; 4,920 decoupled ordinary witness modules in OrdinaryAllChunks plus HeadProfSwarSound 6/6, Bins18Sound 900/900, TreeMetaTabCheck, and pure-kernel switched witness suites in SwitchedAllChunks), and close [10^1600, 10^25000] via the self-verifying coarse plain-linear bridge CoarseLinearBridge.coarse_1e1600_to_1e25000_pure_grh (551 cells across 242 pure-kernel certificate modules). The repository also provides a standardized reproduction-reports/ directory inviting independent community verification Pull Requests. Version 2 checks the same rounded special-bin weight in the logarithmic main term and Abel variation. It reuses earlier slice certificates under a verified low-cut condition and checks the other slices directly.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Chen's theorem",
+      "Goldbach conjecture",
+      "1+2 problem",
+      "Generalized Riemann Hypothesis",
+      "Lean 4",
+      "Mathlib",
+      "formal verification",
+      "sieve methods",
+      "linear sieve",
+      "Selberg sieve",
+      "explicit formulas",
+      "MSC 11P32",
+      "MSC 11N36",
+      "MSC 68V20"
+    ],
+    "subjects": [
+      {
+        "term": "11P32: Goldbach-type theorems; other additive questions involving primes",
+        "identifier": "https://msc2020.org/11P32",
+        "scheme": "url"
+      },
+      {
+        "term": "11N36: Applications of sieve methods",
+        "identifier": "https://msc2020.org/11N36",
+        "scheme": "url"
+      },
+      {
+        "term": "68V20: Formalization of mathematics in connection with theorem provers",
+        "identifier": "https://msc2020.org/68V20",
+        "scheme": "url"
+      }
+    ],
+    "version": "2.0",
+    "notes": "Release branch: feat/k2-pure-grh-v436. Lean 4.36.0. Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The staged artifact contained 6,960 Lean source files, 599,884 source lines, and 6,953 compiled .olean files. The audit checked 247 axiom lists, 1,427 switched-audit source/object pairs, and all four quick_verify.py checks. Lean module replay took 5.55 seconds. Exporting the all-even proof took 300.23 seconds. Source revision: c47c50856b45ccc869e226bc2b252ff3b251286d. Export size: 5,665,725,784 bytes. The export contains 151,053 theorem records. SHA-256: f7395d97ce50e35cc258bde2fd26be27fd5e9f1b28c65f2a3464d70417fb54af. Independent external-kernel verification is pending.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Visio-Vanitas/buchstab-switching/tree/c47c50856b45ccc869e226bc2b252ff3b251286d/k2",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://github.com/Visio-Vanitas/buchstab-switching/tree/feat/k2-pure-grh-v436",
+        "relation": "references",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}

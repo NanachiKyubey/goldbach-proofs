@@ -1,0 +1,501 @@
+'allEvenPrimePlusAlmostPrime_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dirichletLNonvanishingRightOfHalf_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upstreamGRHPremise_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dirichletLZerosOnLine_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'primitiveDirichletLZerosOnLine_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZetaZerosOnLine_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'all_even_one_plus_two_of_premises'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'all_even_one_plus_two_of_smooth_positivity'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_1e1668_sharp_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_parzen_quad_smooth_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_polySpline_varWeight_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_polySpline_quad_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_bochner_varWeight_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_bochner_quad_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_bochner_sqfree_varWeight_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_bochner_sqfree_quad_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.omegaMult_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.omegaMult_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.pow_omegaMult_le_of_prime_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.omegaMult_lt_of_lt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.not_dvd_of_dvd_sub' depends on axioms: [propext]
+'BuchstabSwitchingK2.bTriples_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.card_bSet_eq_card_bTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.omegaMult_le_two_of_chen_pinch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.card_sieved_sub_good2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.switchingBalance1p2_le_card_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_switching_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.s4Shifted_subset_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.switchingBalance1p2WithS4_le_card_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_switchingWithS4_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.bonf_bilinear_lower_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bonf_bilinear_upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bilinear_presieve_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bilinear_presieve_sum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.presieve_level_mul_le' does not depend on any axioms
+'BuchstabSwitchingK2.smallPrimes_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.card_bSetDivisible_eq_main_add_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.card_sievedBSet_le_of_weight_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.abs_sum_mul_remBSet_le_sum_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bSide_upper_of_unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.markov_rpow_ge_one_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.prod_rankov_markov_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bTriplesShell_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.card_bSetDivisible_eq_card_bTriples_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bTriples_shell_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.card_bTriples_shell_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.abs_sum_mul_le_sqrt_sq_mul_sqrt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_le_sqrt_card_mul_sqrt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.remBSet_sum_le_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bTriplesTiled_disjoint_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bTriplesTiled_disjoint_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.card_bSetTiledDivisible_eq_card_bTriplesTiled_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.remBTiledEnvelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_D_xi_prod_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_D_xi_prod_le_prod_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_selbergLam_weighted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_selbergLam_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_selbergLam_odd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_odd_mul_selbergH_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_selbergLam_odd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_selbergLam_inv_totient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_selbergLam_pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_abs_selbergLam_pair_odd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sos_local_exclusion_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.selbergJ_le_prod_mul_selbergJ_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.selbergJ_odd_le_prod_mul_selbergJ_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.inv_selbergJ_odd_sdiff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.weightedQuadSwitchingBalance_abstract_le_sum_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_weighted_quad_switching_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.weightedSwitchingBalance1p2_eq_unweighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.smallPrimes_sum_eq_zero_of_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.weightedSwitchingBalance1p2_of_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_pointwise_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.weightedSwitchingBalance1p2_le_sum_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.exists_good_pos_weight_of_weighted_switching_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_weighted_switching_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.weightedSwitchingBalance1p2WithS4_eq_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.weightedSwitchingBalance1p2WithS4_le_sum_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_weighted_switchingWithS4_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.sum_bSet_eq_sum_bTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_bSetDivisible_eq_sum_bTriples_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.sum_sievedBSet_le_of_weight_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.weightedBSide_upper_of_unit_weights_and_supp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.Tables.s6DeepAndShallowRows_tailsValid' does not depend on any axioms
+'BuchstabSwitchingK2.Tables.hStarQ0Rows_valid' does not depend on any axioms
+'BuchstabSwitchingK2.SlabCert.valid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.checkSlabChainAux_mem_valid' depends on axioms: [propext, Quot.sound]
+'BuchstabSwitchingK2.RayCert.valid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.asymptoticCert_old_verified' depends on axioms: [propext]
+'BuchstabSwitchingK2.asymptoticCert_new_verified' depends on axioms: [propext]
+'BuchstabSwitchingK2.asymptoticCert_ind_verified' depends on axioms: [propext]
+'BuchstabSwitchingK2.asymptoticCert_verified' depends on axioms: [propext]
+'BuchstabSwitchingK2.certifiedHighSlabs_verified' depends on axioms: [propext]
+'BuchstabSwitchingK2.exists_small_or_gap_or_ray' depends on axioms: [propext]
+'BuchstabSwitchingK2.exists_slab_or_ray_of_chain' depends on axioms: [propext, Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_slab_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_lemma21_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.switchingBalance1p2_le_of_pieces_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.switchingBalance1p2_ray_cert_of_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.additiveLargeSieve_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.additiveLargeSieve_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.farey_sigma_well_spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.multiplicativeLargeSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.smoothedBilinearDispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.conductorWeightSup_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.le_conductorWeightSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.smoothedBilinearDispersion_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.smoothedBilinearDispersion_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.smoothedBilinearDispersion_complex_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.smoothedPrimeWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.smoothed_weight_eq_zero_below_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.WeightedRayEnclosurePremiseK2.ofAsymptoticRay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.SmoothedSwitchingRayOrChainPremise.ofSingleRay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.SmoothedSwitchingRayOrChainPremise.ofChainAndRay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.even_eq_prime_add_omegaMult_le_two_of_smooth_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.all_even_one_plus_two_of_smooth_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.lowDecadeGapPremiseK2_of_slabChain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.ExternalPremisesK2.ofSlabChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.lowDecadeGapPremiseK2_of_splitChain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.externalPremisesK2_of_classical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.even_eq_prime_add_omegaMult_le_two_of_classical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.all_even_one_plus_two_of_classical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.even_eq_prime_add_omegaMult_le_two_above_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.chen_above_ray_of_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.even_eq_prime_add_omegaMult_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.all_even_one_plus_two_of_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.bad_kuhnRichert_pointwise_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.kuhnRichert_eq_richertWeighted_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.nonSwitchingDivisorWeightAdmissible_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.richertWeightedBalance1p2_le_sum_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_richertWeighted_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.kuhnRichertBalance1p2_le_sum_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_kuhnRichert_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.nonSwitchingDivisorWeightAdmissible_of_strips' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.eq_of_prime_ge_mul_rough_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.rough_ne_prime_ge_mul' depends on axioms: [propext, Quot.sound]
+'BuchstabSwitchingK2.exists_nonneg_rat_weight_of_real_linear_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.exists_rat_weight_richert_of_real_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.exists_rat_weight_switchingWithS4_of_real_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.Barriers.adversarial_richert_balance_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.Barriers.adversarial_switchingWithS4_balance_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.Barriers.adversarial_quad_balance_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.sum_log_primes_dvd_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.smoothedThetaAP_sub_shiftedDivisible_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.card_squareDivisibleShifted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.sum_midPrimes_squareDivisible_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.abs_combinedWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.combined_prime_sieve_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.abs_combined_rem_le_of_smoothEF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.signed_weightedBSide_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.LFunction_eq_zero_iff_primitiveCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.upstreamGRH_iff_dirichletLZerosOnLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.upstreamGRH_iff_primitiveDirichletLZerosOnLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.upstreamGRH_imp_riemannZetaZerosOnLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.smallEven_below_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.finiteSmallEven_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.smoothedThetaAP_eq_sum_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.norm_smoothedThetaChar_sub_primitive_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.smoothExplicitFormula_of_primitiveBounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.CitedPremises.canonicalBumpKernel_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.varWeightSwitchingBalance1p2_le_sum_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.exists_prime_add_omegaMult_le_two_of_varWeightSwitching_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.exists_rat_weight_varSwitching_of_real_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.divisiblePairCofactorSieved_self_subset_sievedShifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.exists_rat_weight_quad_abstract_of_real_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.pureGRHRayCert_325_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHParzenConstRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHParzenVarWeightRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHParzenQuadRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.exists_boundedSmoothedKernel_one_fiftieth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_1e1668_sharp_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_const_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_1e325_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_1e390_parzen_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_varWeight_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_quad_smooth_pure_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_parzen_varWeight_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_parzen_quad_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_varWeight_of_primitive_contour_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_quad_of_primitive_contour_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.differentiable_mellin_of_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.verticalIntegrable_mellin_of_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.sqrt_mul_abs_le_inv_two_pi_mellin_l1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.mass_le_two_sub_sqrt_mul_mellin_l1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.polySplineKernel_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.integral_polySplineKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.norm_mul_two_mellinPolySpline_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.norm_mul_three_mellinPolySpline_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.residue_rectangle_simple_poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.contour_vertical_shift_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.smoothedPsiAll_eq_vertical_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.smoothedPsiChar_eq_vertical_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.zeroFactorization_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.borelCaratheodory_logDeriv_on_subball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.blaschke_borel_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.local_expansion_LFunction_at_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.local_expansion_zeta_at_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.exists_good_shift_height_LFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.exists_good_shift_height_zeta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.polySplineKernel_principalSmoothPNT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.polySplineKernel_primitiveSmoothEF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.polySplineKernel_smoothExplicitFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.pureGRHPolySplineConstRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHPolySplineVarWeightRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHPolySplineQuadRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.polySplineKernel_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_polySpline_const_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_polySpline_varWeight_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_polySpline_quad_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.External.combinedModuli_odd_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.card_combinedModuli_le_sqfree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.External.abs_combined_rem_le_of_smoothEF_sqfree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.bochnerKernel_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.integral_bochnerKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.mellinBochner_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.mellinBochnerAux_one_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.mellinBochnerAux_crit_re_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.norm_mellinBochner_crit_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.integral_mellinBochnerAux_three_halves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.digamma_eq_gaussDigamma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.norm_digamma_le_of_half_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.norm_digamma_le_of_quarter_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.logDeriv_Gammaℝ_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.norm_logDeriv_gammaFactor_three_halves_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.bochner_zero_sum_bound_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.bochner_zero_sum_bound_zeta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.bochnerKernel_primitiveSmoothEF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.bochnerKernel_principalSmoothPNT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.SmoothExplicitFormula.bochnerKernel_smoothExplicitFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.bochnerKernel_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.PureGRH.pureGRHBochnerConstRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHBochnerVarWeightRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHBochnerQuadRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHBochnerSqfreeConstRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHBochnerSqfreeVarWeightRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.pureGRHBochnerSqfreeQuadRayCert_valid' depends on axioms: [propext]
+'BuchstabSwitchingK2.PureGRH.chen_above_bochner_const_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_bochner_varWeight_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_bochner_quad_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_sqfree_const_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_sqfree_varWeight_smooth_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_bochner_sqfree_const_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_bochner_sqfree_varWeight_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.PureGRH.chen_above_bochner_sqfree_quad_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'chen_above_1e25000_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'coarse_1e1600_to_1e25000_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_4e18_to_1e1600_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_4e18_to_1e25000_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chen_above_4e18_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'all_even_one_plus_two_pure_grh'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'all_even_one_plus_two_of_cited_premises'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'all_even_one_plus_two_of_small_tail'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.TailPureGRH.chen_above_1e25000_pure_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.FiniteSlabs.coarse_1e1600_to_1e25000_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.FiniteSlabs.sharedTreeMetaTab_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.FiniteSlabs.bins18Valid_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.FiniteSlabs.foldedHeadProf18_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks.switched_all18_bound_of_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.FiniteSlabs.chen_4e18_to_1e1600_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.FiniteSlabs.chen_4e18_to_1e25000_pure_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BuchstabSwitchingK2.chen_4e18_to_1e25000_of_switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.chen_above_4e18_of_switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.all_even_one_plus_two_of_switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.chen_above_4e18_pure_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.all_even_one_plus_two_pure_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.all_even_one_plus_two_of_cited_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuchstabSwitchingK2.all_even_one_plus_two_of_small_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'all_even_one_plus_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+elapsed=3.51 maxrss_KiB=6565236 status=0

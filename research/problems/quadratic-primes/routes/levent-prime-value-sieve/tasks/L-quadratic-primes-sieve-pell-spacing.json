@@ -1,0 +1,18 @@
+{
+  "id": "L-quadratic-primes-sieve-pell-spacing",
+  "statement": "∀ (m a b u v : ℕ), (0 < m) → (0 < a) → (a < b) → (a^2 + 1 = m*u^2) → (b^2 + 1 = m*v^2) → 2*a < b",
+  "plain_statement": {
+    "zh": "新路线 · Levent GRH 与自然扩张 · QP-0082 · 为任意余因子的负 Pell 分支给出倍增间距",
+    "en": "New route · Levent GRH and natural extensions · QP-0082 · Prove dyadic spacing for the negative Pell equation with an arbitrary cofactor"
+  },
+  "brief": {
+    "zh": "写正解的商为 A+B√m，其中 A=muv−ab，B=bu−av。由范数一和商大于一得 A≥2、B≥1，再取有理坐标。旧题只处理 m=2。",
+    "en": "Write the quotient of the positive solutions as A+B√m with A=muv−ab and B=bu−av. Norm one and quotient greater than one give A≥2 and B≥1. Extract the rational coordinate. The earlier task covers m=2."
+  },
+  "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/QuadraticPrimes/MidPellSpacing.lean",
+  "program": "foundation",
+  "role": "lemma",
+  "parallel": true,
+  "depends_on": [],
+  "imports": []
+}

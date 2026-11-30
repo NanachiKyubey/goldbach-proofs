@@ -1,0 +1,20 @@
+{
+  "id": "L-twin-primes-euler-factor",
+  "file": "lean/Conjectures/TwinPrimes/EulerFactor.lean",
+  "module": "Conjectures.TwinPrimes.EulerFactor",
+  "statement": "∀ (p : ℕ) (u : ℝ), 2 < p → u ≠ (p:ℝ) → (1-u/((p:ℝ)-1))/(1-u/p) = 1-u/((p:ℝ)*((p:ℝ)-1)*(1-u/p))",
+  "plain_statement": {
+    "zh": "新路线 · 短长除数与奇偶 · TP-0031 · 拆开奇素数的修正 Euler 因子",
+    "en": "New route · Short and long divisors · TP-0031 · Factor the odd-prime Euler correction"
+  },
+  "brief": {
+    "zh": "通分后分子为 −u。代 u=1 得孪生素数的奇局部因子。",
+    "en": "Clear the denominators. Substituting u=1 gives the odd local twin factor."
+  },
+  "source": "https://arxiv.org/abs/2610.32672",
+  "program": "correlation",
+  "role": "lemma",
+  "parallel": true,
+  "depends_on": [],
+  "imports": []
+}

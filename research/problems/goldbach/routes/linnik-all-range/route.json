@@ -1,0 +1,14 @@
+{
+  "id": "linnik-all-range",
+  "title": {
+    "zh": "全范围显式 Linnik–Goldbach",
+    "en": "All-range explicit Linnik–Goldbach"
+  },
+  "description": {
+    "zh": "在 GRH 与已发表的 4·10¹⁸ 以内二元哥德巴赫验证下，证明每个偶数 N ≥ 28 都是两个素数加恰好 12 个二的正整数次幂之和。父题按 4·10¹⁸ 二进制桥梁与高区圆法输入拆分；高区再拆为初等的不可拆分元组上界与 GRH 下的加权表示数下界。解析部分复用 explicit-sieve-analytic-inputs 路线中的显式公式、零点计数与算术级数素数题。",
+    "en": "Under GRH and the published binary Goldbach verification up to 4·10¹⁸, show that every even N ≥ 28 is two primes plus exactly 12 positive powers of two. The target splits into a binary-expansion bridge below about 1.89·10²² and a high-range circle-method input; the high range splits further into an elementary unsplittable-tuple upper bound and a GRH lower bound for a weighted representation count. The analytic side reuses the explicit-formula, zero-counting and primes-in-progressions tasks of explicit-sieve-analytic-inputs."
+  },
+  "feeds": [
+    "minor-truncation"
+  ]
+}

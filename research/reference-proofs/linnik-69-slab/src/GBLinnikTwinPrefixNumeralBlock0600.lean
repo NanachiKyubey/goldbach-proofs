@@ -1,0 +1,7 @@
+import GBLinnikTwinPrefixNumeralBase
+namespace GBLinnikTwinPrefixNumeral
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+theorem blockN600 : segNumer 600 700 = 735160165260621740268669010298678502875381265906796917630675976583993902707639282734990625 := by decide +kernel
+theorem blockD600 : segDenom 600 700 = 735188703757093872565609464271720454119737890431641052795458313347210953097216000000000000 := by decide +kernel
+end GBLinnikTwinPrefixNumeral
