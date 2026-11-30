@@ -10,6 +10,92 @@ MAX_LIVE = 3
 CREDIT_POINTS = 1
 KINDS = ("prove", "cut", "refute")
 
+# Claim policy for frozen cut IDs reviewed on the Joshi abc desk on 2026-11-30.
+CUT_CLAIMS_CLOSED = frozenset({
+    "L-joshi-abc-cut-000deb7cb0761ceb9375482d",
+    "L-joshi-abc-cut-0119bae110d7953e0a45dd5d",
+    "L-joshi-abc-cut-0309ca5f8596af58aa5cdb06",
+    "L-joshi-abc-cut-054b06cc5fc92c4a444b27ae",
+    "L-joshi-abc-cut-0930aede3b89b03e617e23c0",
+    "L-joshi-abc-cut-0db92ec14225688a6e6fe976",
+    "L-joshi-abc-cut-1042cf0a17d3aa3c18a486b6",
+    "L-joshi-abc-cut-1391c322114c0bd1710d089c",
+    "L-joshi-abc-cut-13c35d0048d24f50068ba08d",
+    "L-joshi-abc-cut-1774e326716af39d3417e6d4",
+    "L-joshi-abc-cut-1a4c18dc22328887bc9c78bf",
+    "L-joshi-abc-cut-1d14596537e9f383969a3029",
+    "L-joshi-abc-cut-1f98015fddb575abc952c8d9",
+    "L-joshi-abc-cut-22aca58b4b8b6f8260a2f4ca",
+    "L-joshi-abc-cut-238fd016fcb38e3a6fd1c9d2",
+    "L-joshi-abc-cut-241780a29f83aaac4260f079",
+    "L-joshi-abc-cut-2bd856333e81c62de486ecbc",
+    "L-joshi-abc-cut-3020e22b6d90429dccad4031",
+    "L-joshi-abc-cut-30ca6e419a33731c37190cdc",
+    "L-joshi-abc-cut-330c171852d4fd872d856d81",
+    "L-joshi-abc-cut-340e6130845035bb6e46e7c8",
+    "L-joshi-abc-cut-3abfb54d1fb93f68beb5a9e9",
+    "L-joshi-abc-cut-3d8d3d4fe15a63af0c68879d",
+    "L-joshi-abc-cut-44efd205e8e8e9f4c4744bdb",
+    "L-joshi-abc-cut-49faa55bf80534a895fb994b",
+    "L-joshi-abc-cut-5085d0bdd92e092fc1b4ec87",
+    "L-joshi-abc-cut-5405e30311923b578b80ddd2",
+    "L-joshi-abc-cut-604568be0b93331b41141a24",
+    "L-joshi-abc-cut-6096fcb20714bbb41d968d21",
+    "L-joshi-abc-cut-6bedc25d7f46e072fa123415",
+    "L-joshi-abc-cut-6e800d9b739c38560307e490",
+    "L-joshi-abc-cut-6fe43c54f9d36ad674e6a517",
+    "L-joshi-abc-cut-769c835ba6fae4b61eef6424",
+    "L-joshi-abc-cut-771ba4f46a289f58e1830f29",
+    "L-joshi-abc-cut-7809182994e9993747444a37",
+    "L-joshi-abc-cut-7ccf0b0725b7e127ef34f6f1",
+    "L-joshi-abc-cut-7fb11455e7f7e6876da2d0b5",
+    "L-joshi-abc-cut-8276d91cf4975adb111708a7",
+    "L-joshi-abc-cut-875718dd8472cab4909da73e",
+    "L-joshi-abc-cut-8789e3aa32a1551f7735bb05",
+    "L-joshi-abc-cut-889c9f028f662981f9fb3e94",
+    "L-joshi-abc-cut-8a08f178596e1aa0b030d971",
+    "L-joshi-abc-cut-8fdefced32d9779a19668beb",
+    "L-joshi-abc-cut-925c3f99df009e7b9562a60e",
+    "L-joshi-abc-cut-9a656cc17c3a54eee1b61b34",
+    "L-joshi-abc-cut-9d07e82f5e239f6a53495893",
+    "L-joshi-abc-cut-9d5994a6bc69e66dd642f887",
+    "L-joshi-abc-cut-a143922cc39ea5a3e68f559d",
+    "L-joshi-abc-cut-a76d672be34e5a32d886cd7d",
+    "L-joshi-abc-cut-a957e558981f69e61a6181d7",
+    "L-joshi-abc-cut-aaaedde0f185e690627b803f",
+    "L-joshi-abc-cut-adee74b18f025ea394784643",
+    "L-joshi-abc-cut-af135e86506dd48c16a24539",
+    "L-joshi-abc-cut-b2bc176750c84efa9ff32d3c",
+    "L-joshi-abc-cut-bb2aa50f020089d27e7b4241",
+    "L-joshi-abc-cut-bb5cc6955719ced50a17b454",
+    "L-joshi-abc-cut-bcf388ee0c915ed05bfd66fb",
+    "L-joshi-abc-cut-be2be5589f66e55794ccf82e",
+    "L-joshi-abc-cut-beb7c34802c2546292b66485",
+    "L-joshi-abc-cut-c584c0ea2218871f68e6d898",
+    "L-joshi-abc-cut-c932dbb6abcfe12c2f1db8e6",
+    "L-joshi-abc-cut-c9781d1809f860fa769772cb",
+    "L-joshi-abc-cut-c9a2c8a43d1f184cb8c6b8db",
+    "L-joshi-abc-cut-d36b4834f1dc79f82e95eaed",
+    "L-joshi-abc-cut-d7a37e9f56bc73855d817322",
+    "L-joshi-abc-cut-da3d92c1ae14490e78fba400",
+    "L-joshi-abc-cut-db582fd89aac09fc03a0cc3e",
+    "L-joshi-abc-cut-deac2bcc2915eaef11b15360",
+    "L-joshi-abc-cut-e4833dd4f76f721db80c361a",
+    "L-joshi-abc-cut-e91f4e1792eeb07d827f4ddc",
+    "L-joshi-abc-cut-eab1196975131c28d44971b3",
+    "L-joshi-abc-cut-f049279414c9cb5bffb443a4",
+})
+CUT_CLAIMS_EXPLICIT = frozenset({
+    "L-joshi-abc-cut-1c13cb89bb71afebf7e2d448",
+    "L-joshi-abc-cut-1ee90a51fc18cb9f5c92b41a",
+    "L-joshi-abc-cut-53a9700fed425748e86d8e29",
+    "L-joshi-abc-cut-87890c34baaed310ce2ec1ae",
+    "L-joshi-abc-cut-a3cd0d3baca0a0da13b5369d",
+    "L-joshi-abc-cut-c2d73cbc39b95b209f6519d4",
+    "L-joshi-abc-cut-d0bff8fa2edbe45f9123e0ae",
+    "L-joshi-abc-cut-f8216742adb0811e8bde7419",
+})
+
 
 def cuts_enabled():
     """New cuts are frozen unless the desk process sets GOLDBACH_CUTS_ENABLED=1."""
@@ -94,6 +180,10 @@ def cut_descriptor(data):
     if (gap["id"] == "L-goldbach-cut-2227bc30cdcedfaeb5f95979"
             and gap.get("imports") == ["PEqualNP.Outside.L_goldbach_skirt_paired_annulus_kernel"]):
         gap["imports"] = ["Conjectures.Goldbach.SkirtPairedAnnulusKernel"]
+    if gap["id"] in CUT_CLAIMS_CLOSED:
+        gap["claims_closed"] = True
+    elif gap["id"] in CUT_CLAIMS_EXPLICIT:
+        gap["challenge_only"] = True
     return gap
 
 

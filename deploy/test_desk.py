@@ -12,7 +12,7 @@ from contextlib import closing, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from deploy import github_identity
+from deploy import github_identity, reductions
 from deploy.desk import Desk, NO_RESEARCH_DEADLINE, RECOVER_FAILURE_IP_LIMIT, _RECOVER_FAILURES, fleet_pass
 from tools import goldbach as cli
 
@@ -132,6 +132,74 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.request("authorize", self.authorization(), sign=True)[0], 200)
         self.record(102, gap["id"], "ACCEPTED")
         self.assertEqual(self.desk.progress(), (1, 1, 0))
+
+    def test_reviewed_joshi_abc_cut_claims(self):
+        closed = "L-joshi-abc-cut-8276d91cf4975adb111708a7"
+        challenge = "L-joshi-abc-cut-53a9700fed425748e86d8e29"
+        parent = GAPS[0] | {"challenge_only": True}
+        self.desk = Desk(self.db, [parent], SECRET, slug="joshi-abc")
+
+        def insert_cut(conn, gap_id, statement, position):
+            module = "Conjectures.Cuts.Task" + gap_id.removeprefix("L-joshi-abc-cut-")
+            gap = reductions.target({"id": gap_id, "statement": statement}, module)
+            stored = json.dumps(gap)
+            conn.execute("INSERT INTO cut_tasks VALUES (?, ?)", (gap_id, stored))
+            conn.execute("INSERT INTO cut_premises VALUES (1, ?, ?)", (position, gap_id))
+            conn.execute("INSERT INTO goldbach_task_openings VALUES (?, ?)", (gap_id, START))
+            return gap, stored
+
+        with self.desk.transaction(write=True) as conn:
+            conn.execute("INSERT INTO reductions VALUES (1, ?, ?, 'live', NULL)",
+                         (parent["id"], "Conjectures.Cuts.TestParent"))
+            frozen, stored = insert_cut(conn, closed, "∀ n : ℕ, n = n", 1)
+            insert_cut(conn, challenge, "True", 2)
+
+        old_claim = {"handle": "alice", "candidates": [closed]}
+        with patch.object(reductions, "CUT_CLAIMS_CLOSED", frozenset()):
+            code, receipt = self.request("claim", old_claim)
+        self.assertEqual(code, 201, receipt)
+        token = receipt["lease"]["token"]
+        self.assertEqual(self.request("claim", {"handle": "bob", "gap": closed}),
+                         (409, {"error": "claims_closed"}))
+        for selection in ({}, {"candidates": [closed]}, {"candidates": [challenge]}):
+            self.assertEqual(self.request("claim", {"handle": "bob", **selection}),
+                             (409, {"error": "no_available_gap"}))
+        code, explicit = self.request("claim", {"handle": "bob", "gap": challenge})
+        self.assertEqual(code, 201, explicit)
+        self.assertIs(explicit["gap"]["challenge_only"], True)
+
+        code, replay = self.request("claim", {**old_claim, "token": token})
+        self.assertEqual(code, 201, replay)
+        self.assertEqual(replay["lease"], receipt["lease"])
+        self.assertEqual(self.request("beat", {}, token=token)[0], 200)
+        self.assertEqual(self.submit(token)[0], 200)
+        auth = self.authorization(gap=closed, module=frozen["module"],
+                                  statement_sha256=reductions.digest(frozen["statement"]))
+        self.assertEqual(self.request("authorize", auth, sign=True), (200, {"authorized": True}))
+        self.assertEqual(self.desk.resolve_module(frozen["module"])["gap"],
+                         frozen | {"claims_closed": True, "parallel": True})
+
+        with self.desk.transaction(write=True) as conn:
+            detail = next(self.desk.research_gaps(conn, closed))
+            self.assertIs(detail["claims_closed"], True)
+            self.assertEqual(detail["cut_reason"], "claims_closed")
+            self.assertEqual(conn.execute("SELECT descriptor FROM cut_tasks WHERE id=?", (closed,)).fetchone()[0],
+                             stored)
+            children = [child for child, in conn.execute("SELECT child FROM cut_premises WHERE run=1 ORDER BY position")]
+            self.assertEqual(children, [closed, challenge])
+            statement = "∀ n : ℕ, n + 0 = n"
+            unreviewed = "L-joshi-abc-cut-" + reductions.digest("joshi-abc\n" + statement)[:24]
+            insert_cut(conn, unreviewed, statement, 3)
+
+        code, automatic = self.request("claim", {"handle": "carol"})
+        self.assertEqual(code, 201, automatic)
+        self.assertEqual(automatic["gap"]["id"], unreviewed)
+        code, shortlist = self.request("claim", {"handle": "dan", "candidates": [closed, challenge, unreviewed]},
+                                       ip="192.0.2.4")
+        self.assertEqual(code, 201, shortlist)
+        self.assertEqual(shortlist["gap"]["id"], unreviewed)
+        self.record(102, closed, "ACCEPTED")
+        self.assertEqual(self.desk.progress()[:2], (1, 4))
 
     def request(self, path, body, *, token=None, sign=False, now=START, ip="2001:db8::1"):
         content = json.dumps(body, separators=(",", ":")).encode()
