@@ -1,0 +1,951 @@
+--- PrimeNumberTheoremAnd/Wiener.lean	2026-11-28 23:48:04.397472491 -0500
++++ PrimeNumberTheoremAnd/Wiener.lean	2026-11-29 07:52:20.089916645 -0500
+@@ -1,4 +1,3 @@
+-import Architect
+ import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+ import Mathlib.Analysis.Normed.Group.Tannery
+ import Mathlib.Analysis.SumIntegralComparisons
+@@ -28,15 +27,6 @@
+ variable {n : ℕ} {A a b c d u x y t σ' : ℝ} {ψ Ψ : ℝ → ℂ} {F G : ℂ → ℂ} {f : ℕ → ℂ} {𝕜 : Type}
+   [RCLike 𝕜]
+ 
+-blueprint_comment /--
+-The Fourier transform of an absolutely integrable function $\psi: \R \to \C$ is defined by the
+-formula $$ \hat \psi(u) := \int_\R e(-tu) \psi(t)\ dt$$ where $e(\theta) := e^{2\pi i \theta}$.
+-
+-Let $f: \N \to \C$ be an arithmetic function such that $\sum_{n=1}^\infty \frac{|f(n)|}{n^\sigma} <
+-\infty$ for all $\sigma>1$.  Then the Dirichlet series
+-$$ F(s) := \sum_{n=1}^\infty \frac{f(n)}{n^s}$$
+-is absolutely convergent for $\sigma>1$.
+--/
+ 
+ noncomputable
+ def nterm (f : ℕ → ℂ) (σ' : ℝ) (n : ℕ) : ℝ := if n = 0 then 0 else ‖f n‖ / n ^ σ'
+@@ -107,25 +97,6 @@
+     _ = _ := by simp ; group
+ 
+ set_option backward.isDefEq.respectTransparency false in
+-@[blueprint "first-fourier"
+-  (title := "first-fourier")
+-  (statement := /--
+-  If $\psi: \R \to \C$ is integrable and $x > 0$, then for any $\sigma>1$
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n^\sigma} \hat \psi( \frac{1}{2\pi} \log \frac{n}{x} ) =
+-  \int_\R F(\sigma + it) \psi(t) x^{it}\ dt.$$
+-  -/)
+-  (proof := /--
+-    By the definition of the Fourier transform, the left-hand side expands as
+-  $$ \sum_{n=1}^\infty \int_\R \frac{f(n)}{n^\sigma} \psi(t) e( - \frac{1}{2\pi} t \log
+-  \frac{n}{x})\ dt$$
+-  while the right-hand side expands as
+-  $$ \int_\R \sum_{n=1}^\infty \frac{f(n)}{n^{\sigma+it}} \psi(t) x^{it}\ dt.$$
+-  Since
+-  $$\frac{f(n)}{n^\sigma} \psi(t) e( - \frac{1}{2\pi} t \log \frac{n}{x}) =
+-  \frac{f(n)}{n^{\sigma+it}} \psi(t) x^{it}$$
+-  the claim then follows from Fubini's theorem.
+-  -/)
+-  (latexEnv := "lemma")]
+ lemma first_fourier (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+     (hsupp : Integrable ψ) (hx : 0 < x) (hσ : 1 < σ') :
+     ∑' n : ℕ, term f σ' n * (𝓕 (ψ : ℝ → ℂ) (1 / (2 * π) * log (n / x))) =
+@@ -218,25 +189,6 @@
+     _ = _ := by rw [ofReal_cpow hx.le]; push_cast; ring
+ 
+ set_option backward.isDefEq.respectTransparency false in
+-@[blueprint "second-fourier"
+-  (title := "second-fourier")
+-  (statement := /--
+-  If $\psi: \R \to \C$ is absolutely integrable and $x > 0$, then for any $\sigma>1$
+-  $$ \int_{-\log x}^\infty e^{-u(\sigma-1)} \hat \psi(\frac{u}{2\pi})\ du =
+-  x^{\sigma - 1} \int_\R \frac{1}{\sigma+it-1} \psi(t) x^{it}\ dt.$$
+-  -/)
+-  (proof := /--
+-  The left-hand side expands as
+-  $$ \int_{-\log x}^\infty \int_\R e^{-u(\sigma-1)} \psi(t) e(-\frac{tu}{2\pi})\ dt\ du$$
+-  so by Fubini's theorem it suffices to verify the identity
+-  \begin{align*}
+-  \int_{-\log x}^\infty e^{-u(\sigma-1)} e(-\frac{tu}{2\pi})\ du
+-  &= \int_{-\log x}^\infty e^{(it - \sigma + 1)u}\ du \\
+-  &= \frac{1}{it - \sigma + 1} e^{(it - \sigma + 1)u}\ \Big|_{-\log x}^\infty \\
+-  &= x^{\sigma - 1} \frac{1}{\sigma+it-1} x^{it}
+-  \end{align*}
+-  -/)
+-  (latexEnv := "lemma")]
+ lemma second_fourier (hcont : Measurable ψ) (hsupp : Integrable ψ)
+     {x σ' : ℝ} (hx : 0 < x) (hσ : 1 < σ') :
+     ∫ u in Ici (-log x), Real.exp (-u * (σ' - 1)) * 𝓕 (ψ : ℝ → ℂ) (u / (2 * π)) =
+@@ -285,106 +237,12 @@
+     integral_Ioi_of_hasDerivAt_of_tendsto' hderiv (second_fourier_integrable_aux2 hσ) hf]
+   simpa [f, f'] using second_fourier_aux hx
+ 
+-blueprint_comment /--
+-Now let $A \in \C$, and suppose that there is a continuous function $G(s)$ defined on
+-$\mathrm{Re} s \geq 1$ such that $G(s) = F(s) - \frac{A}{s-1}$ whenever $\mathrm{Re} s > 1$.
+-We also make the Chebyshev-type hypothesis
+-\begin{equation}\label{cheby}
+-\sum_{n \leq x} |f(n)| \ll x
+-\end{equation}
+-for all $x \geq 1$ (this hypothesis is not strictly necessary, but simplifies the arguments and
+-can be obtained fairly easily in applications).
+--/
+ 
+ lemma one_add_sq_pos (u : ℝ) : 0 < 1 + u ^ 2 := zero_lt_one.trans_le (by simpa using sq_nonneg u)
+ 
+-@[blueprint "prelim-decay"
+-  (title := "Preliminary decay bound I")
+-  (statement := /--
+-  If $\psi:\R \to \C$ is absolutely integrable then $$ |\hat \psi(u)| \leq \| \psi \|_1 $$
+-  for all $u \in \R$. where $C$ is an absolute constant.
+-  -/)
+-  (proof := /-- Immediate from the triangle inequality. -/)
+-  (latexEnv := "lemma")
+-  (discussion := 561)]
+ theorem prelim_decay (ψ : ℝ → ℂ) (u : ℝ) : ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ ∫ t, ‖ψ t‖ :=
+   VectorFourier.norm_fourierIntegral_le_integral_norm ..
+ 
+-@[blueprint "prelim-decay-2"
+-  (title := "Preliminary decay bound II")
+-  (statement := /--
+-If $\psi:\R \to \C$ is absolutely integrable and of bounded variation, then
+-$$ |\hat \psi(u)| \leq \| \psi \|_{TV} / 2\pi |u| $$
+-for all non-zero $u \in \R$.
+-  -/)
+-  (proof := /-- By Lebesgue--Stiejtes integration by parts we have
+-$$ 2\pi i u \hat \psi(u) = \int _\R e(-tu) d\psi(t)$$
+-and the claim then follows from the triangle inequality. -/)
+-  (latexEnv := "lemma")
+-  (discussion := 562)]
+-theorem prelim_decay_2 (ψ : ℝ → ℂ) (hψ : Integrable ψ) (hvar : BoundedVariationOn ψ Set.univ)
+-    (u : ℝ) (hu : u ≠ 0) :
+-    ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ (eVariationOn ψ Set.univ).toReal / (2 * π * ‖u‖) := by sorry
+-
+-noncomputable def AbsolutelyContinuous (f : ℝ → ℂ) : Prop := (∀ᵐ x, DifferentiableAt ℝ f x) ∧
+-  ∀ a b : ℝ, f b - f a = ∫ t in a..b, deriv f t
+-
+-@[blueprint "prelim-decay-3"
+-  (title := "Preliminary decay bound III")
+-  (statement := /--
+-If $\psi:\R \to \C$ is absolutely integrable, absolutely continuous, and $\psi'$ is of bounded
+-variation, then
+-$$ |\hat \psi(u)| \leq \| \psi' \|_{TV} / (2\pi |u|)^2$$
+-for all non-zero $u \in \R$.
+-  -/)
+-  (proof := /-- Should follow from previous lemma. -/)
+-  (proofUses := ["prelim-decay-2"])
+-  (latexEnv := "lemma")
+-  (discussion := 563)]
+-theorem prelim_decay_3 (ψ : ℝ → ℂ) (hψ : Integrable ψ)
+-    (habscont : AbsolutelyContinuous ψ)
+-    (hvar : BoundedVariationOn (deriv ψ) Set.univ) (u : ℝ) (hu : u ≠ 0) :
+-    ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π * ‖u‖) ^ 2 := by sorry
+-
+-@[blueprint "decay-alt"
+-  (title := "Decay bound, alternate form")
+-  (statement := /--
+-If $\psi:\R \to \C$ is absolutely
+-integrable, absolutely continuous, and $\psi'$ is of bounded variation, then
+-$$ |\hat \psi(u)| \leq ( \|\psi\|_1 + \| \psi' \|_{TV} / (2\pi)^2) / (1+|u|^2)$$
+-for all $u \in \R$.  -/)
+-  (proof := /-- Should follow from previous lemmas. -/)
+-  (proofUses := ["prelim-decay", "prelim-decay-3", "decay"])
+-  (latexEnv := "lemma")
+-  (discussion := 564)]
+-theorem decay_alt (ψ : ℝ → ℂ) (hψ : Integrable ψ) (habscont : AbsolutelyContinuous ψ)
+-    (hvar : BoundedVariationOn (deriv ψ) Set.univ) (u : ℝ) :
+-    ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤
+-      ((∫ t, ‖ψ t‖) + (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π) ^ 2) /
+-        (1 + ‖u‖ ^ 2) := by
+-  rw [le_div_iff₀' <| one_add_sq_pos ‖u‖]
+-  by_cases hu : u = 0
+-  · subst hu
+-    simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero,
+-      one_mul]
+-    calc ‖𝓕 ψ 0‖ ≤ ∫ t, ‖ψ t‖ := prelim_decay ψ 0
+-      _ ≤ (∫ t, ‖ψ t‖) + (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π) ^ 2 := by
+-          have : 0 ≤ (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π) ^ 2 := by positivity
+-          linarith
+-  · have bound1 : ‖𝓕 ψ u‖ ≤ ∫ t, ‖ψ t‖ := prelim_decay ψ u
+-    have bound2 : ‖𝓕 ψ u‖ ≤ (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π * ‖u‖) ^ 2 :=
+-      prelim_decay_3 ψ hψ habscont hvar u hu
+-    have : (2 * π * ‖u‖) ^ 2 = (2 * π) ^ 2 * ‖u‖ ^ 2 := by ring
+-    calc (1 + ‖u‖ ^ 2) * ‖𝓕 ψ u‖
+-        = ‖𝓕 ψ u‖ * 1 + ‖𝓕 ψ u‖ * ‖u‖ ^ 2 := by ring
+-      _ ≤ (∫ t, ‖ψ t‖) * 1 +
+-            (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π * ‖u‖) ^ 2 * ‖u‖ ^ 2 := by
+-          gcongr
+-      _ = (∫ t, ‖ψ t‖) + (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π) ^ 2 := by
+-          rw [mul_one, this, div_mul_eq_div_div]
+-          congr 1
+-          rw [div_mul_eq_mul_div, div_eq_iff (pow_ne_zero 2 <| norm_ne_zero_iff.mpr hu)]
+-
+ lemma decay_bounds_key (f : W21) (u : ℝ) : ‖𝓕 (f : ℝ → ℂ) u‖ ≤ ‖f‖ * (1 + u ^ 2)⁻¹ := by
+   have l1 : 0 < 1 + u ^ 2 := one_add_sq_pos _
+   have l2 : 1 + u ^ 2 = ‖(1 : ℂ) + u ^ 2‖ := by
+@@ -420,23 +278,6 @@
+   change W21.norm _ * _ ≤ _
+   simp_rw [W21.norm, div_eq_mul_inv, add_mul, l0] ; gcongr
+ 
+-@[blueprint
+-  "decay"
+-  (title := "Decay bounds")
+-  (statement := /--
+-    If $\psi:\R \to \C$ is $C^2$ and obeys the bounds
+-    $$ |\psi(t)|, |\psi''(t)| \leq A / (1 + |t|^2)$$
+-    for all $t \in \R$, then
+-  $$ |\hat \psi(u)| \leq C A / (1+|u|^2)$$
+-  for all $u \in \R$, where $C$ is an absolute constant.
+-  -/)
+-  (proof := /--
+-   From two integration by parts we obtain the identity
+-  $$ (1+u^2) \hat \psi(u) = \int_{\bf R} (\psi(t) - \frac{u}{4\pi^2} \psi''(t)) e(-tu)\ dt.$$
+-  Now apply the triangle inequality and the identity $\int_{\bf R} \frac{dt}{1+t^2}\ dt = \pi$ to
+-  obtain the claim with $C = \pi + 1 / 4 \pi$.
+-  -/)
+-  (latexEnv := "lemma")]
+ lemma decay_bounds (ψ : CS 2 ℂ) (hA : ∀ t, ‖ψ t‖ ≤ A / (1 + t ^ 2))
+     (hA' : ∀ t, ‖deriv^[2] ψ t‖ ≤ A / (1 + t ^ 2)) :
+     ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ (π + 1 / (4 * π)) * A / (1 + u ^ 2) := by
+@@ -1109,25 +950,6 @@
+     · exact ((continuous_ofReal.tendsto _).add tendsto_const_nhds).mono_left nhdsWithin_le_nhds
+     · exact eventually_nhdsWithin_of_forall (fun x (hx : 1 < x) => by simp [hx.le])
+ 
+-@[blueprint
+-  "limiting"
+-  (title := "Limiting Fourier identity")
+-  (statement := /--
+-  If $\psi: \R \to \C$ is $C^2$ and compactly supported and $x \geq 1$, then
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n} \hat \psi( \frac{1}{2\pi} \log \frac{n}{x} )
+-    - A \int_{-\log x}^\infty \hat \psi(\frac{u}{2\pi})\ du
+-    = \int_\R G(1+it) \psi(t) x^{it}\ dt.$$
+-  -/)
+-  (proof := /--
+-  By Lemma \ref{first-fourier} and Lemma \ref{second-fourier}, we know that for any $\sigma>1$,
+-  we have
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n^\sigma} \hat \psi( \frac{1}{2\pi} \log \frac{n}{x} )
+-    - A x^{1-\sigma} \int_{-\log x}^\infty e^{-u(\sigma-1)} \hat \psi(\frac{u}{2\pi})\ du
+-    = \int_\R G(\sigma+it) \psi(t) x^{it}\ dt.$$
+-  Now take limits as $\sigma \to 1$ using dominated convergence together with \eqref{cheby}
+-  and Lemma \ref{decay} to obtain the result.
+-  -/)
+-  (latexEnv := "lemma")]
+ lemma limiting_fourier (hcheby : cheby f)
+     (hG : ContinuousOn G {s | 1 ≤ s.re})
+     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re})
+@@ -1167,20 +989,6 @@
+   refine (Real.zero_at_infty_fourier f).comp <| Tendsto.mono_right ?_ _root_.atBot_le_cocompact
+   exact (tendsto_neg_atBot_iff.mpr tendsto_log_atTop).atBot_mul_const (inv_pos.mpr two_pi_pos)
+ 
+-@[blueprint
+-  "limiting-cor"
+-  (title := "Corollary of limiting identity")
+-  (statement := /--
+-  With the hypotheses as above, we have
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n} \hat \psi( \frac{1}{2\pi} \log \frac{n}{x} )
+-    = A \int_{-\infty}^\infty \hat \psi(\frac{u}{2\pi})\ du + o(1)$$
+-  as $x \to \infty$.
+-  -/)
+-  (proof := /--
+-  Immediate from the Riemann-Lebesgue lemma, and also noting that
+-  $\int_{-\infty}^{-\log x} \hat \psi(\frac{u}{2\pi})\ du = o(1)$.
+-  -/)
+-  (latexEnv := "corollary")]
+ lemma limiting_cor (ψ : CS 2 ℂ) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ')) (hcheby : cheby f)
+     (hG : ContinuousOn G {s | 1 ≤ s.re})
+     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re}) :
+@@ -1195,19 +1003,6 @@
+ 
+ 
+ 
+-@[blueprint
+-  "smooth-ury"
+-  (title := "Smooth Urysohn lemma")
+-  (statement := /--
+-  If $I$ is a closed interval contained in an open interval $J$, then there exists a smooth
+-  function $\Psi: \R \to \R$ with $1_I \leq \Psi \leq 1_J$.
+-  -/)
+-  (proof := /--
+-  A standard analysis lemma, which can be proven by convolving $1_K$ with a smooth approximation
+-  to the identity for some interval $K$ between $I$ and $J$. Note that we have
+-  ``SmoothBumpFunction''s on smooth manifolds in Mathlib, so this shouldn't be too hard...
+-  -/)
+-  (latexEnv := "lemma")]
+ lemma smooth_urysohn (a b c d : ℝ) (h1 : a < b) (h3 : c < d) : ∃ Ψ : ℝ → ℝ,
+     (ContDiff ℝ ∞ Ψ) ∧ (HasCompactSupport Ψ) ∧
+       Set.indicator (Set.Icc b c) 1 ≤ Ψ ∧ Ψ ≤ Set.indicator (Set.Ioo a d) 1 := by
+@@ -1788,29 +1583,6 @@
+   have S_sub : S x (ψ - Ψ R) = S x ψ - S x (Ψ R) := by simp [S, S1_sub, S2_sub] ; ring
+   simpa [S_sub, Ψ] using norm_add_le _ _ |>.trans_lt (_root_.add_lt_add key3 key)
+ 
+-@[blueprint
+-  "schwarz-id"
+-  (title := "Limiting identity for Schwartz functions")
+-  (statement := /--
+-  The previous corollary also holds for functions $\psi$ that are assumed to be in the Schwartz
+-  class, as opposed to being $C^2$ and compactly supported.
+-  -/)
+-  (proof := /--
+-  For any $R>1$, one can use a smooth cutoff function (provided by Lemma \ref{smooth-ury} to write
+-  $\psi = \psi_{\leq R} + \psi_{>R}$, where $\psi_{\leq R}$ is $C^2$ (in fact smooth) and compactly
+-  supported (on $[-R,R]$), and $\psi_{>R}$ obeys bounds of the form
+-  $$ |\psi_{>R}(t)|, |\psi''_{>R}(t)| \ll R^{-1} / (1 + |t|^2) $$
+-  where the implied constants depend on $\psi$.  By Lemma \ref{decay} we then have
+-  $$ \hat \psi_{>R}(u) \ll R^{-1} / (1+|u|^2).$$
+-  Using this and \eqref{cheby} one can show that
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n} \hat \psi_{>R}( \frac{1}{2\pi} \log \frac{n}{x} ),
+-    A \int_{-\infty}^\infty \hat \psi_{>R} (\frac{u}{2\pi})\ du \ll R^{-1} $$
+-  (with implied constants also depending on $A$), while from Lemma \ref{limiting-cor} one has
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n} \hat \psi_{\leq R}( \frac{1}{2\pi} \log \frac{n}{x} )
+-    = A \int_{-\infty}^\infty \hat \psi_{\leq R} (\frac{u}{2\pi})\ du + o(1).$$
+-  Combining the two estimates and letting $R$ be large, we obtain the claim.
+-  -/)
+-  (latexEnv := "lemma")]
+ lemma limiting_cor_schwartz (ψ : 𝓢(ℝ, ℂ)) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+     (hcheby : cheby f) (hG : ContinuousOn G {s | 1 ≤ s.re})
+     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re}) :
+@@ -1825,22 +1597,6 @@
+ -- just the surjectivity is stated here, as this is all that is needed for the current
+ -- application, but perhaps one should state and prove bijectivity instead
+ 
+-@[blueprint
+-  "bij"
+-  (title := "Bijectivity of Fourier transform")
+-  (statement := /--
+-  The Fourier transform is a bijection on the Schwartz class. [Note: only surjectivity is
+-  actually used.]
+-  -/)
+-  (proof := /--
+-  This is a standard result in Fourier analysis.
+-  It can be proved here by appealing to Mellin inversion, Theorem \ref{MellinInversion}.
+-  In particular, given $f$ in the Schwartz class, let
+-  $F : \R_+ \to \C : x \mapsto f(\log x)$ be a function in the ``Mellin space''; then the
+-  Mellin transform of $F$ on the imaginary axis $s=it$ is the Fourier transform of $f$.
+-  The Mellin inversion theorem gives Fourier inversion.
+-  -/)
+-  (latexEnv := "lemma")]
+ lemma fourier_surjection_on_schwartz (f : 𝓢(ℝ, ℂ)) : ∃ g : 𝓢(ℝ, ℂ), 𝓕 g = f := by
+   refine ⟨𝓕⁻ f, ?_⟩
+   exact FourierTransform.fourier_fourierInv_eq f
+@@ -1945,24 +1701,6 @@
+ 
+ 
+ 
+-@[blueprint
+-  "WienerIkeharaSmooth"
+-  (title := "Smoothed Wiener-Ikehara")
+-  (statement := /--
+-    If $\Psi: (0,\infty) \to \C$ is smooth and compactly supported away from the origin, then,
+-  $$ \sum_{n=1}^\infty f(n) \Psi( \frac{n}{x} ) = A x \int_0^\infty \Psi(y)\ dy + o(x)$$
+-  as $x \to \infty$.
+-  -/)
+-  (proof := /--
+-  By Lemma \ref{bij}, we can write
+-  $$ y \Psi(y) = \hat \psi( \frac{1}{2\pi} \log y )$$
+-  for all $y>0$ and some Schwartz function $\psi$.  Making this substitution, the claim is then
+-  equivalent after standard manipulations to
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n} \hat \psi( \frac{1}{2\pi} \log \frac{n}{x} )
+-    = A \int_{-\infty}^\infty \hat \psi(\frac{u}{2\pi})\ du + o(1)$$
+-  and the claim follows from Lemma \ref{schwarz-id}.
+-  -/)
+-  (latexEnv := "corollary")]
+ lemma wiener_ikehara_smooth (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ')) (hcheby : cheby f)
+     (hG : ContinuousOn G {s | 1 ≤ s.re})
+     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re})
+@@ -2222,19 +1960,7 @@
+     simpa [setIntegral_pos_iff_support_of_nonneg_ae r1 r2] using! zero_lt_one.trans_le r5
+   have := div_nonneg l3 l4.le ; field_simp at this ; exact this
+ 
+-blueprint_comment /--
+-Now we add the hypothesis that $f(n) \geq 0$ for all $n$.
+-
+--/
+ 
+-@[blueprint
+-  (title := "Wiener-Ikehara in an interval")
+-  (statement := /--
+-  For any closed interval $I \subset (0,+\infty)$, we have
+-  $$ \sum_{n=1}^\infty f(n) 1_I( \frac{n}{x} ) = A x |I|  + o(x).$$
+-  -/)
+-  (proof := /-- Use Lemma \ref{smooth-ury} to bound $1_I$ above and below by smooth compactly supported functions whose integral is close to the measure of $|I|$, and use the non-negativity of $f$. -/)
+-  (latexEnv := "proposition")]
+ lemma WienerIkeharaInterval {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+     (hcheby : cheby f) (hG : ContinuousOn G {s | 1 ≤ s.re})
+     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re}) (ha : 0 < a) (hb : a ≤ b) :
+@@ -2393,15 +2119,6 @@
+     apply div_le_div_of_nonneg_right r1 (by positivity)
+   simpa [← S_sub_S h2.2] using! l2.trans_lt h1
+ 
+-@[blueprint "WienerIkehara"
+-  (title := "Wiener-Ikehara Theorem (1)")
+-  (statement := /--
+-    We have
+-  $$ \sum_{n\leq x} f(n) = A x + o(x).$$
+-  -/)
+-  (proof := /-- Apply the preceding proposition with $I = [\varepsilon,1]$ and then send
+-  $\varepsilon$ to zero (using \eqref{cheby} to control the error). -/)
+-  (latexEnv := "corollary")]
+ theorem WienerIkeharaTheorem' {f : ℕ → ℝ} (hpos : 0 ≤ f)
+     (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+     (hcheby : cheby f) (hG : ContinuousOn G {s | 1 ≤ s.re})
+@@ -2430,22 +2147,11 @@
+   gcongr
+   linarith
+ 
+-blueprint_comment /--
+-\section{Weak PNT}
+-
+--/
+ 
+ -- Proof extracted from the `EulerProducts` project so we can adapt it to the
+ -- version of the Wiener-Ikehara theorem proved above (with the `cheby`
+ -- hypothesis)
+ 
+-@[blueprint
+-  (title := "WeakPNT")
+-  (statement := /--
+-    We have
+-  $$ \sum_{n \leq x} \Lambda(n) = x + o(x).$$
+-  -/)
+-  (proof := /-- Already done by Stoll, assuming Wiener-Ikehara. -/)]
+ theorem WeakPNT : Tendsto (fun N ↦ cumsum Λ N / N) atTop (𝓝 1) := by
+   let F := vonMangoldt.LFunctionResidueClassAux (q := 1) 1
+   have hnv := riemannZeta_ne_zero_of_one_le_re
+@@ -2993,22 +2699,7 @@
+ 
+ 
+ 
+-blueprint_comment /--
+-\section{Removing the Chebyshev hypothesis}
+-
+-In this section we do *not* assume the bound \eqref{cheby}, but instead derive it from the other hypotheses.
+-
+--/
+ 
+-@[blueprint "limiting-fourier-variant"
+-  (title := "limiting-fourier-variant")
+-  (statement := /--
+-    If $\psi: \R \to \C$ is $C^2$ and compactly supported with $f$ and $\hat \psi$ non-negative, and $0 < x$, then
+-  $$ \sum_{n=1}^\infty \frac{f(n)}{n} \hat \psi( \frac{1}{2\pi} \log \frac{n}{x} ) - A \int_{-\log x}^\infty \hat \psi(\frac{u}{2\pi})\ du =  \int_\R G(1+it) \psi(t) x^{it}\ dt.$$
+-  -/)
+-  (proof := /-- Repeat the proof of Lemma \ref{limiting-fourier-variant}, but use monotone convergence instead of dominated convergence.  (The proof should be simpler, as one no longer needs to establish domination for the sum.) -/)
+-  (proofUses := ["decay", "second-fourier", "first-fourier"])
+-  (latexEnv := "lemma")]
+ lemma limiting_fourier_variant
+     (hpos : 0 ≤ f)
+     (hG : ContinuousOn G {s | 1 ≤ s.re})
+@@ -3390,16 +3081,6 @@
+ 
+ 
+ 
+-@[blueprint "crude-upper-bound"
+-  (title := "crude-upper-bound")
+-  (statement := /--
+-    If $\psi: \R \to \C$ is $C^2$ and compactly supported with $f$ and $\hat \psi$ non-negative, then there exists a constant $B$ such that
+-  $$ |\sum_{n=1}^\infty \frac{f(n)}{n} \hat \psi( \frac{1}{2\pi} \log \frac{n}{x} )| \leq B$$
+-  for all $x > 0$.
+-  -/)
+-  (proof := /-- This readily follows from the previous lemma and the triangle inequality. -/)
+-  (proofUses := ["limiting-fourier-variant"])
+-  (latexEnv := "corollary")]
+ lemma crude_upper_bound
+     (hpos : 0 ≤ f)
+     (hG : ContinuousOn G {s | 1 ≤ s.re})
+@@ -3874,20 +3555,6 @@
+         nlinarith [hε, hε1, hx]
+     _ ≤ C * n := by simp only [x]; ring_nf; linarith [hC]
+ 
+-@[blueprint "auto-cheby"
+-  (title := "auto-cheby")
+-  (statement := /-- One has $$ \sum_{n \leq x} f(n) = O(x)$$ for all $x \geq 1$. -/)
+-  (proof := /--
+-  By applying Corollary \ref{crude-upper-bound} for a specific compactly supported function $\psi$,
+-  one can obtain a bound of the form $\sum_{(1-\varepsilon)x < n \leq x} f(n) = O(x)$ for all $x$
+-  and some absolute constant $\varepsilon$ (which can be made explicit).
+-
+-  If $C$ is a sufficiently large constant, the claim $|\sum_{n \leq x} f(n)| \leq Cx$ can now be
+-  proven by strong induction on $x$, as the claim for $(1-\varepsilon)x$ implies the claim for $x$
+-  by the triangle inequality (and the claim is trivial for $x < 1$).
+-  -/)
+-  (proofUses := ["crude-upper-bound", "WienerIkehara"])
+-  (latexEnv := "corollary")]
+ lemma auto_cheby (hpos : 0 ≤ f) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+     (hG : ContinuousOn G {s | 1 ≤ s.re})
+     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re}) : cheby f := by
+@@ -3896,11 +3563,6 @@
+   exact auto_cheby_bootstrap_induction hpos <| auto_cheby_short_interval_bound hpos hf hG hG' B ψ_fun
+     hψSmooth hψCompact hψpos hψ0 fun x hx ↦ hB x (by linarith)
+ 
+-@[blueprint "WienerIkehara2"
+-  (title := "Wiener-Ikehara Theorem (2)")
+-  (statement := /-- We have $$ \sum_{n\leq x} f(n) = A x + o(x).$$ -/)
+-  (proof := /-- Use Corollary \ref{auto-cheby} to remove the Chebyshev hypothesis in Theorem \ref{WienerIkehara}. -/)
+-  (latexEnv := "theorem")]
+ theorem WienerIkeharaTheorem'' (hpos : 0 ≤ f) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+     (hG : ContinuousOn G {s | 1 ≤ s.re})
+     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re}) :
+@@ -3909,27 +3571,7 @@
+ 
+ end auto_cheby
+ 
+-blueprint_comment /--
+-\section{The prime number theorem in arithmetic progressions}
+--/
+-
+-@[blueprint "WeakPNT-character"
+-  (title := "WeakPNT-character")
+-  (statement := /--
+-    If $q ≥ 1$ and $a$ is coprime to $q$, and $\mathrm{Re} s > 1$, we have
+-  $$
+-  \sum_{n: n = a\ (q)} \frac{\Lambda(n)}{n^s} = - \frac{1}{\varphi(q)} \sum_{\chi\ (q)}
+-  \overline{\chi(a)} \frac{L'(s,\chi)}{L(s,\chi)}.$$
+-  -/)
+-  (proof := /--
+-    From the Fourier inversion formula on the multiplicative group $(\Z/q\Z)^\times$, we have
+-  $$ 1_{n=a\ (q)} = \frac{\varphi(q)}{q} \sum_{\chi\ (q)} \overline{\chi(a)} \chi(n).$$
+-  On the other hand, from standard facts about L-series we have for each character $\chi$ that
+-  $$
+-  \sum_{n} \frac{\Lambda(n) \chi(n)}{n^s} = - \frac{L'(s,\chi)}{L(s,\chi)}.$$
+-  Combining these two facts, we obtain the claim.
+-  -/)
+-  (latexEnv := "lemma")]
++
+ theorem WeakPNT_character
+     {q a : ℕ} (hq : q ≥ 1) (ha : Nat.Coprime a q) (ha' : a < q) {s : ℂ} (hs : 1 < s.re) :
+     LSeries (fun n ↦ if n % q = a then Λ n else 0) s =
+@@ -3952,30 +3594,6 @@
+       ← ZMod.coe_unitOfCoprime a ha, ZMod.inv_coe_unit, map_units_inv]
+ 
+ 
+-@[blueprint "WeakPNT-AP-prelim"
+-  (title := "WeakPNT-AP-prelim")
+-  (statement := /--
+-  If $q ≥ 1$ and $a$ is coprime to $q$, the Dirichlet series
+-  $\sum_{n \leq x: n = a\ (q)} \frac{\Lambda(n)}{n^s}$ converges for $\mathrm{Re}(s) > 1$ to
+-  $\frac{1}{\varphi(q)} \frac{1}{s-1} + G(s)$ where $G$ has a continuous extension to
+-  $\mathrm{Re}(s)=1$.
+-  -/)
+-  (proof := /--
+-  We expand out the left-hand side using Lemma \ref{WeakPNT-character}.  The contribution of the
+-  non-principal characters $\chi$ extend continuously to $\mathrm{Re}(s) = 1$ thanks to the
+-  non-vanishing of $L(s,\chi)$ on this line (which should follow from another component of
+-  this project), so it suffices to show that for the principal character $\chi_0$, that
+-  $$ -\frac{L'(s,\chi_0)}{L(s,\chi_0)} - \frac{1}{s-1}$$
+-  also extends continuously here.  But we already know that
+-  $$ -\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1}$$
+-  extends, and from Euler product machinery one has the identity
+-  $$ \frac{L'(s,\chi_0)}{L(s,\chi_0)}
+-  = \frac{\zeta'(s)}{\zeta(s)} + \sum_{p|q} \frac{\log p}{p^s-1}.$$
+-  Since there are only finitely many primes dividing $q$, and each summand $\frac{\log p}{p^s-1}$
+-  extends continuously, the claim follows.
+-  -/)
+-  (proofUses := ["ChebyshevPsi", "WeakPNT-character"])
+-  (latexEnv := "proposition")]
+ theorem WeakPNT_AP_prelim {q : ℕ} {a : ℕ} (hq : q ≥ 1) (ha : Nat.Coprime a q) (ha' : a < q) :
+     ∃ G: ℂ → ℂ, (ContinuousOn G {s | 1 ≤ s.re}) ∧
+     (Set.EqOn G (fun s ↦ LSeries (fun n ↦ if n % q = a then Λ n else 0) s - 1 /
+@@ -4013,15 +3631,6 @@
+     (rpow_nonneg (by positivity) _)) (fun n ↦ hC _ (by omega)) (Summable.mul_left _ <| by
+       simpa using summable_nat_add_iff 2 |>.2 <| summable_nat_rpow.2 <| by linarith)
+ 
+-@[blueprint "WeakPNT-AP"
+-  (title := "WeakPNT-AP")
+-  (statement := /--
+-  If $q ≥ 1$ and $a$ is coprime to $q$, we have
+-  $$ \sum_{n \leq x: n = a\ (q)} \Lambda(n) = \frac{x}{\varphi(q)} + o(x).$$
+-  -/)
+-  (proof := /-- Apply Theorem \ref{WienerIkehara} (or Theorem \ref{WienerIkehara2} to avoid
+-  checking the Chebyshev condition) using Proposition \ref{WeakPNT-AP-prelim}.-/)
+-  (proofUses := ["WienerIkehara", "WeakPNT-AP-prelim"])]
+ theorem WeakPNT_AP {q : ℕ} {a : ℕ} (hq : q ≥ 1) (ha : a.Coprime q) (ha' : a < q) :
+     Tendsto (fun N ↦ cumsum (fun n ↦ if n % q = a then Λ n else 0) N / N) atTop (𝓝 (1 / q.totient)) := by
+   have h_summable : ∀ s : ℝ, 1 < s → Summable (fun n ↦ (if n % q = a then Λ n else 0) / n ^ s) := by
+@@ -4051,335 +3660,31 @@
+     · norm_num [div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm]
+ 
+ 
+-blueprint_comment /--
+-\section{The Chebotarev density theorem: the case of cyclotomic extensions}
+ 
+-Throughout this section, $K$ is a number field, $m \geq 1$ is a fixed integer,
+-$L = K(\mu_m)$, and $G = \mathrm{Gal}(L/K)$.  (In particular $G$ is abelian, and for
+-$K=\mathbb{Q}$ one recovers $G \cong (\mathbb{Z}/m\mathbb{Z})^\times$.)
+-Write $\zeta_K$ and $\zeta_L$ for the Dedekind zeta functions of $K$ and $L$, and for
+-an abelian character $\chi : G \to \mathbb{C}^\times$ write $L(\chi,s)$ for the associated
+-Artin $L$-function (equivalently, the Hecke $L$-function of the ideal character attached to
+-$\chi$; cf.\ Notation~7.1.17 and Proposition~7.1.18 of
+-\url{https://www.math.ucla.edu/~sharifi/algnum.pdf}).
+-
+-The goal of this section is to prove the Chebotarev density theorem in the cyclotomic case
+-(Proposition~\ref{Chebotarev-cyclotomic-density} below), following the classical argument via
+-Artin $L$-functions as in Sharifi, Propositions~7.1.16--7.1.19 and Proposition~7.2.1.  The
+-abelian and general cases are then reduced to this one in the subsequent sections.
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Artin $L$-function as Euler product]\label{Artin-L-euler}
+-Let $\chi : G \to \mathbb{C}^\times$ be an abelian character.  For $\Re(s) > 1$ one has
+-\[
+-L(\chi,s) \;=\; \prod_{\mathfrak{p}} \bigl(1 - \chi(\mathfrak{p})\, N\mathfrak{p}^{-s}\bigr)^{-1}
+-\;=\; \sum_{\mathfrak{a} \subseteq \mathcal{O}_K} \chi(\mathfrak{a})\, N\mathfrak{a}^{-s},
+-\]
+-where the product runs over nonzero prime ideals of $\mathcal{O}_K$, with the convention
+-$\chi(\mathfrak{p}) = 0$ if $\mathfrak{p}$ ramifies in the fixed field of $\ker\chi$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}
+-This is the specialisation of the Artin Euler product (Definition~7.1.15 of Sharifi) to
+-abelian characters; see Proposition~7.1.18 of
+-\url{https://www.math.ucla.edu/~sharifi/algnum.pdf}.  Absolute convergence for $\Re(s)>1$
+-follows from comparison with $\zeta_K(s)$.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Dedekind-factor]\label{Dedekind-factor}
+-For $\Re(s) > 1$ one has
+-\[
+-\zeta_L(s) \;=\; \prod_{\chi : G \to \mathbb{C}^\times} L(\chi,s),
+-\]
+-where the product runs over all (necessarily one-dimensional) irreducible characters of $G$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}\uses{Artin-L-euler}
+-In general, for a Galois extension $L/K$ and characters $\chi$ of irreducible representations of
+-$\mathrm{Gal}(L/K)$, Proposition~7.1.16 of
+-\url{https://www.math.ucla.edu/~sharifi/algnum.pdf} gives
+-$\zeta_L(s) = \prod_\chi L(\chi,s)^{\chi(1)}$ for $\Re(s)>1$.  In the present abelian
+-(cyclotomic) setting every irreducible character is one-dimensional, so $\chi(1)=1$ and the
+-exponents disappear.  Alternatively, comparing Euler factors at an unramified prime
+-$\mathfrak{p}$: the primes of $L$ above $\mathfrak{p}$ contribute the factor
+-$(1 - N\mathfrak{p}^{-fs})^{-g}$ to $\zeta_L$, while the Artin factors multiply to the same
+-quantity by the usual identity $\prod_\chi (1 - \chi(\varphi_{\mathfrak{p}}) X) = 1 - X^f$
+-(with $X = N\mathfrak{p}^{-s}$ and $f$ the residue degree).
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Simple pole]\label{Dedekind-pole}
+-The Dedekind zeta function $\zeta_L$ admits a meromorphic continuation to a neighbourhood of
+-the line $\Re(s)=1$ with a single simple pole at $s=1$ (and is otherwise holomorphic and
+-nonvanishing on that line after removing the pole).  In particular
+-$\log \zeta_L(s) \sim \log(s-1)^{-1}$ as $s \to 1^+$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}
+-This is the standard analytic continuation of Dedekind zeta (Theorem~7.1.12 of
+-\url{https://www.math.ucla.edu/~sharifi/algnum.pdf}): absolute convergence of the ideal
+-Dirichlet series and Euler product for $\Re(s)>1$, meromorphic continuation across
+-$\Re(s)>1-[L:\mathbb{Q}]^{-1}$, and a simple pole at $s=1$.  The logarithmic asymptotic is
+-immediate from the simple pole.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Continuation of nontrivial Artin $L$-functions]\label{Artin-L-continuation}
+-Let $\chi : G \to \mathbb{C}^\times$ be a nontrivial character.  Then $L(\chi,s)$ extends to an
+-analytic function on the half-plane $\Re(s) > 1 - [K:\mathbb{Q}]^{-1}$, and in particular is
+-holomorphic at $s=1$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}
+-Following Proposition~7.1.19 of \url{https://www.math.ucla.edu/~sharifi/algnum.pdf}: let $n$
+-be the order of $\chi$.  Geometry of numbers supplies the estimate that, for each $n$th root of
+-unity $\zeta$, the number of ideals $\mathfrak{a}$ with $N\mathfrak{a} \leq N$ and
+-$\chi(\mathfrak{a})=\zeta$ is $CN + O\bigl(N^{1-[K:\mathbb{Q}]^{-1}}\bigr)$ with $C$ independent of
+-$\zeta$.  Summing against $\zeta$ cancels the main terms, so
+-$\sum_{N\mathfrak{a}\leq N} \chi(\mathfrak{a}) = O\bigl(N^{1-[K:\mathbb{Q}]^{-1}}\bigr)$.
+-Lemma~7.1.5 of Sharifi then yields absolute uniform convergence of
+-$\sum_{\mathfrak{a}} \chi(\mathfrak{a})\, N\mathfrak{a}^{-s}$ on compact subsets of
+-$\Re(s) > 1 - [K:\mathbb{Q}]^{-1}$.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Dedekind-nonvanishing]\label{Dedekind-nonvanishing}
+-For any nontrivial character $\chi$ of $G = \mathrm{Gal}(L/K)$, one has $L(\chi,1) \neq 0$.
+-Moreover $L(\chi,s)$ does not vanish for $\Re(s)=1$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}\uses{Dedekind-factor, Dedekind-pole, Artin-L-continuation}
+-For the value at $s=1$: write $\log\zeta_L(t) = \sum_\chi \log L(\chi,t)$ for real $t>1$.
+-As $t\to 1^+$, the left side is $\sim \log(t-1)^{-1}$ by Lemma~\ref{Dedekind-pole}.  If some
+-nontrivial $L(\chi,\cdot)$ had a zero of order $m_\chi \geq 1$ at $s=1$, the right side would
+-behave like $\bigl(1 - \sum_\chi m_\chi\bigr)\log(t-1)^{-1}$ up to a bounded error
+-(the trivial character contributes the pole of $\zeta_K$, absorbed into the factorisation),
+-forcing $1-\sum m_\chi \leq 0$, a contradiction.  Hence $L(\chi,1)\neq 0$ for all nontrivial
+-$\chi$ (Sharifi, Proposition~7.1.19).
+-
+-For the rest of the line $\Re(s)=1$, $s\neq 1$: adapt the classical nonvanishing argument for
+-Dirichlet $L$-functions (comparison of $\zeta_L(s)$, $\zeta_L(s)^3\,|L(\chi,s)|^4$, or the
+-$3+4\operatorname{Re}$ inequality) using the Euler product of Lemma~\ref{Artin-L-euler} and the
+-absence of poles of nontrivial $L(\chi,\cdot)$ on $\Re(s)=1$ from
+-Lemma~\ref{Artin-L-continuation}.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Orthogonality for Frobenius classes]\label{Chebotarev-orthogonality}
+-Fix $\sigma \in G$.  For every prime ideal $\mathfrak{p}$ of $\mathcal{O}_K$ unramified in $L$,
+-\[
+-\sum_{\chi : G \to \mathbb{C}^\times} \chi(\sigma)^{-1}\,\chi(\varphi_{\mathfrak{p}})
+-\;=\;
+-\begin{cases}
+-|G| & \text{if }\varphi_{\mathfrak{p}} = \sigma,\\
+-0 & \text{otherwise.}
+-\end{cases}
+-\]
+-Equivalently, if $\sigma(\zeta_m) = \zeta_m^a$ with $\gcd(a,m)=1$, the sum equals $|G|$
+-precisely when $N\mathfrak{p} \equiv a \pmod{m}$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}
+-Standard character orthogonality on the finite abelian group $G$.  The reformulation in terms
+-of $N\mathfrak{p} \bmod m$ uses that $\varphi_{\mathfrak{p}}(\zeta_m) = \zeta_m^{N\mathfrak{p}}$
+-for the cyclotomic character.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{proposition}[Cyclotomic Chebotarev density]\label{Chebotarev-cyclotomic-density}
+-For every $\sigma \in G$, the set of prime ideals $\mathfrak{p}$ of $K$ unramified in $L$ with
+-Frobenius $\varphi_{\mathfrak{p}} = \sigma$ has Dirichlet density $1/|G|$.
+-\end{proposition}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}\uses{Dedekind-factor, Dedekind-pole, Dedekind-nonvanishing, Artin-L-euler,
+-Chebotarev-orthogonality}
+-This is Proposition~7.2.1 of \url{https://www.math.ucla.edu/~sharifi/algnum.pdf}.  For
+-$\Re(s)>1$ one has $\log L(\chi,s) \sim \sum_{\mathfrak{p}} \chi(\mathfrak{p})\, N\mathfrak{p}^{-s}$.
+-Summing against $\chi(\sigma)^{-1}$ and applying Lemma~\ref{Chebotarev-orthogonality} yields
+-\[
+-\sum_{\chi} \chi(\sigma)^{-1} \log L(\chi,s)
+-\;\sim\;
+-|G| \sum_{\varphi_{\mathfrak{p}}=\sigma} N\mathfrak{p}^{-s}.
+-\]
+-On the other hand, by Lemmas~\ref{Dedekind-factor} and~\ref{Dedekind-nonvanishing} the left
+-side is $\sim \log\zeta_K(s) \sim \log(s-1)^{-1}$ as $s\to 1^+$ (only the trivial character
+-contributes a pole).  Comparing the two asymptotics gives the asserted Dirichlet density.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[PNT for one character]\label{Dedekind-PNT}
+-For any nontrivial character $\chi$ of $G$,
+-\[
+-\sum_{N\mathfrak{p} \leq x} \chi(\mathfrak{p})\, \log N\mathfrak{p} \;=\; o(x)
+-\qquad(x\to\infty).
+-\]
+-(Equivalently, writing $\Lambda_\chi$ for the von Mangoldt-type coefficients of $-\frac{L'}{L}(\chi,s)$,
+-one has $\sum_{n\leq x} \Lambda_\chi(n) = o(x)$.)
+-\end{lemma}
+-
+-\emph{Remark on prime powers.}
+-Expanding $-\frac{L'}{L}(\chi,s)$ as a Dirichlet series selects coefficients supported on
+-prime powers $\mathfrak{p}^j$ with weight $\chi(\varphi_{\mathfrak{p}})^j\log N\mathfrak{p}$.
+-Thus an \emph{exact} identity expressing $-\sum_\chi \chi(\sigma)^{-1}\frac{L'}{L}(\chi,s)$ as a
+-sum over primes with Frobenius $\sigma$ should use the condition $\varphi_{\mathfrak{p}}^j=\sigma$
+-rather than $\varphi_{\mathfrak{p}}=\sigma$.  For the density statement in
+-Proposition~\ref{Chebotarev-cyclotomic-density} this distinction is immaterial: the $j=1$ terms
+-agree with the Frobenius condition, while the $j\geq 2$ terms converge absolutely for
+-$\Re(s)>1/2$ and do not affect the residue at $s=1$.
+--/
+-
+-blueprint_comment /--
+-\begin{proof}\uses{Dedekind-nonvanishing, Artin-L-continuation}
+-By Lemmas~\ref{Artin-L-continuation} and~\ref{Dedekind-nonvanishing}, $L(\chi,s)$ is holomorphic
+-and nonvanishing on $\Re(s)\geq 1$, so $-\frac{L'}{L}(\chi,s)$ extends continuously to
+-$\Re(s)\geq 1$.  The claimed prime-sum estimate then follows by the same Wiener--Ikehara /
+-Ingham contour argument used for Dirichlet $L$-functions in the prime-number theorem in
+-arithmetic progressions (cf.\ the material already formalised for Dirichlet $L$-functions
+-earlier in this file).  Passing through $\Lambda_\chi$ (rather than the bare prime sum) makes
+-the $j\geq 2$ prime-power contributions explicit and shows they are $O(x^{1/2}\log x)$,
+-hence absorbable in the $o(x)$ error; cf.\ the remark after the statement.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\section{The Chebotarev density theorem: the case of abelian extensions}
+-
+-Now let $L/K$ be an arbitrary finite abelian extension with Galois group $G$, and fix
+-$\sigma \in G$.  The goal is to show that the primes of $K$ with Frobenius $\sigma$ still have
+-Dirichlet density $1/|G|$, by reducing to the cyclotomic case already treated.
+-(Cf.\ Theorem~7.2.2, Step~2, of \url{https://www.math.ucla.edu/~sharifi/algnum.pdf}; cyclic
+-extensions already suffice for the later reduction to the general case.)
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Cyclotomic crossing]\label{Chebotarev-abelian-crossing}
+-Choose an integer $m\geq 1$ not dividing the discriminant of $L/K$, large enough that
+-$H := \mathrm{Gal}(L(\mu_m)/L) \cong (\mathbb{Z}/m\mathbb{Z})^\times$ via the cyclotomic character
+-and $\mathrm{Gal}(L(\mu_m)/K) \cong G \times H$.  For $\sigma\in G$ and $\tau\in H$ write
+-$S_{\sigma,\tau}$ for the set of primes of $K$ unramified in $L(\mu_m)$ with Frobenius
+-$(\sigma,\tau)\in G\times H$, and $S_\sigma$ for the set of primes of $K$ unramified in $L$
+-with Frobenius $\sigma$ in $G$.  Then
+-\[
+-\delta_{\mathrm{inf}}(S_\sigma) \;=\; \sum_{\tau\in H} \delta_{\mathrm{inf}}(S_{\sigma,\tau}).
+-\]
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}
+-Every prime counted in $S_\sigma$ lifts to primes in the various $S_{\sigma,\tau}$ according to
+-the Frobenius in the cyclotomic layer; the identity of lower densities is the usual additivity
+-of Dirichlet densities over a finite partition (up to the finitely many ramified primes).
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Density after cyclotomic crossing]\label{Chebotarev-abelian-density}
+-In the notation of Lemma~\ref{Chebotarev-abelian-crossing}, if the order of $\tau\in H$ is
+-divisible by $|G|$, then $\langle(\sigma,\tau)\rangle \cap (G\times\{1\}) = \{1\}$, so
+-$L(\mu_m)$ is obtained by adjoining $\mu_m$ to the fixed field
+-$F := L(\mu_m)^{\langle(\sigma,\tau)\rangle}$.  Applying Proposition~\ref{Chebotarev-cyclotomic-density}
+-to the cyclotomic extension $F(\mu_m)/F$ and transporting densities as in the reduction step
+-of Theorem~7.2.2 yields $\delta(S_{\sigma,\tau}) = 1/(|G|\,|H|)$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}\uses{Chebotarev-cyclotomic-density, Chebotarev-abelian-crossing}
+-See Sharifi, Theorem~7.2.2, Step~2 (display after ``Now suppose that $|G|$ divides the order of
+-$\tau$'').
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{proposition}[Abelian Chebotarev]\label{Chebotarev-abelian}
+-Let $L/K$ be finite abelian with Galois group $G$.  For every $\sigma\in G$, the Dirichlet
+-density of primes of $K$ with Frobenius $\sigma$ exists and equals $1/|G|$.
+-\end{proposition}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}\uses{Chebotarev-abelian-crossing, Chebotarev-abelian-density,
+-Chebotarev-cyclotomic-density}
+-Let $H_n \subset H$ be the set of elements whose order is divisible by $n$.  Summing the
+-densities of Lemma~\ref{Chebotarev-abelian-density} over $\tau\in H_n$ gives
+-$\delta_{\mathrm{inf}}(S_\sigma) \geq |H_n|/(|G|\,|H|)$.  Choosing $m$ so that $|H_n|/|H|$ is
+-arbitrarily close to $1$ (possible since there are primes $m\equiv 1\pmod{n^j}$ by the
+-cyclotomic case already proved, and $|H_n|/|H|$ tends to $1$ as $j\to\infty$), one obtains
+-$\delta_{\mathrm{inf}}(S_\sigma) \geq 1/|G|$.  Summing over $\sigma\in G$ forces equality
+-throughout, so each density exists and equals $1/|G|$.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\section{The Chebotarev density theorem: the general case}
+-
+-Finally let $L/K$ be an arbitrary finite Galois extension with group $G$, and let $C\subset G$
+-be a conjugacy class.  The theorem reduces to the abelian (indeed cyclic) case already proved,
+-by passing to the fixed field of an element of $C$.
+--/
+-
+-blueprint_comment /--
+-\begin{lemma}[Reduction to a cyclic subextension]\label{Chebotarev-reduction}
+-Fix $\sigma\in C$ and let $E$ be the fixed field of $\langle\sigma\rangle$, so $L/E$ is cyclic of
+-degree $f = |\langle\sigma\rangle|$.  Write $S$ for the set of primes of $K$ unramified in $L$
+-whose Frobenius class equals $C$, and $T_\sigma$ for the set of primes $\mathfrak{P}$ of $E$
+-unramified in $L$ (and lying over $K$) with Frobenius equal to $\sigma$.  Then
+-\[
+-\delta(S) \;=\; \frac{f\,|C|}{|G|}\,\delta(T_\sigma),
+-\]
+-whenever either density exists.  In particular, the Chebotarev statement for $L/K$ and $C$
+-follows from the abelian statement for the cyclic extension $L/E$ and the element $\sigma$.
+-\end{lemma}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}
+-If $\mathfrak{P}\in T_\sigma$, then $\varphi_{\mathfrak{P}}=\sigma$ fixes $E$, so $\mathfrak{P}$ has
+-residue degree one over $K$.  There are exactly $|G|/f$ primes of $L$ over $\mathfrak{P}\cap K$,
+-and their Frobenii are equidistributed among the $|C|$ elements of the conjugacy class $C$;
+-exactly $|G|/(f\,|C|)$ of them have Frobenius $\sigma$.  Comparing the Dirichlet series
+-$\sum N\mathfrak{p}^{-s}$ over $S$ with $\sum N\mathfrak{P}^{-s}$ over $T_\sigma$ (and using
+-$\sum_{\mathfrak{p}} N\mathfrak{p}^{-s} \sim \sum_{\mathfrak{P}} N\mathfrak{P}^{-s}$) yields the
+-displayed identity.  See Sharifi, Theorem~7.2.2, Step~1.
+-\end{proof}
+--/
+-
+-blueprint_comment /--
+-\begin{theorem}[Chebotarev density theorem]\label{Chebotarev-general}
+-Let $L/K$ be a finite Galois extension of number fields with Galois group $G$, and let
+-$C\subset G$ be a conjugacy class.  The set of prime ideals $\mathfrak{p}$ of $K$ unramified in
+-$L$ whose Frobenius conjugacy class equals $C$ has Dirichlet density $|C|/|G|$.
+-\end{theorem}
+--/
+-
+-blueprint_comment /--
+-\begin{proof}\uses{Chebotarev-reduction, Chebotarev-abelian}
+-Combine Lemma~\ref{Chebotarev-reduction} with Proposition~\ref{Chebotarev-abelian} applied to
+-the cyclic extension $L/E$: the latter gives $\delta(T_\sigma) = 1/f$, whence
+-$\delta(S) = |C|/|G|$.
+-\end{proof}
+--/
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
+--- PrimeNumberTheoremAnd/SmoothExistence.lean	2026-11-28 23:48:04.397174027 -0500
++++ PrimeNumberTheoremAnd/SmoothExistence.lean	2026-11-29 07:52:20.111047681 -0500
+@@ -1,4 +1,3 @@
+-import Architect
+ import Batteries.Tactic.Lemma
+ import Mathlib.Geometry.Manifold.PartitionOfUnity
+ import Mathlib.Tactic.Bound
+@@ -43,21 +42,7 @@
+   · ext x
+     simp only [Function.mem_support, ne_eq, mem_Ioo, ← hΨ0, not_or, not_le]
+ 
+-blueprint_comment /--
+-Let $\nu$ be a bumpfunction.
+--/
+ 
+-@[blueprint
+-  (title := "SmoothExistence")
+-  (statement := /--
+-  There exists a smooth (once differentiable would be enough),
+-  nonnegative ``bumpfunction'' $\nu$,
+-  supported in $[1/2,2]$ with total mass one:
+-  $$
+-  \int_0^\infty \nu(x)\frac{dx}{x} = 1.
+-  $$
+-  -/)
+-  (proof := /-- Same idea as Urysohn-type argument. -/)]
+ lemma SmoothExistence :
+     ∃ (ν : ℝ → ℝ), (ContDiff ℝ ∞ ν) ∧ (∀ x, 0 ≤ ν x) ∧
+     ν.support ⊆ Icc (1 / 2) 2 ∧ ∫ x in Ici 0, ν x / x = 1 := by

@@ -1,0 +1,74 @@
+import Goldbach.DoubleSieve7Data150GeometryD6Part0335Input
+
+namespace Goldbach.DS7.Finite
+
+open DS6 DS6.Finite
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+
+theorem w150D6Packet0335_volumes01 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 0 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes02 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 3 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes03 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 6 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes04 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 9 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes05 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 12 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes06 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 15 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes07 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 18 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes08 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 21 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes09 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 24 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes10 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 27 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes11 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 30 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes12 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 33 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes13 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 36 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes14 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 39 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes15 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 42 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes16 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 45 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes17 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 48 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes18 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 51 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes19 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 54 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes20 : sliceAll (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 57 3 = true := by
+  decide +kernel
+
+theorem w150D6Packet0335_volumes_all : sliceLedger (List.finRange w150D6Packet0335Packet.masses.length) (w150D6Packet0335Packet.massTest witness150Geometry [1, 2, 3, 4, 5]) 0 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] = true := by
+  simp only [sliceLedger, Nat.reduceAdd, Bool.true_and, Bool.and_self, w150D6Packet0335_volumes01, w150D6Packet0335_volumes02, w150D6Packet0335_volumes03, w150D6Packet0335_volumes04, w150D6Packet0335_volumes05, w150D6Packet0335_volumes06, w150D6Packet0335_volumes07, w150D6Packet0335_volumes08, w150D6Packet0335_volumes09, w150D6Packet0335_volumes10, w150D6Packet0335_volumes11, w150D6Packet0335_volumes12, w150D6Packet0335_volumes13, w150D6Packet0335_volumes14, w150D6Packet0335_volumes15, w150D6Packet0335_volumes16, w150D6Packet0335_volumes17, w150D6Packet0335_volumes18, w150D6Packet0335_volumes19, w150D6Packet0335_volumes20] <;> decide
+
+
+end Goldbach.DS7.Finite

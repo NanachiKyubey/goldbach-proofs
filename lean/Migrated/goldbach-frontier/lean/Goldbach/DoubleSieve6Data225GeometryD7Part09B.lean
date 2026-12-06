@@ -1,0 +1,15 @@
+import Goldbach.DoubleSieve6Data225GeometryD7Part09BCuts
+import Goldbach.DoubleSieve6Data225GeometryD7Part09BVolumes
+
+namespace Goldbach.DS6.Finite
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 0
+
+def geometryD7Chunk042 : List (ChamberPacket 6) := [geometryD7Chunk042Packet]
+
+theorem geometryD7Chunk042_checked : geometryD7Chunk042.all (fun row => row.check compactGrid [1, 2, 3, 4, 5]) = true :=
+  Bool.and_eq_true_iff.mpr ⟨ChamberPacket.check_of_slices geometryD7Chunk042_misc
+    geometryD7Chunk042_vertices_all geometryD7Chunk042_planes_all geometryD7Chunk042_pairs_all geometryD7Chunk042_rows_all, rfl⟩
+
+end Goldbach.DS6.Finite

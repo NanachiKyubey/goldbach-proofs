@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this formalization or its certificates, please cite it as below."
+title: "goldbach-frontier: Lean 4 Formalization of Goldbach Exceptional-Set Bounds"
+type: software
+authors:
+  - family-names: "Droll"
+    given-names: "Andrew D."
+  - name: "Claude (Anthropic)"
+  - name: "Gemini (Google)"
+  - name: "GPT (OpenAI)"
+license: Apache-2.0
+version: "0.2.0"
+date-released: "2026-11-29"
+abstract: >-
+  Lean 4 formalization and exact rational certificates for power-saving upper
+  bounds on the Goldbach exceptional set, hereditary additive energy estimates,
+  and related additive prime-representation theorems.
+keywords:
+  - Goldbach conjecture
+  - exceptional set
+  - analytic number theory
+  - Lean 4
+  - formal verification
+doi: 10.5281/zenodo.24657046
+repository-code: "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier"

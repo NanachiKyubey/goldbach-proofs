@@ -1,0 +1,13 @@
+# Papers
+
+The papers in this directory are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The rest of the repository is under the Apache License 2.0.
+
+- **Every sufficiently large even integer is a sum of two primes and four powers of two.** [PDF](two-primes-and-four-powers-of-two.pdf), [LaTeX source](two-primes-and-four-powers-of-two.tex) (one self-contained file), DOI [10.5281/zenodo.24658988](https://doi.org/10.5281/zenodo.24658988). Version of 29 November 2026. The text was read twice by a referee from a different AI system than the one that wrote it, against the Lean statements; the corrections of both readings are applied.
+- **Goldbach's conjecture holds for all but O(X^0.129) even numbers up to X.** [PDF](goldbach-exceptional-set.pdf), [LaTeX source](goldbach-exceptional-set.tex) (one self-contained file), DOI [10.5281/zenodo.24664004](https://doi.org/10.5281/zenodo.24664004). The number of even integers up to X that are not a sum of two primes is O(X^θ) for every θ > 29/225; with the hereditary additive-energy inequality, the bound for even integers with few representations, and the exponent 19/150 from a bound for sums of Kloosterman sums. Version of 29 November 2026. Read twice by a referee from a different AI system than the one that wrote it, against the Lean statements; the corrections of both readings are applied.
+- **Detailed proofs** for that paper: [PDF](goldbach-exceptional-set-detailed-proofs.pdf), [LaTeX source](goldbach-exceptional-set-detailed-proofs.tex), 119 pages with every estimate written out. Its three parts were each read two or three times by a referee and the listed corrections applied; it has not had a final reading after the last round, so where it and the Lean development disagree, the Lean development is right.
+
+Each paper opens with a statement on the use of AI systems.
+
+[references.bib](references.bib) is the bibliography of both papers. Each entry was checked against Crossref (journal articles), zbMATH Open (older items) or the arXiv API (preprints).
+
+For the formal statements, with readings, see [../STATEMENTS.md](../STATEMENTS.md). The papers call the two level-3 bounds "announced". The README lists them as provisional: claimed, not proved. For their certificates and verification scripts, see [../certificates/README.md](../certificates/README.md) and [../scripts/README.md](../scripts/README.md). For the working notes behind their analytic part, see [../notes/level3/](../notes/level3/README.md). Those notes also record two places where the papers' description of the level-3 inputs differs from the notes: Lichtman's Proposition 5.2 versus his Theorem 1.8, and Weil's bound. The record of routes that did not work is in [../ledger/](../ledger/README.md).

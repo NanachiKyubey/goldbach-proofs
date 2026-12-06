@@ -1,0 +1,2440 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\PaperAuthors}{Andrew D. Droll}
+\newcommand{\PaperTitle}{Goldbach's conjecture holds for all but $O(X^{0.129})$ even numbers up to $X$}
+
+\date{29 November 2026. \href{https://doi.org/10.5281/zenodo.24664004}{doi:10.5281/zenodo.24664004}}
+
+\begin{document}
+\title{\PaperTitle}
+\author{\PaperAuthors}
+
+\begin{abstract}
+Let $E(X)$ count even $4 \le n \le X$ not the sum of two primes.
+We prove $E(X) \ll_\theta X^\theta$ for every $\theta > 29/225 = 0.12\overline{8}$.
+For fixed $k\ge1$ and $\varepsilon>0$ and all sufficiently large $X$, every subset $A$ of the exceptions in $[X,2X]$ has additive energy $E_k(A)\ge(\#A)^{2k}X^{-(29/225+\varepsilon)}$. For $\theta>83/641$, all but $O_\theta(X^\theta)$ even integers $n\in[X,2X]$ have at least $n/(768000\log^2 n)$ ordered prime pairs. An explicit modulated Kloosterman-sum hypothesis yields the exceptional-set exponent $19/150$ with an $\varepsilon$ loss. The formal deductions use Alp\"oge's theorem on Dirichlet $L$-function zeros~\cite{Alpoge2026,GRHLean2026} and are verified in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section*{Statement on the use of AI systems}
+
+This paper is joint work of Andrew D. Droll with three AI systems: Claude (Anthropic), Gemini (Google) and
+GPT (OpenAI). The versions used in the project were Claude Fable~5.2 and Claude Opus~5.5; Gemini~4 Carbon and
+Gemini~4 Neon; and GPT-6.2 Sol and GPT-6.2 Astra. Claude Sonnet~5.5 was used for auxiliary tasks.
+The mathematical arguments, the Lean formalization, the numerical certificates and the text were
+produced by these systems, working in parallel under his direction. He conceived and directed the project, set its
+goals and its standards of evidence, and decided what to pursue and what to publish.
+
+Two safeguards stand behind the results. Each theorem described here as formally verified has been checked by the
+Lean kernel; the repository \cite{GoldbachFrontier} contains the proofs and the instructions for repeating the check.
+A claim made by one system was relied on only after a system from another family had refereed it. Results that have
+not been formally verified are marked as such where they are stated.
+
+Andrew D. Droll takes responsibility for the contents of the paper. Repositories differ on whether AI systems may be
+named as authors; where they may not, he is the author of record, and this statement records what the systems did.
+
+\section{Introduction and statement of results}
+\label{sec:intro}
+
+Write $\#A$ for cardinality and $|E|$ for Lebesgue measure on $\mathbb{T} = \mathbb{R}/\mathbb{Z}$.
+For $X \ge 1$, define the exceptional set on $[4, X]$ and its dyadic counterpart on $[X, 2X]$ by
+\begin{align*}
+\mathcal{E}(X) &= \{n \in \mathbb{N} : 4 \le n \le X,\; 2 \mid n,\; n \neq p + q \text{ for all primes } p, q\}, \\
+\mathcal{E}_{\mathrm{dyad}}(X) &= \{n \in \mathbb{N} : X \le n \le 2X,\; 2 \mid n,\; n \neq p + q \text{ for all primes } p, q\},
+\end{align*}
+with $p = q$ and $p = 2$ permitted, and set
+\[
+E(X) = \#\mathcal{E}(X), \qquad E_{\mathrm{dyad}}(X) = \#\mathcal{E}_{\mathrm{dyad}}(X).
+\]
+These counts measure the failure set of binary Goldbach up to $X$ and on $[X, 2X]$.
+
+Unconditionally, van der Corput~\cite{vanderCorput1937}, Chudakov~\cite{Chudakov1937}, and Estermann~\cite{Estermann1938} proved $E(X) \ll_A X(\log X)^{-A}$.
+Montgomery--Vaughan~\cite{MontgomeryVaughan1975} gave $E(X)\ll X^{1-\delta}$. Later power bounds include $X^{0.914}$ by Li~\cite{Li2000}, $X^{0.72}$ by Pintz~\cite{Pintz2018}, and ineffective $O(X^{7/10})$ in Zhao's revised preprint~\cite{Zhao2025}.
+Using the then-conjectural Riemann hypothesis for Dirichlet $L$-functions, Hardy--Littlewood \cite{HardyLittlewood1924} obtained the exponent $1/2$ with an $\varepsilon$ loss; see~\cite{BhowmikGrimmelt2026} for Goldston's logarithmic refinement. At denominators $q\asymp\sqrt X$, the standard bound for the zero contribution is $O(X^{3/4+o(1)})$, which gives the exponent $1/2$ in the classical mean-square argument.
+
+In 2026, Pintz--Alth\"ofer~\cite{PintzAlthofer2026} obtained $X^{7/12+\varepsilon}$ assuming a common fixed zero-free half-plane $\operatorname{Re}s>\Theta_0$ with $\Theta_0<1$ for the nontrivial zeros of primitive Dirichlet $L$-functions. Under the stronger zero bound $\operatorname{Re}\rho\le\Theta$ with $\Theta\in[1/2,2/3]$, they obtained the exponent $g(\Theta)+\varepsilon$, where $g(\Theta)=\Theta(5-4\Theta)/(2(2-\Theta))$. Under the zero bound $\operatorname{Re}\rho\le\Theta$ for $1/2\le\Theta<11/12$, Li--Liu~\cite{LiLiu2026fourth} obtained $O_\Theta(X^{1/2}(\log X)^{100})$ for the exceptional sets for prime sums and prime differences. Twice squares and polynomial values were treated in~\cite{PerelliPintz2026squares,AlthoferChenPerelliPintz2026}.
+Alpha Squared Labs~\cite{AlphaSquaredLeanGoldbach2026} formalized the exponent $69/200$ with an $\varepsilon$ loss in Lean~4.35.0 using~\cite{GRHLean2026}. Their argument uses Farey arcs, Gallagher's lemma, lattice-rank estimates and Bessel's inequality. Their repository also gives results on few representations and reports a separate paper bound at exponent $343/1000$.
+
+We use Alp\"oge's theorem~\cite{Alpoge2026,GRHLean2026} (\texttt{LFunction\_eq\_zero\_re}), the Riemann hypothesis for Dirichlet $L$-functions: for $N \ge 1$, $\chi \bmod N$, and $0 < \operatorname{Re} s < 1$, $L(s, \chi) = 0$ implies $\operatorname{Re} s = 1/2$ (author note only; no full prose proof cited).
+Theorems~\ref{thm:main}--\ref{thm:few-pairs} carry no hypotheses, citing~\cite{Alpoge2026,GRHLean2026} at use.
+The statements and their formal deductions are verified in Lean~4 (\texttt{v4.33.1}) with Mathlib, the compact zero-line proof~\cite{GRHLean2026}, and~\cite{PrimeNumberTheoremAnd}; the public rebuild of 29~November~2026 compiled 6,675 default modules with zero failures or blocked modules and audited 117 declarations on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (Section~11 and~\cite{GoldbachFrontier}). The proof of Theorem~\ref{thm:kloosterman} takes~\eqref{eq:pkb} as input. The two bounds in Remark~\ref{rem:certificates} are certificate-based announcements.
+
+\subsection{Main results}
+\label{subsec:results}
+
+\begin{theorem}
+\label{thm:main}
+\leavevmode
+For every real number $\theta > 29/225$:
+\begin{enumerate}
+\item There exists a constant $C > 0$ such that for every integer $X \ge 1$,
+\[
+E(X) \le C X^\theta.
+\]
+\item There exists a constant $C > 0$ such that for every integer $X \ge 3$,
+\[
+E_{\mathrm{dyad}}(X) \le C X^\theta.
+\]
+\end{enumerate}
+\end{theorem}
+
+For finite $A \subset \mathbb{N}$ and $k \ge 1$, define the $k$-fold additive energy (between $(\#A)^k$ and $(\#A)^{2k}$) by
+\[
+E_k(A) = \#\Bigl\{\bigl((a_1, \dots, a_k), (b_1, \dots, b_k)\bigr) \in A^k \times A^k : \sum_{i=1}^{k} a_i = \sum_{i=1}^{k} b_i\Bigr\}.
+\]
+
+\begin{theorem}
+\label{thm:energy}
+For every integer $k \ge 1$ and every real number $\varepsilon > 0$, there exists an integer $X_0 \ge 1$ such that under the hypotheses:
+\begin{itemize}
+\item $X \ge X_0$ is an integer, and
+\item $A \subseteq \mathcal{E}_{\mathrm{dyad}}(X)$ is any subset,
+\end{itemize}
+one has
+\[
+E_k(A) \ge (\#A)^{2k} X^{-(29/225 + \varepsilon)}.
+\]
+With the same threshold $X_0$, for every integer $X \ge X_0$, every subset $A \subseteq \mathcal{E}_{\mathrm{dyad}}(X)$, and every real number $\kappa \ge 0$,
+\[
+E_k(A) \le \kappa (\#A)^k \implies (\#A)^k \le \kappa X^{29/225 + \varepsilon}.
+\]
+\end{theorem}
+
+For $n \in \mathbb{N}$, define the ordered prime-pair count (of heuristic size $n / \log^2 n$ on even $n$) by
+\[
+r_0(n) = \#\bigl\{p \in \mathbb{N} : 1 \le p \le n,\; p \text{ prime},\; n - p \text{ prime}\bigr\}.
+\]
+
+\begin{theorem}
+\label{thm:few-pairs}
+For every real number $\theta > 83/641$, there exists a constant $C > 0$ such that for every integer $X \ge 3$,
+\[
+\#\Bigl\{n \in \mathbb{N} : X \le n \le 2X,\; 2 \mid n,\; r_0(n) < \frac{n}{768000 \log^2 n}\Bigr\} \le C X^\theta.
+\]
+\end{theorem}
+
+For $h \ge 1$ and $u, v \in \mathbb{Z}/h\mathbb{Z}$, define the complete Kloosterman sum (including $h = 1$) by
+\[
+S(u, v; h) = \sum_{x \in (\mathbb{Z}/h\mathbb{Z})^\times} e\!\left(\frac{u x + v x^{-1}}{h}\right),
+\]
+and write $\overline{R} = R^{-1} \bmod h$ when $\gcd(h, R) = 1$.
+Consider the hypothesis: for every $\omega \in C^\infty(\mathbb{R}, \mathbb{C})$ with $\{u \in \mathbb{R} : \omega(u) \neq 0\} \subseteq [1/2, 5/2]$ and every real $\varepsilon > 0$, there exists $K > 0$ such that whenever
+\begin{itemize}
+\item $R \ge 1$ and $m \ge 1$ are integers, and $H \ge 1$ and $J \ge 1/2$ are reals,
+\item $\tau \in \mathbb{R}$, $s \in \{1, -1\}$, and $\gamma : \mathbb{N} \to \mathbb{C}$,
+\end{itemize}
+putting
+\begin{gather*}
+C = H\sqrt{R}, \qquad g = \gcd(R, m), \qquad d = g m, \qquad M = m J, \\
+T = \frac{C}{\sqrt{\max(m,\, R^2 / g)}\, \sqrt{\max(J,\, R)}}, \qquad
+A = \Bigl(\sum_{\lfloor J\rfloor < j \le \lfloor 2J\rfloor} |\gamma_j|^2\Bigr)^{1/2},
+\end{gather*}
+one has
+\begin{equation}
+\label{eq:pkb}
+\begin{aligned}
+&\Bigl|\sum_{\lfloor J\rfloor < j \le \lfloor 2J\rfloor} \gamma_j
+  \sum_{\substack{1 \le h \le \lceil 5H/2\rceil \\ \gcd(h, R) = 1}}
+    \omega\!\Bigl(\frac{h}{H}\Bigr) e\!\Bigl(\frac{\tau h}{H}\Bigr) S(m,\, s j \overline{R};\, h)\Bigr| \\
+&\qquad\le K (1 + |\tau|)^7 (R m J C)^\varepsilon (1 + T)^{1/2} \frac{C^2 A}{C + \sqrt{M}}
+  \sqrt{1 + \frac{M}{C^2} + \frac{\sqrt{d}}{R}}\,
+  \sqrt{1 + \frac{M}{C^2} + \frac{J}{R}}.
+\end{aligned}
+\end{equation}
+This bounds modulated Kloosterman sums coprime to $R$ polynomially in $|\tau|$ and supplies the two-smooth-side box input for Theorem~\ref{thm:kloosterman}.
+
+\begin{theorem}
+\label{thm:kloosterman}
+Assume the Kloosterman-sum hypothesis~\eqref{eq:pkb}. Then for every real number $\theta > 19/150$:
+\begin{enumerate}
+\item There exists a constant $C > 0$ such that for every integer $X \ge 1$,
+\[
+E(X) \le C X^\theta.
+\]
+\item There exists a constant $C > 0$ such that for every integer $X \ge 3$,
+\[
+E_{\mathrm{dyad}}(X) \le C X^\theta.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Announced rational certificate bounds]
+\label{rem:certificates}
+The public scripts reproduce the finite rational certificate calculations for two sharper target exponents~\cite{GoldbachFrontier}. The analytic admissions and transfers needed for these targets remain to be supplied, as discussed in Section~12:
+\begin{enumerate}
+\item Using the Dirichlet zero theorem~\cite{Alpoge2026,GRHLean2026} and composite-modulus Weil bounds~\cite{Weil1948} (see e.g.~\cite[Lemma~3.7]{Pascadi2026}) for Kloosterman sums on rough progressions, a $6$-stage certificate (\texttt{d128418win.json}, $2{,}143$ table entries, $28{,}529$ base chambers, $1{,}735{,}672$ simplices) targets
+\[
+E(X) \ll_\theta X^\theta \qquad (\theta > 64209/500000 = 0.128418).
+\]
+\item At the Kim--Sarnak exponent $2\theta_{\mathrm{spec}}=7/32$~\cite[Appendix~2]{Kim2003}, the spectral route assumes the modulation-uniform form of~\cite[Corollary~5.5]{Pascadi2026} and calls for dispersion and Hecke estimates using~\cite[Proposition~5.2]{Lichtman2023} and~\cite{Kim2003,KimShahidi2002,XiannanLi2010}. Its $7$-stage certificate (\texttt{last66c.json}, $11{,}643$ entries, $45{,}307$ base chambers and $2{,}030{,}921$ simplices) targets
+\[
+E(X) \ll_\theta X^\theta \qquad (\theta > 6183/50000 = 0.12366).
+\]
+\end{enumerate}
+\end{remark}
+
+\subsection{Conventions}
+\label{subsec:conventions}
+
+\begin{itemize}
+\item \emph{Notation.} Here $\mathbb{N} = \{0, 1, 2, \dots\}$, primes $p, q \in \mathbb{N}$, $\log$ is natural, and $e(x) = e^{2\pi i x}$.
+\item \emph{Cutoffs.} The inequalities $\theta>\theta_0$ and $\varepsilon>0$ are strict. Constants and thresholds may depend on the parameters quantified before them, as in $X_0(k,\varepsilon)$ and $K(\omega,\varepsilon)$. The statements assert their existence without numerical values. Since $4=2+2$, $E(X)=0$ for $X\le5$; the dyadic statements start at $X\ge3$.
+\item \emph{Counts.} Tuples in $E_k(A)$ carry no $1/k!$ factor ($E_1(A) = \#A$, $E_k(\varnothing) = 0$, $\kappa = k!$ on $B_k$ sets); in $r_0(n)$, pairs $(p, q) \neq (q, p)$ count twice and $p = n/2$ once.
+\item \emph{Kloosterman comparison.} At fixed weight the structure of~\eqref{eq:pkb} comes from~\cite[Corollary~5.5]{Pascadi2026} at level $R$, cusps $\infty,1$, including the factor $\sqrt{gm}/R$ in (5.20), (5.23) and (5.27). Section~12 sketches the additional uniformity in $\tau$; Theorem~\ref{thm:kloosterman} assumes the displayed bound.
+\end{itemize}
+
+\subsection{Overview of the method and outline}
+\label{subsec:ideas}
+
+\emph{1. Large spectrum (Section~\ref{sec:large-spectrum}).}
+Centering $\Lambda$ on $[1, 2X]$ by the Ramanujan model $g_R$ at $R = \lfloor X^{1/3}\rfloor$ gives $f_R = (\Lambda - g_R)\mathbf{1}_{[1, 2X]}$.
+For sufficiently large $X$ and $n\in\mathcal E_{\mathrm{dyad}}(X)$, prime powers add $O(\sqrt X\log^2 X)$ and $\mathfrak S_R(n)\ge1$, giving
+\[
+(f_R*f_R)(n)\le-X/2.
+\]
+For a nonempty exceptional subset $A$ of size $m$, fix $\xi>0$, put $\eta=x^{-\xi}$, and define its large spectrum by
+\[
+\mathcal S_\eta(A)=\Bigl\{\alpha:\Bigl|\sum_{n\in A}e(n\alpha)\Bigr|\ge\eta m\Bigr\}.
+\]
+Parseval bounds its measure by $(\eta^2m)^{-1}$. Write $F_R=\widehat f_R$. Summing the gap over $A$ and using Fourier inversion gives $\int_{\mathbb T}|F_R|^2|\widehat A|\ge Xm/2$. The complement of $\mathcal S_\eta(A)$ contributes at most $\eta m\|F_R\|_2^2=o(Xm)$. Since $|\widehat A|\le m$, the spectrum carries $\gg X$ of the centered prime $L^2$ mass.
+
+\emph{2. Weighted Schur rows, $1/3$, and energy (Sections~\ref{sec:rank-one}--\ref{sec:hereditary-energy}).}
+Inserting $|\widehat{A}(\gamma)|^2 / (\eta m)^2 \ge 1$ into a Fej\'er Schur test on $\sum_{k \sim M,\, n \sim N} a_k b_n e(kn\alpha)$ ($MN \le 2X$) turns each row into differences $t - t' = jn' \in A - A$.
+At row threshold $v_0Nm^2$, the cap $N\le v_0m/4$ makes the diagonal $N^2m$ small. If $D_\tau$ is the divisor cap, averaging extracts a step $1\le d=|t-t'|/n'\le X/N$ whose window $\|d\alpha\|\le2D_\tau/(v_0N)$ retains a fraction $v_0/(2D_\tau)$ of the chosen mass. Step-uniform prime variance supplies the contradiction.
+Heath-Brown's identity~\cite{HeathBrown1982} reaches $1/3$, and $|\widehat{A}|^{2k}$ replaces $m$ by $(\#A)^{2k}/E_k(A)$.
+
+\emph{3. Marked double sieve (Sections~6--8).}
+Keep $f_0$ whole and expand only the unmarked cofactor of a rough weight. The Type~I bound has a length term $K$ and a height term $X/B(\alpha)$. The spectrum measure and the Farey-offset estimate make both thin for $K\le X^{(1+a)/2-r}$, while the stopped side satisfies $X^r/2<N\le X^{a-\lambda}/4$. The one-factor construction reaches $23/160$.
+ 
+Alternating the decomposed and whole slots lets two marked factors use the same comparison. At $t=29/225$, the integer witness \texttt{compact225} uses $t=464/3600$ and two-smooth-side boxes with short-prime cutoff $x^{1/8+a/4-\sigma}$. The hypothesis~\eqref{eq:pkb} permits the larger strict cutoff $x^{1/4-\sigma}$.
+
+Section~\ref{sec:notation-inputs} records notation, the Ramanujan model, and~\cite{Alpoge2026,GRHLean2026} inputs.
+Sections~\ref{sec:large-spectrum}--\ref{sec:hereditary-energy} prove spectral localization, Schur closing, the $1/3$ bounds, and energy transfer.
+Sections~6--8 prove the main dyadic bound, and Section~9 gives the classical count, hereditary energy and few-pairs bound. Section~10 discusses limitations, Section~11 records verification, and Section~12 describes the deduction under~\eqref{eq:pkb} and the two announcements.
+
+\section{Notation, the prime model, and analytic inputs}
+\label{sec:notation-inputs}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.46\textwidth}p{0.24\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Scale} \\
+\hline
+$X,\, x = X,\, Y = 2X$ & integer scale, real view, upper endpoint & asymptotic scale \\
+$\ell = \log x,\, L$ & $\log X$ and $1 + \log(2X)$ & order $\log X$ \\
+$I,\, I^+$ & integer intervals $(X/4, X/2]$ and $(X/2, X]$ & length $\asymp X$ \\
+$\mathcal{T}_{\mathrm{qtr}}(X)$ & lower quarter $\mathcal{E}_{\mathrm{dyad}}(X) \cap (X, X + \lfloor X/4\rfloor]$ & subset of $[X, 5X/4]$ \\
+$R(n)$ & von Mangoldt sum $\sum_{k=1}^{n-1} \Lambda(k)\Lambda(n-k)$ & order $X$ typically \\
+$D_J(\alpha),\, D_H^-(y)$ & kernels $\sum_{k \in J} e(k\alpha)$ and $\sum_{j=0}^{H-1} e(-jy)$ & $\le \min(\#J, (2\|\cdot\|)^{-1})$ \\
+$Q,\, B(\alpha)$ & Farey order $\lfloor\sqrt{X}\rfloor$ and $q(1 + X|\beta|)$ & $Q \asymp \sqrt{X}$, $B \in [1, 2\sqrt{X}]$ \\
+$g_R(k),\,w_d,\,\mathfrak S_R(n)$ & Ramanujan model, weights, singular series & $|w_d|\ll(\log(2R))^2$ \\
+$W_R,\,W_{1,R}$ & $\max_{d\le R}|w_d|$ and $\sum_{d\le R}|w_d|$ & $O((\log(2R))^2)$ and $O(R(\log(2R))^2)$ \\
+$f_R,\, F_R;\, f_0,\, F_0$ & $(\Lambda - g_R)\mathbf{1}_{[1,Y]}$ and transform ($R_0 = \lfloor x^{1/30}\rfloor$) & $\|F_R\|_2^2 \ll XL$ \\
+$u_d(k),\,G_d,\,\|\rho\|_{\mathrm{BV}}$ & step model, transform of $\Lambda-u_d$ on $[1,Y]$, variation with endpoint & $1\le d\le X$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Notation, dyadic reductions, and Farey arcs}
+\label{subsec:notation}
+
+Fix an integer $X \ge 3$ ($x = X \in \mathbb{R}$) and set the endpoint $Y$ and $\log X$-order factors $\ell, L$:
+\[
+Y = 2X, \qquad \ell = \log x, \qquad L = 1 + \log(2x).
+\]
+Set the dyadic intervals $I = (X/4, X/2] \cap \mathbb{Z}$ and $I^+ = (X/2, X] \cap \mathbb{Z}$, write $j \sim D$ for $D \le j < 2D$ (sums with only an upper limit start at $1$), and put
+\[
+\mathcal{T}_{\mathrm{qtr}}(X) = \bigl\{n \in \mathcal{E}_{\mathrm{dyad}}(X) : X < n \le X + \lfloor X/4\rfloor\bigr\}, \qquad
+R(n) = \sum_{k=1}^{n-1} \Lambda(k)\Lambda(n - k),
+\]
+with $\Lambda, \mu, \phi$ standard.
+
+\begin{lemma}[Dyadic and quarter-interval reductions]
+\label{lem:dyadic-quarter-reduction}
+\leavevmode
+\begin{enumerate}
+\item Let $\theta_0 \ge 0$. Suppose that for every real $\theta > \theta_0$ there exists $C_\theta > 0$ such that $E_{\mathrm{dyad}}(X) \le C_\theta X^\theta$ for all integers $X \ge 3$. Then for every real $\theta > \theta_0$ there exists $C'_\theta > 0$ such that for all integers $X \ge 1$,
+\[
+E(X) \le C'_\theta X^\theta.
+\]
+\item For every integer $X \ge 4$, define $Z_0 = X$ and $Z_{j+1} = Z_j + \lfloor Z_j/4\rfloor$ for $0 \le j \le 3$. Then $X \le Z_j \le 2X$ for $0 \le j \le 3$, $Z_4 \ge 2X$, and
+\[
+\mathcal{E}_{\mathrm{dyad}}(X) \subseteq \{X\} \cup \bigcup_{j=0}^{3} \mathcal{T}_{\mathrm{qtr}}(Z_j).
+\]
+\end{enumerate}
+\end{lemma}
+
+This is a routine application of halving induction and four quarter steps; see \cite[Lemma~2.1]{Companion} and the Lean declaration \texttt{Goldbach.classical\_bound\_of\_dyadic\_bound}.
+
+For $z \ge 1$, let $\Phi_z(n) = 1$ if $n \ge 1$ has all prime factors $\ge z$ ($\Phi_z(1) = 1$, $\Phi_z(0) = 0$) and $0$ else.
+Let $P^\mp(n)$ be the least and largest prime factors of $n > 1$ ($P^-(1) = Y + 1$), $\omega(n)$ the prime-divisor count, and $\tau_j(n)$ ordered $j$-factorizations ($\tau = \tau_2$), which obey (\cite[Lemma~2.3]{Companion}, \texttt{Goldbach.ps\_divisor\_budget\_of})
+\[
+\tau_j(n) \ll_{j,\varepsilon} n^\varepsilon, \qquad
+\frac{t}{\phi(t)} \ll \log(2t), \qquad
+\sum_{t \le R} \frac{1}{\phi(t)} \ll \log(2R).
+\]
+Here $\le X^{o(1)}$ means $\le X^{\varepsilon'}$ for every fixed $\varepsilon' > 0$ and $X \ge X_0(\varepsilon')$, uniformly in later objects.
+
+Put $\|y\| = \operatorname{dist}(y, \mathbb{Z})$.
+For $u,v$ supported in $[1,Y]$, a finite set $A\subset\mathbb Z$, a finite integer interval $J$, and an integer $H\ge1$, set
+\begin{gather*}
+\widehat{v}(\alpha) = \sum_{k=1}^{Y} v(k)e(k\alpha), \qquad
+(u * v)(n) = \sum_{\substack{j + k = n \\ 1 \le j, k \le Y}} u(j)v(k) = \int_{\mathbb{T}} \widehat{u}(\alpha)\widehat{v}(\alpha)e(-n\alpha)\,d\alpha, \\
+\widehat{A}(\alpha) = \sum_{n \in A} e(n\alpha), \qquad
+D_J(\alpha) = \sum_{k \in J} e(k\alpha), \qquad
+D_H^-(y) = \sum_{j=0}^{H-1} e(-jy).
+\end{gather*}
+Summing the geometric series gives the interval-kernel bound
+\begin{equation}
+\label{eq:geom-bound}
+|D_J(y)| \le \min\Bigl(\#J,\, \frac{1}{2\|y\|}\Bigr).
+\end{equation}
+At order $Q = \lfloor\sqrt{X}\rfloor$, fix for each $\alpha \in \mathbb{T}$ a measurable reduced approximation and arc height $B(\alpha) \in [1, 2\sqrt{X}]$:
+\[
+\alpha \equiv \frac{a_0}{q} + \beta \pmod{1} \quad \Bigl(1 \le q \le Q,\ \gcd(a_0, q) = 1,\ |\beta| \le \frac{1}{q(Q + 1)}\Bigr), \qquad
+B(\alpha) = q\bigl(1 + X|\beta|\bigr).
+\]
+
+\begin{lemma}[Second approximation and multiplier-block bound]
+\label{lem:second-approx}
+Let $B_1 \ge 1$ satisfy $B_1 \le 2\sqrt{X}$ and assume $X \ge 16$.
+\begin{enumerate}
+\item For every $\alpha \in \mathbb{T}$ with $B(\alpha) \ge B_1$, there exist integers $p', t'$ and $m \in \mathbb{Z}$ with $\gcd(p', t') = 1$ such that
+\[
+\frac{B_1}{4} \le t' \le \frac{9X}{B_1} \qquad \text{and} \qquad \Bigl|\alpha - \frac{p'}{t'} - m\Bigr| \le \frac{1}{(t')^2}.
+\]
+\item Let $t' \ge 2$, $\gcd(p', t') = 1$, and $|\alpha - p'/t' - m| \le (t')^{-2}$. For integers $K_0 \ge 1$, $D \ge 1$, and integer intervals $J_k$ of length $\#J_k \le D$ ($1 \le k \le K_0$),
+\[
+\sum_{k=1}^{K_0} |D_{J_k}(k\alpha)| \ll t'\log(2t') + K_0\log(2t') + \frac{K_0 D}{t'}.
+\]
+In particular, for any real $K \ge 1$, if $B_1 \le B(\alpha) < 2B_1$ and $J_k \subseteq [1, Y/k]$ for integers $k \sim K$, then
+\[
+\sum_{k \sim K} |D_{J_k}(k\alpha)| \ll \Bigl(K + \frac{X}{B_1}\Bigr)\log(2X).
+\]
+\end{enumerate}
+\end{lemma}
+
+This is a routine application of Dirichlet's theorem at $\lceil 8X/B_1\rceil$ and block separation; see \cite[Lemma~2.4]{Companion} and the Lean declaration \texttt{Goldbach.TypeI.multiplier\_blocks}.
+
+\subsection{The truncated Ramanujan model and profile-smoothed sums}
+\label{subsec:model}
+
+For $q \ge 1$, define Ramanujan's sum over reduced residues by
+\[
+c_q(k) = \sum_{\substack{v \bmod q \\ \gcd(v, q) = 1}} e\Bigl(\frac{vk}{q}\Bigr) = \sum_{d \mid \gcd(q, k)} d\,\mu(q/d).
+\]
+For an integer cutoff $R\ge1$, define the model $g_R(k)$, divisor weights $w_d$, and truncated singular series $\mathfrak S_R(n)$ by
+\begin{equation}
+\label{eq:model-defs}
+g_R(k) = \sum_{q \le R} \frac{\mu(q)c_q(k)}{\phi(q)} = \sum_{\substack{d \mid k \\ d \le R}} w_d, \qquad
+w_d = d \sum_{\substack{q \le R \\ d \mid q}} \frac{\mu(q)\mu(q/d)}{\phi(q)}, \qquad
+\mathfrak{S}_R(n) = \sum_{q \le R} \frac{\mu(q)^2 c_q(n)}{\phi(q)^2}.
+\end{equation}
+This expresses $g_R$ over divisors $d \le R$ for progression and major-arc cancellation.
+
+Put $W_R = \max_{d \le R} |w_d|$, $W_{1,R} = \sum_{d \le R} |w_d|$, $S_N(\alpha) = \sum_{k=1}^N \Lambda(k)e(k\alpha)$, $S = S_Y$, and $R_0 = \lfloor x^{1/30}\rfloor$.
+For $1 \le d \le X$ and $\rho : \mathbb{N} \to \mathbb{R}$ supported in $[1, Y]$, define
+\begin{gather*}
+f_R = (\Lambda - g_R)\mathbf{1}_{[1,Y]}, \quad S_{g_R} = \widehat{g_R\mathbf{1}_{[1,Y]}}, \quad F_R = \widehat{f_R} = S - S_{g_R}, \quad f_0 = f_{R_0}, \quad F_0 = F_{R_0}, \\
+u_d(k) = \frac{d}{\phi(d)}\mathbf{1}_{\gcd(k,d)=1}\mathbf{1}_{[1,Y]}(k), \quad
+G_d = S - \widehat{u_d}, \quad
+\|\rho\|_{\mathrm{BV}} = |\rho(Y)| + \sum_{k=1}^{Y-1} |\rho(k + 1) - \rho(k)|.
+\end{gather*}
+
+\begin{lemma}[Model weights, correlations, major arcs, and profile-smoothed envelopes]
+\label{lem:model-properties}
+Let $R \ge 1$ be an integer.
+\begin{enumerate}
+\item \emph{(Weights and inversion.)} One has $W_R \ll (\log 2R)^2$ and $W_{1,R} \ll R(\log 2R)^2$, and for every integer $q \ge 1$,
+\[
+\sum_{\substack{d \le R \\ q \mid d}} \frac{w_d}{d} = \mathbf{1}_{q \le R} \frac{\mu(q)}{\phi(q)}.
+\]
+\item \emph{(Residue classes.)} For integers $1 \le t \le R$, $0 \le l \le h$, and $b \in \mathbb{Z}$,
+\[
+\Bigl|\sum_{\substack{l < k \le h \\ k \equiv b \pmod{t}}} g_R(k) - \frac{h - l}{\phi(t)}\mathbf{1}_{\gcd(b,t)=1}\Bigr| \le W_{1,R}.
+\]
+\item \emph{(Singular series and $L^2$ norm.)} For every $n \ge 1$ ($\mathfrak{S}_R(n) \ge 1$ when $R \ge 2$ and $n \ge 2$ is even),
+\begin{gather*}
+\sum_{\substack{d \le R \\ \gcd(d, n) = 1}} \frac{w_d}{\phi(d)} = \mathfrak{S}_R(n), \qquad
+\int_{\mathbb{T}} |F_R(\alpha)|^2\,d\alpha \ll XL \quad (R \le X^{1/2}L^{-2}), \\
+\bigl((g_R\mathbf{1}_{[1,Y]}) * (g_R\mathbf{1}_{[1,Y]})\bigr)(n) = (n - 1)\mathfrak{S}_R(n) + O(W_{1,R}^2) \quad (1 \le n \le Y), \\
+\sum_{k=1}^{Y} g_R(k)^2 = Y\mathfrak{S}_R(0) + O(W_{1,R}^2) \ll XL + R^2(\log 2R)^4,
+\end{gather*}
+so $(g_R\mathbf{1}_{[1,Y]} * g_R\mathbf{1}_{[1,Y]})(n) \ge n - 1 - O(W_{1,R}^2)$ for even $n \in [2, Y]$.
+\item \emph{(Major-arc approximation.)} Let $q, N \ge 1$ be integers, $\gcd(a_0, q) = 1$, and $|\beta| \le (2qR)^{-1}$. Then
+\[
+\sum_{k=1}^{N} g_R(k)e\Bigl(k\Bigl(\frac{a_0}{q} + \beta\Bigr)\Bigr)
+= \mathbf{1}_{q \le R}\frac{\mu(q)}{\phi(q)} D_{[1,N]}(\beta)
+  + O\Bigl(W_R\Bigl(\frac{R}{q} + (R + q)(1 + \log q)\Bigr)\Bigr).
+\]
+In particular, if $R \le \lfloor x^{1/3}\rfloor$, then for large $X$ and all $\alpha \in \mathbb{T}$,
+\[
+|S_{g_R}(\alpha)| \ll L^3\max\Bigl(\sqrt{X},\, \frac{X}{B(\alpha)}\Bigr).
+\]
+\item \emph{(Uniform step-center envelope.)} Assume $1 \le R \le \frac{1}{2}\lfloor\sqrt{X}\rfloor$ and let $\rho : \mathbb{N} \to \mathbb{R}$ be supported in $[1, Y]$. For every $\alpha \in \mathbb{T}$,
+\[
+\sup_{1 \le d \le X} \Bigl|\sum_{k=1}^{Y} \rho(k)\bigl(u_d(k) - g_R(k)\bigr)e(k\alpha)\Bigr|
+\ll \|\rho\|_{\mathrm{BV}}\, L^3 \Bigl(\max_{1 \le d \le X} \tau(d)\Bigr) \frac{X}{B(\alpha)}
+\le \|\rho\|_{\mathrm{BV}}\, X^{o(1)} \frac{X}{B(\alpha)},
+\]
+and taking $\rho = \mathbf{1}_{[1,Y]}$ gives $\sup_{1 \le d \le X} |F_R(\alpha) - G_d(\alpha)| \le X^{o(1)} X / B(\alpha)$.
+\end{enumerate}
+\end{lemma}
+
+This is a routine application of M\"obius inversion and partial summation; see \cite[Lemma~2.5]{Companion} and the Lean declaration \texttt{Goldbach.modelMajorArcBoundSharp}.
+
+\subsection{Consequences of the Dirichlet zero theorem}
+\label{subsec:grh-inputs}
+
+For a character $\chi \bmod q$ ($q \ge 1$), set $\delta_\chi = \mathbf{1}_{\chi = \chi_0}$ and $\psi(y, \chi) = \sum_{n \le y} \Lambda(n)\chi(n)$.
+Explicit and Perron formulas~\cite{Davenport2000} combined with~\cite{Alpoge2026,GRHLean2026} give Propositions~\ref{prop:grh-major-arcs}--\ref{prop:grh-twisted-smooth}.
+
+\begin{proposition}[Character prefixes, prime sums in progressions, and major arcs]
+\label{prop:grh-major-arcs}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Additive-twist character sums.)} Let $q \ge 1$ be an integer and $\chi \bmod q$ any Dirichlet character (primitive or imprimitive). For every integer $N \ge 2$ and real $|\beta| \le 1/2$,
+\[
+\sum_{n=1}^{N} \Lambda(n)\chi(n)e(n\beta) - \delta_\chi D_{[1,N]}(\beta)
+\ll \sqrt{N(1 + N|\beta|)}\,\log^2(2qN).
+\]
+\item \emph{(Character prefixes and prime sums in progressions.)} For every $q \ge 1$, every $\chi \bmod q$, and every real $y \ge 1$,
+\[
+\psi(y, \chi) - \delta_\chi y \ll \sqrt{y}\,\log^2(2qy), \qquad
+\sum_{p \le y} \chi(p)\log p - \delta_\chi y \ll \sqrt{y}\,\log^2(2qy),
+\]
+and for nonprincipal $\chi$, $\sum_{p \le y} \chi(p) \ll \sqrt{y}\,\log^2(2qy)$. Moreover, for integers $1 \le t \le X$, $0 \le l \le h \le Y$, and $b \in \mathbb{Z}$,
+\[
+\sum_{\substack{l < n \le h \\ n \equiv b \pmod{t}}} \Lambda(n)
+= \frac{h - l}{\phi(t)}\mathbf{1}_{\gcd(b,t)=1} + O\bigl(\sqrt{X}L^2\bigr).
+\]
+\item \emph{(Major-arc approximation.)} For integers $q \ge 1$, $a \in \mathbb{Z}$ with $\gcd(a, q) = 1$, $N \ge 2$, and $|\beta| \le 1/2$,
+\[
+S_N\Bigl(\frac{a}{q} + \beta\Bigr) = \frac{\mu(q)}{\phi(q)} D_{[1,N]}(\beta) + O\Bigl(\sqrt{Nq(1 + N|\beta|)}\,\log^2(2qN)\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+See \cite[Proposition~2.6]{Companion} for the explicit-formula proof using Alp\"oge's theorem~\cite{Alpoge2026,GRHLean2026}. In the dyadic subdivision for the additive twist, the prefix after the last block with lower endpoint at least $2$ has endpoint less than $4$ and costs $O(1)$. The cited Lean major-arc estimate is \texttt{Goldbach.majorArcSqrtBound\_log\_sq}.
+
+For $\lambda$ on $[1, Y]$, integers $d, H \ge 1$ with $h = dH \le X$, and $I_s = (s, s + h] \cap [1, Y]$, Parseval gives (cf.~\cite{Prachar1976,GoldstonYildirim1998})
+\begin{equation}
+\label{eq:progression-reindex}
+d \int_{\mathbb{T}} \bigl|\widehat{\lambda}(\alpha)\,D_H^-(d\alpha)\bigr|^2\,d\alpha
+= \sum_{s \in \mathbb{Z}} \sum_{b \bmod d} \Bigl|\sum_{\substack{k \in I_s \\ k \equiv b \pmod{d}}} \lambda(k)\Bigr|^2.
+\end{equation}
+This equates the $|D_H^-(d\alpha)|^2$-weighted norm to moving-window progression variance, yielding Proposition~\ref{prop:grh-step-variance}(2).
+
+\begin{proposition}[Moving-window and step-uniform progression variances]
+\label{prop:grh-step-variance}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Moving-window character variance.)} For all integers $Z \ge 3$, $1 \le d \le 4Z^2$, and $1 \le h \le Z$, and every character $\chi \bmod d$, summing over integers $s \in [\lfloor Z/8\rfloor, 3Z]$ gives
+\[
+\sum_{\lfloor Z/8\rfloor \le s \le 3Z} \Bigl|\sum_{s < n \le s + h} \Lambda(n)\chi(n) - \delta_\chi h\Bigr|^2 \ll Z h \log^4(2Z).
+\]
+\item \emph{(Step-uniform progression variance.)} For all integers $1 \le d \le X$ and $H \ge 1$ with $dH \le X$,
+\[
+\int_{\mathbb{T}} \bigl|G_d(\alpha)\,D_H^-(d\alpha)\bigr|^2\,d\alpha \ll X H L^4.
+\]
+Consequently, for any real $0 \le w \le 1/2$, measurable $U \subseteq \mathbb{T}$, and measurable $\mathcal{Z} : \mathbb{T} \to \mathbb{C}$ obeying $|\mathcal{Z}(\alpha)| \le 2|G_d(\alpha)|$ on $U$,
+\[
+\int_{U \cap \{\alpha \in \mathbb{T} : \|d\alpha\| \le w\}} |\mathcal{Z}(\alpha)|^2\,d\alpha \ll X L^4 \max\Bigl(w,\, \frac{d}{X}\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+See \cite[Proposition~2.8]{Companion}. Apply the explicit formula via Alp\"oge's theorem~\cite{Alpoge2026,GRHLean2026} at height $T=Z/16$ for large $Z$, and use~\eqref{eq:progression-reindex}. In the clipped progression count the strict upper-edge range $Y-h<s<Y$ has $h-1$ integer starts. The corresponding finite-grid window estimate is \texttt{Goldbach.sr\_window\_mass\_of}.
+
+\begin{proposition}[Multiplicatively twisted character sums and subpower $L$-function bounds]
+\label{prop:grh-twisted-smooth}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Twisted von Mangoldt character sums.)} For any integer $q \ge 1$, character $\chi \bmod q$, real $\tau$, and real $u \ge 2$,
+\[
+\sum_{n \le u} \Lambda(n)\chi(n)n^{-i\tau} - \delta_\chi \frac{u^{1 - i\tau}}{1 - i\tau}
+\ll \sqrt{u}\,\log^2\bigl(2qu(|\tau| + 2)\bigr).
+\]
+\item \emph{(Subpower bound for $L(s, \chi)$.)} For reals $0 < \kappa \le 1/4$ and $\varepsilon > 0$, there exists $C_{\kappa,\varepsilon} > 0$ such that for all $q \ge 1$, $\chi \bmod q$, and $s \in \mathbb{C}$ with $1/2 + \kappa \le \operatorname{Re} s \le 2$ (and $|s - 1| \ge 1/10$ when $\chi$ is principal),
+\[
+|L(s, \chi)| \le C_{\kappa,\varepsilon}\,\bigl(q(|\operatorname{Im} s| + 2)\bigr)^{\varepsilon}.
+\]
+\item \emph{(Twisted smooth character sums.)} Fix reals $\varepsilon > 0$ and $B \ge 1$. Under the hypotheses:
+\begin{itemize}
+\item $X \ge 3$ and $1 \le q, v, d \le X^B$ are integers, and $\chi$ is a character modulo $q$,
+\item $1/2 \le D \le l \le h \le 2D$ with $h \le X^B$, $|t| \le X^B$, and $w(y) = 1$ or $w(y) = \log(dy)$,
+\end{itemize}
+setting $M_0 = \operatorname{lcm}(q, v)$ gives
+\[
+\sum_{\substack{l < n \le h \\ \gcd(n, v) = 1}} w(n)\chi(n)\Bigl(\frac{n}{D}\Bigr)^{it}
+= \delta_\chi \frac{\phi(M_0)}{M_0} \int_l^h w(y)\Bigl(\frac{y}{D}\Bigr)^{it}\,dy
+  + O_{\varepsilon, B}\bigl(\sqrt{D}\,X^\varepsilon\bigr),
+\]
+where $(y/D)^{it}=e(t\log(y/D)/(2\pi))$. In particular $t=-\tau$ gives $(n/D)^{-i\tau}$, and $t=-\tau/(2\pi)$ gives $(n/D)^{-i\tau/(2\pi)}$; both are allowed when $|\tau|\le X^B$.
+\end{enumerate}
+\end{proposition}
+
+See \cite[Proposition~2.10]{Companion} and \texttt{Goldbach.ds5\_smooth\_twist}. For the contour shift, a nonprincipal $L(s,\chi)$ is nonzero at $s=1$ by Dirichlet's nonvanishing theorem. For a principal character, extend $(s-1)L(s,\chi)$ holomorphically to $s=1$; its value there is the positive residue $\phi(q)/q$. Thus the regularized logarithmic derivative is holomorphic there, as required by the three-lines argument. The Dirichlet zero theorem~\cite{Alpoge2026,GRHLean2026} supplies nonvanishing in the rest of the open critical strip to the right of $1/2$.
+
+\section{Exceptional sets force mass onto a large spectrum}
+\label{sec:large-spectrum}
+
+At an even exception $n \in [X, 2X]$, prime pairs vanish while the model self-convolution is at least $n - o(X)$.
+Summing this negative discrepancy across a candidate set $A$ forces whole-factor $L^2$ mass onto the high-arc part of $\mathcal{S}_\eta(A)$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.46\textwidth}p{0.24\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Scale} \\
+\hline
+$R = \lfloor x^{1/3}\rfloor$ & pure-prime model cutoff & order $X^{1/3}$ \\
+$A,\, m = \#A$ & subset of $[X, 2X] \cap \mathbb{Z}$ and size & $m \ge x^a$, $a < 1/2$ \\
+$\eta$ & large-spectrum relative threshold & $x^{-\xi}$ or $L^{-B_\eta}$ \\
+$\mathcal{S}_\eta(A)$ & large spectrum $\{|\widehat{A}(\alpha)| \ge \eta m\}$ & measure $\le (\eta^2 m)^{-1}$ \\
+$\mathcal{S}_{Q_1, B_1}$ & shell $\{q \sim Q_1,\, B_1 \le B(\alpha) < 2B_1\}$ & dyadic $(q, B)$ shell \\
+$a,\, c,\, g_c,\, s$ & $1/3$-proof exponents ($a = \frac{1}{2}-c$, $g_c = \frac{1}{4}-\frac{3c}{2}$) & fixed in $(0, 1/2)$ \\
+$\xi,\, B_0,\, V = x^{d_*}$ & margin $s/10000$, arc floor $x^{a-s}$, shell floor & $B_0 \ll \sqrt{X}$, $V \ll X^{3/4}$ \\
+$\mathcal{H},\, \mathcal{H}^+$ & retained arc shell and high-value shell & subsets of $\mathcal{S}_\eta(A)$ \\
+$B_{\min} = x^{\nu_0},\, U$ & general arc floor and usable shell & $B_{\min} = X^{\nu_0}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Centered convolutions and signed coefficient gaps}
+\label{subsec:signed-gap}
+
+\begin{lemma}[Centered prime convolution and signed gap]
+\label{lem:prime-signed-gap}
+Let $2 \le R \le X$ be an integer.
+\begin{enumerate}
+\item For every integer $1 \le n \le Y$, the mixed convolution obeys $|(f_R * (g_R\mathbf{1}_{[1,Y]}))(n)| \ll W_{1,R}(\sqrt{X}L^2 + W_{1,R})$, and hence
+\[
+(f_R * f_R)(n) = R(n) - n\,\mathfrak{S}_R(n) + O\bigl(R L^2(\sqrt{X}L^2 + R L^2)\bigr).
+\]
+In particular, for $R = \lfloor x^{1/3}\rfloor$ and $1 \le n \le Y$,
+\[
+(f_R * f_R)(n) = R(n) - n\,\mathfrak{S}_R(n) + O(X^{5/6}L^4).
+\]
+\item For every integer $n \ge 1$,
+\[
+R(n) = r_0(n)\log^2 n
+  - \sum_{\substack{p, q\text{ prime} \\ p + q = n}} (\log^2 n - \log p\log q)
+  + \sum_{\substack{1 \le k \le n - 1 \\ \neg(k, n-k\text{ both prime})}} \Lambda(k)\Lambda(n - k),
+\]
+and in particular
+\[
+R(n) \le r_0(n)\log^2 n + O\bigl(\sqrt{n}\log^2(2n)\bigr).
+\]
+\item Let $R = \lfloor x^{1/3}\rfloor$. For all sufficiently large $X$:
+\begin{itemize}
+\item $(f_R * f_R)(n) \le -X/2$ for every $n \in \mathcal{E}_{\mathrm{dyad}}(X)$; and
+\item $(f_R * f_R)(n) \le -X/4$ for every even $n \in [X, 2X]$ satisfying $r_0(n) < n / (4\log^2 n)$.
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+Expanding $g_R(n - k)$ into divisors $d \le R$ cancels the progression main terms of $\Lambda$ and $g_R$ via~\cite{Alpoge2026,GRHLean2026}.
+Bounding proper prime powers then turns a deficit in $r_0(n)$ into a negative gap of order $-X$.
+
+\begin{proof}
+\emph{Step 1. Mixed convolution.}
+For $1 \le n \le Y$, expanding $g_R(n - k) = \sum_{d \le R,\, d \mid (n - k)} w_d$ gives
+\[
+\bigl(f_R * (g_R\mathbf{1}_{[1,Y]})\bigr)(n)
+= \sum_{d=1}^{R} w_d \sum_{\substack{0 < k < n \\ k \equiv n \pmod{d}}} \bigl(\Lambda(k) - g_R(k)\bigr).
+\]
+This reduces the mixed term to centered sums in progressions modulo $d \le R$.
+Proposition~\ref{prop:grh-major-arcs}(2)~\cite{Alpoge2026,GRHLean2026} and Lemma~\ref{lem:model-properties}(2) cancel the main term $(n - 1)\mathbf{1}_{\gcd(n,d)=1}/\phi(d)$ up to $O(\sqrt{X}L^2 + W_{1,R})$, and Lemma~\ref{lem:model-properties}(1),~(3) ($|\mathfrak{S}_R(n)| \ll L$) gives~(1).
+
+\emph{Step 2. Prime powers.}
+Count the prime--prime terms with their actual weights and bound $\log p\log q\le\log^2n$. In the remaining nonzero terms at least one summand is a proper prime power. For $n\ge2$ the number of ordered terms of this kind is at most
+\[
+2\sum_{2\le\nu\le\lfloor\log_2 n\rfloor}\lfloor n^{1/\nu}\rfloor\ll\sqrt n,
+\]
+since the $\nu=2$ term is $O(\sqrt n)$ and the rest are $O(n^{1/3}\log(2n))=O(\sqrt n)$. Each term has weight at most $\log^2(2n)$. For $n=1$ the sums are empty.
+
+\emph{Step 3. Negative gaps.}
+For even $n \in [X, 2X]$ ($X \ge 8$), Lemma~\ref{lem:model-properties}(3) gives $n\,\mathfrak{S}_R(n) \ge X$; combining~(1) and~(2) yields~(3) (for general minorants paired with $f_0$, see~\cite[Lemma~3.2]{Companion}).
+\end{proof}
+
+\subsection{Farey-arc bounds and Farey-offset measure of the large spectrum}
+\label{subsec:farey-offset}
+
+\begin{lemma}[Pointwise Farey-arc bounds for $F_R$]
+\label{lem:centered-arc-bounds}
+Let $1 \le R \le \lfloor x^{1/3}\rfloor$ and assume $X \ge 64$.
+\begin{enumerate}
+\item Whenever $\alpha \in \mathbb{T}$ has order-$Q$ Dirichlet denominator $q \le R$,
+\[
+|F_R(\alpha)| \ll L^3\sqrt{X B(\alpha)}.
+\]
+\item At $R = \lfloor x^{1/3}\rfloor$, for every $\alpha \in \mathbb{T}$,
+\[
+|F_R(\alpha)| \ll L^3\sqrt{X B(\alpha)} \ll L^3 X^{3/4}.
+\]
+\end{enumerate}
+\end{lemma}
+
+On major arcs $q \le R$, the main terms of $S$ and $S_{g_R}$ cancel identically.
+On $q > \lfloor x^{1/3}\rfloor$, the height $B(\alpha) \ge q$ makes $X / B(\alpha)$ smaller than $\sqrt{X B(\alpha)}$.
+
+\begin{proof}
+\emph{Step 1. Major arcs $q \le R$.}
+For $X \ge 64$ and $R \le x^{1/3}$, one has $|\beta| \le (2qR)^{-1}$.
+On $q \le R$, Lemma~\ref{lem:model-properties}(4) and Proposition~\ref{prop:grh-major-arcs}(3)~\cite{Alpoge2026,GRHLean2026} cancel $(\mu(q)/\phi(q))D_{[1,Y]}(\beta)$, leaving $O(L^3\sqrt{X B(\alpha)})$.
+
+\emph{Step 2. Arcs $q > \lfloor x^{1/3}\rfloor$.}
+Here the model main term vanishes and $B(\alpha) \ge q > x^{1/3}$.
+By~\eqref{eq:geom-bound}, the prime main term satisfies
+\[
+\frac{1}{\phi(q)}|D_{[1,Y]}(\beta)|\ll L\frac{X}{B(\alpha)}\le L\sqrt{XB(\alpha)},
+\]
+and $B(\alpha) \le 2\sqrt{X}$ gives $\sqrt{X B(\alpha)} \ll X^{3/4}$.
+\end{proof}
+
+For nonempty finite $A \subset \mathbb{Z}$ of size $m = \#A$ and $\eta > 0$, define the $\eta$-large spectrum (of measure at most $(\eta^2 m)^{-1}$) by
+\[
+\mathcal{S}_\eta(A) = \bigl\{\alpha \in \mathbb{T} : |\widehat{A}(\alpha)| \ge \eta m\bigr\}.
+\]
+
+\begin{lemma}[Large-spectrum measure and Farey-offset $L^2$ count]
+\label{lem:offset-count}
+Let $\eta > 0$.
+\begin{enumerate}
+\item For every nonempty finite set $A \subset \mathbb{Z}$ with $m = \#A$,
+\[
+|\mathcal{S}_\eta(A)| \le (\eta^2 m)^{-1}.
+\]
+\item Suppose $A \subset [X, 2X] \cap \mathbb{Z}$ is nonempty with $m = \#A$. For every integer $Q_1 \ge 1$ and real $\beta \in \mathbb{R}$,
+\[
+\sum_{q \sim Q_1} \sum_{b=0}^{q-1} \Bigl|\widehat{A}\Bigl(\frac{b}{q} + \beta\Bigr)\Bigr|^2
+\le 2Q_1^2 m + 2Q_1 m^2 \max_{1 \le u \le X} \tau(u).
+\]
+\item Suppose $A \subset [X, 2X] \cap \mathbb{Z}$ is nonempty with $m = \#A$. For dyadic scales $Q_1 \ge 1$ and $B_1 \ge 1$, the shell $\mathcal{S}_{Q_1, B_1} = \{\alpha \in \mathcal{S}_\eta(A) : q \sim Q_1,\ B_1 \le B(\alpha) < 2B_1\}$ obeys
+\[
+|\mathcal{S}_{Q_1, B_1}| \ll \eta^{-2} \Bigl(\max_{1 \le u \le X} \tau(u)\Bigr) \frac{B_1}{X}\Bigl(1 + \frac{Q_1}{m}\Bigr).
+\]
+Consequently, for every real $B_{\min} \ge 1$,
+\[
+\begin{aligned}
+\int_{\mathcal{S}_\eta(A) \cap \{B(\alpha) \ge B_{\min}\}} \Bigl(\frac{X}{B(\alpha)}\Bigr)^2\,d\alpha
+&\ll \eta^{-2} L^2 \Bigl(\max_{1 \le u \le X} \tau(u)\Bigr) X\Bigl(\frac{1}{B_{\min}} + \frac{1}{m}\Bigr) \\
+&\le \eta^{-2} X^{1 + o(1)}\Bigl(\frac{1}{B_{\min}} + \frac{1}{m}\Bigr).
+\end{aligned}
+\]
+\end{enumerate}
+\end{lemma}
+
+Summing $|\widehat{A}(b/q + \beta)|^2$ over $0 \le b < q$ separates $t = t'$ from differences $q \mid |t - t'| \in [1, X]$.
+Integrating over offsets $\beta$ then bounds $|\mathcal{S}_{Q_1, B_1}|$ and the $(X/B(\alpha))^2$ integral on $\mathcal{S}_\eta(A)$.
+
+\begin{proof}
+\emph{Step 1. Global measure.}
+Parseval's identity $\int_{\mathbb{T}} |\widehat{A}|^2 = m$ gives~(1).
+
+\emph{Step 2. Shifted Farey moment.}
+Orthogonality modulo $q$ gives
+\[
+\sum_{b=0}^{q-1} \Bigl|\widehat{A}\Bigl(\frac{b}{q} + \beta\Bigr)\Bigr|^2
+= q m + q \sum_{\substack{t, t' \in A \\ t \neq t'}} \mathbf{1}_{q \mid |t - t'|} e\bigl((t - t')\beta\bigr).
+\]
+Each $1 \le |t - t'| \le X$ has at most $\tau(|t - t'|)$ divisors $q \sim Q_1$, and $\sum_{q \sim Q_1} q < 2Q_1^2$, giving~(2).
+
+\emph{Step 3. Shell integration.}
+On $\mathcal{S}_{Q_1, B_1}$ one has $|\beta| < 2B_1/(Q_1 X)$, so integrating~(2) gives
+\begin{align*}
+(\eta m)^2 |\mathcal{S}_{Q_1, B_1}|
+&\le \int_{-2B_1/(Q_1 X)}^{2B_1/(Q_1 X)} \sum_{q \sim Q_1} \sum_{b=0}^{q-1} \Bigl|\widehat{A}\Bigl(\frac{b}{q} + \beta\Bigr)\Bigr|^2\,d\beta && \text{(covering $\mathcal{S}_{Q_1, B_1}$)} \\
+&\le \frac{8B_1}{X}\bigl(Q_1 m + m^2 \max_{1 \le u \le X}\tau(u)\bigr) && \text{(by~(2))}.
+\end{align*}
+Dividing by $(\eta m)^2$ and summing $(X/B_1)^2 |\mathcal{S}_{Q_1, B_1}|$ over dyadic $B_{\min}/2 < B_1 \le 2\sqrt{X}$ and $Q_1 \le 2B_1$ via~\cite[Lemma~2.3]{Companion} proves~(3).
+\end{proof}
+
+\subsection{Mass localization onto the retained shell}
+\label{subsec:mass-localization}
+
+\begin{proposition}[High-shell $L^2$ mass localization for $F_R$]
+\label{prop:prime-shell-mass}
+Fix $0 < c < 1/6$, put $a = 1/2 - c$ and $g_c = 1/4 - 3c/2 > 0$, choose $0 < s \le g_c/20$, and set
+\begin{equation}
+\label{eq:ps-exponents}
+\xi = \frac{s}{10000}, \quad \eta = x^{-\xi}, \quad B_0 = x^{a - s}, \quad \delta = \frac{c}{2} + s, \quad d_* = \frac{1 + a}{2} - s = \frac{3}{4} - \delta, \quad V = x^{d_*}.
+\end{equation}
+Let $R = \lfloor x^{1/3}\rfloor$, $f = f_R$, and $F = F_R$. Under the hypotheses:
+\begin{itemize}
+\item $A \subset [X, 2X] \cap \mathbb{Z}$ has $m = \#A \ge x^a$, with shells
+\[
+\mathcal{H} = \mathcal{S}_\eta(A) \cap \{B(\alpha) \ge B_0\}, \qquad
+\mathcal{H}^+ = \mathcal{H} \cap \{|F(\alpha)| \ge 2V\},
+\]
+\item $\gamma_0 \ge x^{1 - \xi/4}$, and either $(f * f)(n) \le -\gamma_0$ on $A$ or $(f * f)(n) \ge \gamma_0$ on $A$,
+\end{itemize}
+for all sufficiently large $X$ (uniformly in $A$ and $\gamma_0$):
+\begin{enumerate}
+\item $|\mathcal{S}_\eta(A)| \le (\eta^2 m)^{-1} \le x^{2\xi - a}$, and
+\[
+\sup_{\alpha \in \mathcal{H}} |S_{g_R}(\alpha)| \le x^{1 - a + s + \xi};
+\]
+\item one has
+\[
+\int_{\mathcal{H}} |F(\alpha)|^2\,d\alpha \ge \frac{\gamma_0}{4}, \qquad
+\int_{\mathcal{H}^+} |F(\alpha)|^2\,d\alpha \ge \frac{\gamma_0}{8};
+\]
+\item for every $\alpha \in \mathcal{H}^+$ and every integer $1 \le d \le X$,
+\[
+|G_d(\alpha)| \ge V.
+\]
+\end{enumerate}
+\end{proposition}
+
+Fourier inversion against $A$ gives $\int_{\mathbb{T}} |F|^2 |\widehat{A}| \ge \gamma_0 m$ (cf.~\cite{BrudernKawadaWooley2000,AlthoferChenPerelliPintz2026}).
+Discarding $\mathbb{T} \setminus \mathcal{S}_\eta(A)$, low arcs $B < B_0$, and values $|F| < 2V$ concentrates mass on $\mathcal{H}^+$, where $|G_d| \ge V$.
+
+\begin{proof}
+\emph{Step 1. Spectrum size and model cap.}
+On $\mathcal{H}$ one has $B(\alpha) \ge x^{a - s}$, so $x/B(\alpha) \le x^{1 - a + s}$; Lemmas~\ref{lem:offset-count}(1) and~\ref{lem:model-properties}(4) give~(1).
+
+\emph{Step 2. Trimming to $\mathcal{H}^+$.}
+Summing $(f * f)(n)$ over $A$ gives $\gamma_0 m \le \int_{\mathbb{T}} |F|^2 |\widehat{A}|$.
+Off $\mathcal{S}_\eta(A)$, Lemma~\ref{lem:model-properties}(3) gives $\int_{\mathbb{T} \setminus \mathcal{S}_\eta(A)} |F|^2 |\widehat{A}| \ll \eta m x L \le \frac{1}{4}\gamma_0 m$, leaving $\int_{\mathcal{S}_\eta(A)} |F|^2 \ge \frac{3}{4}\gamma_0$ via $|\widehat{A}| \le m$.
+Lemma~\ref{lem:centered-arc-bounds}(2)~\cite{Alpoge2026,GRHLean2026} bounds the two removed pieces:
+\begin{align*}
+\int_{\mathcal{S}_\eta(A) \cap \{B(\alpha) < B_0\}} |F(\alpha)|^2\,d\alpha
+&\le |\mathcal{S}_\eta(A)|\, x^{1 + 2\xi} B_0 \le x^{1 - s + 4\xi} \le \frac{\gamma_0}{2}, \\
+\int_{\mathcal{H} \setminus \mathcal{H}^+} |F(\alpha)|^2\,d\alpha
+&\le 4V^2 |\mathcal{S}_\eta(A)| \le 4 x^{1 - 2s + 2\xi} \le \frac{\gamma_0}{8}.
+\end{align*}
+Subtracting both bounds from $\frac{3}{4}\gamma_0$ proves~(2), supplying the shell mass for Section~\ref{sec:rank-one}.
+
+\emph{Step 3. Step-center bound.}
+On $\mathcal{H}$, Lemma~\ref{lem:model-properties}(5) gives $\sup_{d \le X} |F - G_d| \le x^{1 - a + s + 2\xi} \le V$ ($d_* - (1 - a + s) \ge 18s > 2\xi$), giving~(3) on $\mathcal{H}^+$.
+\end{proof}
+
+\begin{proposition}[Multi-branch mixed test and usable shell for general whole factors]
+\label{prop:general-usable-shell}
+\leavevmode
+\begin{enumerate}
+\item \emph{Multi-branch mixed test.} Let $f^{(i)},W^{(i)}$ be complex sequences supported in $[1,Y]$, with transforms $F^{(i)},\widehat{W^{(i)}}$, and fix real coefficients $\beta_i$ for $1\le i\le r_{\mathrm{br}}$. Let $A\subseteq[X,2X]\cap\mathbb Z$ have size $m\ge1$. Suppose that, for every $n\in A$,
+\[
+ \sum_i\beta_i\operatorname{Re}(W^{(i)}*f^{(i)})(n)\le-c_0X
+\]
+for some $c_0>0$, or that the sum is everywhere at least $c_0X$. Then
+\[
+\sum_{i=1}^{r_{\mathrm{br}}} |\beta_i| \int_{\mathbb{T}} |F^{(i)}(\alpha)|\,\bigl|\widehat{W^{(i)}}(\alpha)\bigr|\,|\widehat{A}(\alpha)|\,d\alpha \ge c_0 X m.
+\]
+\item \emph{(Usable shell for an abstract whole factor.)} Fix reals $a > 0$, $\nu_0 > 0$, $\delta_{\mathrm{low}} > 0$, $0 < \epsilon_{\mathrm{env}} < \frac{1}{2}\min(\nu_0, a)$, $K_0 \ge 0$, and $B_\eta > K_0$, and set $B_{\min} = x^{\nu_0}$ and $\eta = L^{-B_\eta}$. Let $(F, \{F_d\}_{1 \le d \le X})$ on $\mathbb{T}$ and $W : \mathbb{N} \to \mathbb{C}$ on $[1, Y]$ satisfy, for large $X$:
+\begin{itemize}
+\item[\textbf{(N)}] $\int_{\mathbb{T}} |F(\alpha)|^2\,d\alpha \ll X L^{K_0}$ and $\int_{\mathbb{T}} |\widehat{W}(\alpha)|^2\,d\alpha \ll X L^{K_0}$;
+\item[\textbf{(L)}] for every $A \subset [X, 2X] \cap \mathbb{Z}$ with $m = \#A \ge x^a$,
+\[
+\int_{\mathcal{S}_\eta(A) \cap \{B(\alpha) < B_{\min}\}} |F(\alpha)|^2\,d\alpha \ll X^{1 - \delta_{\mathrm{low}}};
+\]
+\item[\textbf{(E)}] for every $\alpha \in \mathbb{T}$ with $B(\alpha) \ge B_{\min}$,
+\[
+\sup_{1 \le d \le X} |F(\alpha) - F_d(\alpha)| \le x^{\epsilon_{\mathrm{env}}} \frac{x}{B(\alpha)}.
+\]
+\end{itemize}
+Then for every fixed $c_1 > 0$, large $X$, and $A \subset [X, 2X] \cap \mathbb{Z}$ with $m = \#A \ge x^a$ obeying $\int_{\mathbb{T}} |F(\alpha)|\,|\widehat{W}(\alpha)|\,|\widehat{A}(\alpha)|\,d\alpha \ge c_1 X m$, the shell
+\[
+U = \Bigl\{\alpha \in \mathcal{S}_\eta(A) \cap \{B(\alpha) \ge B_{\min}\} : |F(\alpha)| > 2 x^{\epsilon_{\mathrm{env}}}\frac{x}{B(\alpha)}\Bigr\}
+\]
+satisfies
+\[
+\int_U |F(\alpha)|\,\bigl|\widehat{W}(\alpha)\bigr|\,d\alpha \ge \frac{c_1}{4} X,
+\qquad
+|F(\alpha)| \le 2|F_d(\alpha)| \quad (\forall \alpha \in U,\ \forall 1 \le d \le X).
+\]
+\item \emph{(Verification for centered primes.)} For $\nu_0 = 1/60$, $R_0 = \lfloor x^{1/30}\rfloor$, $0 < 2\epsilon_{\mathrm{env}} < 1/60$, $a > 1/60 + 2\epsilon_{\mathrm{env}}$ (so $2\epsilon_{\mathrm{env}} < \min(\nu_0, a)$), $K_0 = 2$, and $B_\eta = 5$, $(F_0, \{G_d\}_{1 \le d \le X})$ and any $W$ on $[1, Y]$ with $|W(n)| \ll \ell$ satisfy \textbf{(N)}, \textbf{(L)}, and \textbf{(E)} with $\delta_{\mathrm{low}} = a - 1/60 - 2\epsilon_{\mathrm{env}} > 0$.
+\end{enumerate}
+\end{proposition}
+
+Cutting $|F(\alpha)|$ above the variable envelope $2x^{1+\epsilon_{\mathrm{env}}}/B(\alpha)$ replaces the constant threshold $2V$.
+Lemma~\ref{lem:offset-count}(3) bounds the discarded region by $o(X)$, while~\textbf{(E)} guarantees $|F| \le 2|F_d|$ on $U$.
+
+\begin{proof}
+\emph{Step 1. Multi-branch test.}
+Fourier inversion on $A$ and the triangle inequality prove~(1).
+
+\emph{Step 2. Usable shell $U$.}
+Write $\mathcal S'=\mathcal S_\eta(A)\cap\{B\ge B_{\min}\}$. The complement of $\mathcal S_\eta(A)$ costs at most $\eta m\|F\|_2\|\widehat W\|_2=o(Xm)$ by \textbf{(N)}. The low arcs inside the spectrum cost at most
+\[
+ m\Bigl(\int_{\mathcal S_\eta(A)\cap\{B<B_{\min}\}}|F|^2\Bigr)^{1/2}
+       \|\widehat W\|_2=o(Xm)
+\]
+by \textbf{(L)}. On $\mathcal S'$ use $|\widehat A|\le m$ and divide by $m$ to obtain $\int_{\mathcal S'}|F|\,|\widehat W|\ge c_1X/2$.
+With $\epsilon_* = \frac{1}{2}(\min(\nu_0, a) - 2\epsilon_{\mathrm{env}}) > 0$, Lemma~\ref{lem:offset-count}(3) gives
+\begin{align*}
+\int_{\mathcal{S}' \setminus U} |F(\alpha)|^2\,d\alpha
+&\le 4 x^{2\epsilon_{\mathrm{env}}} \int_{\mathcal{S}'} \Bigl(\frac{x}{B(\alpha)}\Bigr)^2\,d\alpha && \text{(definition of $U$)} \\
+&\le \eta^{-2} x^{1 + 2\epsilon_{\mathrm{env}} + o(1)}\bigl(x^{-\nu_0} + x^{-a}\bigr) \ll X^{1 - \epsilon_*} && \text{(Lemma~\ref{lem:offset-count}(3))}.
+\end{align*}
+Cauchy--Schwarz gives $\int_{\mathcal{S}' \setminus U} |F|\,|\widehat{W}| = o(X)$, while~\textbf{(E)} gives $|F_d| > \frac{1}{2}|F|$ on $U$, proving~(2).
+
+\emph{Step 3. Centered primes.}
+Lemma~\ref{lem:model-properties}(3),~(5) gives~\textbf{(N)},~\textbf{(E)}, and on $B < x^{1/60}$ ($q \le R_0$), Lemma~\ref{lem:centered-arc-bounds}(1)~\cite{Alpoge2026,GRHLean2026} gives $\int_{\mathcal{S}_\eta(A) \cap \{B < x^{1/60}\}} |F_0|^2 \ll L^{16} x^{1 + 1/60 - a} \le x^{1 - \delta_{\mathrm{low}}}$.
+\end{proof}
+
+\section{The rank-one mechanism and the exponent \texorpdfstring{$1/3$}{1/3}}
+\label{sec:rank-one}
+
+Weighting a bilinear Schur test by $|\widehat{A}|^2$ evaluates each row in terms of differences in $A - A$ divisible by $n' \sim N$.
+When $N$ lies below $m = \#A$, the diagonal cannot dominate the row, isolating a common step $d \le X/N$ contradicted by Proposition~\ref{prop:grh-step-variance}(2).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.46\textwidth}p{0.24\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Scale} \\
+\hline
+$K_l(y),\, w_l(j)$ & Fej\'er kernel and tent $(1 - |j|/l)_+$ & $l = 2M$, $K_l \ge 0$ \\
+$\rho_A(h)$ & difference count $\{t - t' = h\}$ on $A^2$ & $\rho_A(0) = m$ \\
+$M,\, N,\, J_N$ & side scales ($MN \le Y$) and $[N, 2N) \cap \mathbb{Z}$ & $N \le m X^{-s}$ \\
+$C_{M,N}(\alpha, \gamma)$ & $\sum_{n, n' \in J_N} K_{2M}(n\alpha - n'\gamma)$ & symmetric, $\ge 0$ \\
+$\mathcal{W}_{A,M,N}(\alpha)$ & Schur row $\int_{\mathbb{T}} |\widehat{A}(\gamma)|^2 C_{M,N}\,d\gamma$ & cutoff $v_0 N m^2$ \\
+$\mathcal{T}_A(N),\, h_\tau$ & triples $n' \mid (t - t')$ ($t \neq t'$) and $(t - t')/n'$ & $\#\le D_\tau m^2$, $|h_\tau| \le \frac{X}{N}$ \\
+$D_\tau,\, v_0,\, \Gamma$ & divisor cap, row density, $2D_\tau/v_0$ & small powers of $X$ \\
+$T_{\mathrm{I}},\, T_{\mathrm{thin}},\, \mathcal{T}$ & Type~I sum, thin piece, bilinear family & $\#\mathcal{T} \ll L^2$ or $\le x^\xi$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{The weighted Schur inequality and a common near-period}
+\label{subsec:weighted-schur}
+
+For $l \ge 1$, define Fej\'er's kernel $K_l(y) \ge 0$ and tent weights $w_l(j)$ by
+\[
+K_l(y) = \frac{1}{l}\Bigl|\sum_{j=0}^{l-1} e(jy)\Bigr|^2 = \sum_{j=-l}^{l} w_l(j)e(jy), \qquad
+w_l(j) = \Bigl(1 - \frac{|j|}{l}\Bigr)_+.
+\]
+For finite $A \subset \mathbb{Z}$ and integers $M, N \ge 1$, set $\rho_A(h) = \#\{(t, t') \in A^2 : t - t' = h\}$ and $J_N = [N, 2N) \cap \mathbb{Z}$, and define
+\[
+C_{M,N}(\alpha, \gamma) = \sum_{n, n' \in J_N} K_{2M}(n\alpha - n'\gamma), \qquad
+\mathcal{W}_{A,M,N}(\alpha) = \int_{\mathbb{T}} |\widehat{A}(\gamma)|^2 C_{M,N}(\alpha, \gamma)\,d\gamma.
+\]
+
+\begin{lemma}[The $|\widehat{A}|^2$-weighted Schur inequality]
+\label{lem:weighted-schur}
+Let $A \subset \mathbb{Z}$ be nonempty with $m = \#A$, let $M, N \ge 1$ be integers, let $\eta > 0$, and let $E \subseteq \mathcal{S}_\eta(A)$ be measurable ($\int_\varnothing = 0$, $\sup_\varnothing \mathcal{W}_{A,M,N} = 0$).
+Then $\mathcal{W}_{A,M,N}(\alpha) \ge 0$ on $\mathbb{T}$, with difference-row expansion
+\begin{equation}
+\label{eq:weighted-row-identity}
+\mathcal{W}_{A,M,N}(\alpha) = \sum_{n, n' \in J_N} \sum_{j=-2M}^{2M} w_{2M}(j)\,\rho_A(jn')\,e(jn\alpha).
+\end{equation}
+Moreover, for complex sequences $(a_k)_{k \sim M}$ and $(b_n)_{n \sim N}$, with $\|a\|_2^2 = \sum_{k \sim M} |a_k|^2$, $\|b\|_\infty = \max_{n \sim N} |b_n|$, and $T_0(\alpha) = \sum_{k \sim M}\sum_{n \sim N} a_k b_n e(kn\alpha)$,
+\begin{equation}
+\label{eq:weighted-schur}
+\int_E |T_0(\alpha)|^2\,d\alpha
+\le \frac{4\|a\|_2^2 \|b\|_\infty^2}{(\eta m)^2} \sup_{\alpha \in E} \mathcal{W}_{A,M,N}(\alpha).
+\end{equation}
+\end{lemma}
+
+Majorizing $\mathbf{1}_{k \sim M}$ by a tent weight forms the nonnegative symmetric kernel $C_{M,N}(\alpha, \gamma)$.
+Inserting $\mathbf{1}_E(\gamma) \le |\widehat{A}(\gamma)|^2 / (\eta m)^2$ extends the row integral to $\mathbb{T}$, where orthogonality evaluates it exactly.
+
+\begin{proof}
+\emph{Step 1. Row identity.}
+Here $K_{2M} \ge 0$ gives $\mathcal{W}_{A,M,N} \ge 0$, and integrating $|\widehat{A}(\gamma)|^2$ against $K_{2M}(n\alpha - n'\gamma)$ imposes $t - t' = jn'$, giving~\eqref{eq:weighted-row-identity}.
+
+\emph{Step 2. Tent majorization.}
+Assume $|E|, \|T_0\|_{L^2(E)} > 0$, let $\int_E |z|^2 = 1$, and put $m_0 = \lfloor 3M/2\rfloor$.
+Since $\mathbf{1}_{k \sim M}(k) \le 4w_{2M}(k - m_0)$, substituting $k = m_0 + j$ forms $e(m_0(n\alpha - n'\gamma)) K_{2M}(n\alpha - n'\gamma)$, and Cauchy--Schwarz in $k$ with $2|z(\alpha)z(\gamma)| \le |z(\alpha)|^2 + |z(\gamma)|^2$ yields
+\begin{align*}
+\Bigl|\int_E T_0(\alpha)\overline{z(\alpha)}\,d\alpha\Bigr|^2
+&\le 4\|a\|_2^2 \|b\|_\infty^2 \iint_{E \times E} |z(\alpha)|\,|z(\gamma)|\,C_{M,N}(\alpha, \gamma)\,d\alpha\,d\gamma && \text{(tent majorization)} \\
+&\le 4\|a\|_2^2 \|b\|_\infty^2 \int_E |z(\alpha)|^2 \Bigl(\int_E C_{M,N}(\alpha, \gamma)\,d\gamma\Bigr)\,d\alpha && \text{(symmetry of $C_{M,N}$)}.
+\end{align*}
+This bounds the bilinear norm via a single coefficient-independent row integral.
+
+\emph{Step 3. Spectral insertion.}
+Bounding $\mathbf{1}_E(\gamma) \le |\widehat{A}(\gamma)|^2 / (\eta m)^2$ on $E \subseteq \mathcal{S}_\eta(A)$ and setting $z = T_0 / \|T_0\|_{L^2(E)}$ proves~\eqref{eq:weighted-schur}.
+\end{proof}
+
+\begin{lemma}[Fine divisibility triples and common near-period]
+\label{lem:fine-triples}
+Let $A \subset [X, 2X] \cap \mathbb{Z}$ have $m = \#A \ge 1$, let $M, N \ge 1$ be integers, and set
+\[
+\mathcal{T}_A(N) = \bigl\{\tau = (t, t', n') \in A \times A \times J_N : t \neq t',\ n' \mid (t - t')\bigr\}, \qquad
+h_\tau = \frac{t - t'}{n'} \in \mathbb{Z} \setminus \{0\}.
+\]
+\begin{enumerate}
+\item If $\max_{1 \le j \le X} \tau(j) \le D_\tau$, then
+\[
+\#\mathcal{T}_A(N) \le D_\tau m^2, \qquad 1 \le |h_\tau| \le \frac{X}{N} \quad (\forall \tau \in \mathcal{T}_A(N)).
+\]
+\item For every $\Gamma > 0$ and $\alpha \in \mathbb{T}$,
+\[
+\mathcal{W}_{A,M,N}(\alpha) \le N\Bigl(N m + \#\bigl\{\tau \in \mathcal{T}_A(N) : \|h_\tau\alpha\| \le \Gamma / N\bigr\} + \frac{\#\mathcal{T}_A(N)}{2\Gamma}\Bigr).
+\]
+\item Under the hypotheses:
+\begin{itemize}
+\item $v_0 > 0$, $D_\tau \ge \max_{1 \le j \le X} \tau(j)$, $\Gamma = 2D_\tau / v_0$, and $N \le \frac{1}{4}v_0 m$,
+\item $G \subseteq \mathbb{T}$ is measurable with $\mathcal{W}_{A,M,N}(\alpha) \ge v_0 N m^2$ on $G$,
+\end{itemize}
+every $\alpha \in G$ has at least $\frac{1}{2}v_0 m^2$ triples $\tau \in \mathcal{T}_A(N)$ obeying $\|h_\tau\alpha\| \le \Gamma/N$, and:
+\begin{enumerate}
+\item for any nonnegative integrable $\mu : G \to [0, \infty)$ with $\int_G \mu > 0$, some $\tau \in \mathcal{T}_A(N)$ with $d = |h_\tau| \in [1, X/N]$ obeys
+\[
+\int_{G \cap \{\alpha \in \mathbb{T} : \|d\alpha\| \le \Gamma/N\}} \mu(\alpha)\,d\alpha \ge \frac{v_0}{2D_\tau} \int_G \mu(\alpha)\,d\alpha;
+\]
+\item if $|G| > 0$, at least $\frac{1}{4}v_0 m^2$ triples $\tau \in \mathcal{T}_A(N)$ satisfy
+\[
+\bigl|\{\alpha \in G : \|h_\tau\alpha\| \le \Gamma/N\}\bigr| \ge \frac{v_0}{4D_\tau}|G|.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+Summing over $n \in J_N$ in~\eqref{eq:weighted-row-identity} converts each off-diagonal phase into $D_{J_N}(h_\tau\alpha)$.
+When $N \le \frac{1}{4}v_0 m$, the diagonal and distant phases fall below $\frac{1}{4}v_0 N m^2$, so averaging over $\mathcal{T}_A(N)$ isolates one step $d = |h_\tau|$.
+
+\begin{proof}
+\emph{Step 1. Divisor count.}
+Each $1 \le |t - t'| \le X$ has at most $D_\tau$ divisors $n' \in J_N$ and $|h_\tau|N \le X$, giving~(1).
+
+\emph{Step 2. Geometric-sum bound.}
+Summing over $n \in J_N$ in~\eqref{eq:weighted-row-identity} gives
+\[
+\mathcal{W}_{A,M,N}(\alpha)
+= N^2 m + \sum_{n' \in J_N} \sum_{0 < |j| \le 2M} w_{2M}(j)\,\rho_A(jn')\,D_{J_N}(j\alpha).
+\]
+This groups the $n$-sum into Dirichlet kernels at $j = h_\tau$; applying~\eqref{eq:geom-bound} split at $\|h_\tau\alpha\| \le \Gamma/N$ gives~(2).
+
+\emph{Step 3. Averaging.}
+The diagonal and distant triples each spend at most $v_0 m^2/4$ after division by $N$. Thus at least $v_0m^2/2$ triples are aligned at each point of $G$. Integrating this count against $\mu$ and dividing by the number of triples proves (3)(a). For (3)(b), the combined measure from triples with window measure less than $v_0|G|/(4D_\tau)$ is at most $v_0m^2|G|/4$. The remaining triples must contribute at least that much, and each contributes at most $|G|$.
+\end{proof}
+
+\subsection{Closing decomposed weights against whole factors}
+\label{subsec:general-closing}
+
+On $\mathcal{S}' = \mathcal{S}_\eta(A) \cap \{B(\alpha) \ge B_{\min}\}$, let $T_{\mathrm{I}}(\alpha) = \sum_{k=1}^K \sum_u c_k(u)e(ku\alpha)$ have each $c_k$ a combination of $\le C_0$ interval indicators in $[1, Y/k]$ of total weight $\le X^\epsilon$.
+Lemmas~\ref{lem:second-approx}(2) and~\ref{lem:offset-count}(1),~(3) give (\cite[Lemma~4.5]{Companion}, \texttt{Goldbach.sr3\_typeI\_mass}; Section~7)
+\[
+\int_{\mathcal{S}'} |T_{\mathrm{I}}(\alpha)|^2\,d\alpha
+\ll C_0^2 \eta^{-2} X^{2\epsilon + o(1)}\Bigl(\frac{K^2}{m} + \frac{X}{B_{\min}} + \frac{X}{m}\Bigr).
+\]
+If $K\le X^{(1+a)/2-r}$, $m\ge X^a$, $\eta=L^{-B_\eta}$ with $B_\eta$ fixed, and $2\epsilon<\min(2r,\nu_0,a)$ for $B_{\min}=x^{\nu_0}$, the bound saves a power of $X$.
+
+\begin{proposition}[General branch bound and rank-one closing]
+\label{prop:general-branch-closing}
+Fix exponents $0 < a < 1/2$, $\nu_0 > 0$, $r > 0$, $\lambda > 0$, $\epsilon > 0$ with $r > 4\lambda$ and $\lambda > 11\epsilon$, together with $0 < \epsilon_{\mathrm{env}} < \frac{1}{2}\min(\nu_0, a)$, $K_0 \ge 0$, $B_\eta > K_0$, $\delta_{\mathrm{low}} > 0$, $\delta_{\mathrm{thin}} > 0$, and $\kappa_0 > 2\lambda$, and set $B_{\min} = x^{\nu_0}$ and $\eta = L^{-B_\eta}$.
+Suppose $(F, \{F_d\}_{1 \le d \le X})$ and $W : \mathbb{N} \to \mathbb{C}$ (on $[1, Y]$) satisfy \textbf{(N)}, \textbf{(L)}, and \textbf{(E)} of Proposition~\ref{prop:general-usable-shell}(2), together with:
+\begin{itemize}
+\item[\textbf{(Wn)}] there exist $C_{\mathrm{win}} > 0$ and $K_{\mathrm{win}} \ge 0$ such that for all $1 \le d \le X$, $0 \le w \le 1/2$, measurable $G \subseteq \mathbb{T}$, and measurable $\mathcal{Z} : \mathbb{T} \to \mathbb{C}$ with $|\mathcal{Z}| \le 2|F_d|$ on $G$,
+\[
+\int_{G \cap \{\alpha \in \mathbb{T} : \|d\alpha\| \le w\}} |\mathcal{Z}(\alpha)|^2\,d\alpha
+\le C_{\mathrm{win}} X L^{K_{\mathrm{win}}}\Bigl(\max\Bigl(w, \frac{d}{X}\Bigr) + X^{-\kappa_0}\Bigr);
+\]
+\item[\textbf{(D)}] $\widehat{W} = T_{\mathrm{thin}} + \sum_{T \in \mathcal{T}} T$, where $\#\mathcal{T} \ll L^2$, every $A \subset [X, 2X] \cap \mathbb{Z}$ with $\#A \ge x^a$ obeys
+\[
+\int_{\mathcal{S}_\eta(A) \cap \{B(\alpha) \ge B_{\min}\}} |T_{\mathrm{thin}}(\alpha)|^2\,d\alpha \ll X^{1 - \delta_{\mathrm{thin}}},
+\]
+and each $T \in \mathcal{T}$ has integer sides $M \ge 2$, $N \in \mathbb{N}$ ($MN \le Y$, $X^r/2 < N \le X^{a - \lambda}/4$) with
+\[
+T(\alpha) = \sum_\xi \lambda_\xi \sum_{k \sim M}\sum_{s \sim N} a_\xi(k)b_\xi(s)e(ks\alpha)
+\qquad \Bigl(\sum_\xi |\lambda_\xi| \le X^\epsilon,\ |a_\xi(k)|, |b_\xi(s)| \le X^\epsilon\Bigr).
+\]
+\end{itemize}
+Then:
+\begin{enumerate}
+\item \emph{(Single-branch upper bound.)} For every $c_1 > 0$, large $X$, and $A \subset [X, 2X] \cap \mathbb{Z}$ with $m = \#A \ge x^a$,
+\[
+\int_{\mathbb{T}} |F(\alpha)|\,\bigl|\widehat{W}(\alpha)\bigr|\,|\widehat{A}(\alpha)|\,d\alpha < c_1 X m.
+\]
+\item \emph{Multi-branch target exclusion.} Fix a finite family $(f_X^{(i)},W_X^{(i)})$ ($1\le i\le r_{\mathrm{br}}$, $F_X^{(i)}=\widehat{f_X^{(i)}}$) satisfying the hypotheses at exponent $a$ with constants independent of $X$. Fix real $\beta_i$ and $c_0>0$. If
+\[
+\sum_i\beta_i\operatorname{Re}(W_X^{(i)}*f_X^{(i)})(n)\le-c_0 X \qquad (\text{or }\ge c_0 X)
+\]
+on $\mathcal B(X)\subseteq[X,2X]\cap\mathbb Z$ for all large $X$, then for large $X$,
+\[
+\#\mathcal{B}(X) < \lceil x^a\rceil.
+\]
+\item \emph{(Closing for admissible minorants.)} If $W = (W_X)$ is admissible at exponent $a$ (\cite[Definition~4.4]{Companion}) with fixed constants obeying~\cite[4.3]{Companion}, then for large $X$ and $0 \le c_0 \le c/(4C_W)$,
+\[
+E_{\mathrm{dyad}}(X) < \lceil x^a\rceil,
+\qquad
+\#\Bigl\{n \in [X, 2X] \cap 2\mathbb{Z} : r_0(n) \le \frac{c_0 n}{\log^2 n}\Bigr\} \le \lceil x^a\rceil - 1.
+\]
+\end{enumerate}
+\end{proposition}
+
+This is a routine application of Proposition~\ref{prop:general-usable-shell}, Lemmas~\ref{lem:weighted-schur}--\ref{lem:fine-triples}, and~\textbf{(Wn)} ($N \ll X^{4\lambda}L^{O(1)}$, Section~7); see \cite[Proposition~4.6]{Companion} and the Lean declaration \texttt{Goldbach.ds6\_no\_subset\_of}.
+
+\subsection{Heath-Brown's identity and the proofs at exponent \texorpdfstring{$1/3$}{1/3}}
+\label{subsec:proof-third}
+
+In Proposition~\ref{prop:prime-shell-mass} ($R = \lfloor x^{1/3}\rfloor$, $f = f_R$, $F = F_R$), set the box exponents
+\[
+u = a - 2s, \qquad r = \frac{u}{2}, \qquad b = \frac{1}{4} + \frac{c}{2} + 3s.
+\]
+Heath-Brown's identity~\cite{HeathBrown1982}, Lemma~\ref{lem:second-approx}(2), and modes modulo $2N + 1$ (\cite[Lemma~4.8]{Companion}, \texttt{Goldbach.\allowbreak ps\_box\_package\_of}) yield $l \le x^\xi$ pieces
+\[
+T_i(\alpha) = \sum_{h=0}^{2N_i} \lambda_h T_{i,h}(\alpha), \qquad
+T_{i,h}(\alpha) = \sum_{k \sim M_i}\sum_{n \sim N_i} a_h(k)b_h(n)e(kn\alpha),
+\]
+satisfying $\sup_{B(\alpha) \ge B_0} |F - \sum_{i=1}^l T_i| \le x^\xi V$ ($\int_{\mathcal{H}} |F - \sum_{i=1}^l T_i|^2 \le x^{1 - 2s + 5\xi}$ for $\#A \ge x^a$) and
+\begin{equation}
+\label{eq:hb-piece-bounds}
+M_i \ge 2, \quad M_i N_i \le Y, \quad x^r \le N_i \le 2^8 x^u \le m x^{-s}, \quad
+\lambda_h > 0, \quad \sum_{h=0}^{2N_i} \lambda_h \le x^\xi, \quad |a_h|, |b_h| \le x^\xi.
+\end{equation}
+Since $b < u$ for $c < 1/6$, every surviving box keeps $N_i \le m x^{-s}$ down to $a > 1/3$.
+
+\begin{theorem}[Exceptional set, two-sided asymptotic, and prime-pair multiplicity at $1/3$]
+\label{thm:third-all}
+\leavevmode
+\begin{enumerate}
+\item For every real $\theta > 1/3$, there exists $C_\theta > 0$ such that
+\[
+E_{\mathrm{dyad}}(X) \le C_\theta X^\theta \quad (\forall X \ge 3),
+\qquad
+E(X) \le C_\theta X^\theta \quad (\forall X \ge 1).
+\]
+\item For every real $\theta > 1/3$, there exist $\delta > 0$ and $C > 0$ such that for all integers $X \ge 3$,
+\[
+\#\bigl\{n \in [X, 2X] \cap \mathbb{Z} : \bigl|R(n) - n\,\mathfrak{S}_{\lfloor X^{1/3}\rfloor}(n)\bigr| > X^{1 - \delta}\bigr\} \le C X^\theta.
+\]
+\item For every real $\theta > 1/3$, there exists $C > 0$ such that for all integers $X \ge 3$,
+\[
+\#\Bigl\{n \in [X, 2X] \cap 2\mathbb{Z} : r_0(n) < \frac{n}{4\log^2 n}\Bigr\} \le C X^\theta.
+\]
+\end{enumerate}
+\end{theorem}
+
+Pruning bad Schur rows on $\mathcal{H}^+$ via Lemma~\ref{lem:weighted-schur} leaves a piece $T_i$ with large good-row measure $|G|$.
+Lemma~\ref{lem:fine-triples} then extracts a common step $d \le X/N$ contradicting Proposition~\ref{prop:grh-step-variance}(2).
+
+\begin{proof}
+\emph{Step 1. Shell localization.}
+Fix $0 < c < 1/6$, $a = 1/2 - c$, $s = g_c/20$, $R = \lfloor x^{1/3}\rfloor$, and $\gamma_0 = x^{1 - \xi/4}$.
+If $A \subset [X, 2X] \cap \mathbb{Z}$ ($m = \lceil x^a\rceil$) obeys $(f_R * f_R)(n) \le -\gamma_0$ on $A$ (or $\ge \gamma_0$), Proposition~\ref{prop:prime-shell-mass}(2)--(3)~\cite{Alpoge2026,GRHLean2026} gives $\int_{\mathcal{H}^+} |F|^2 \ge \gamma_0/8$ and $|G_d| \ge V$ on $\mathcal{H}^+$.
+
+\emph{Step 2. Pruning bad rows.}
+For $T_1, \dots, T_l$ ($l \le x^\xi$) in~\eqref{eq:hb-piece-bounds}, set $v_0 = x^{-20\xi}$, $D_\tau = x^\xi$, $\Gamma = 2x^{21\xi}$, and $G_{T_i} = \{\alpha \in \mathcal{H}^+ : \mathcal{W}_{A,M_i,N_i}(\alpha) \ge v_0 N_i m^2\}$.
+Lemma~\ref{lem:weighted-schur} gives
+\begin{align*}
+\int_{\mathcal{H}^+ \setminus G_{T_i}} |T_{i,h}(\alpha)|^2\,d\alpha
+&\le \frac{4 M_i x^{4\xi}}{(\eta m)^2} \cdot v_0 N_i m^2 \le 8 x^{1 - 14\xi} && \text{($M_i N_i \le 2x$)}, \\
+\int_{\mathcal{H}^+ \setminus \bigcup_{i=1}^l G_{T_i}} \Bigl|\sum_{i=1}^{l} T_i(\alpha)\Bigr|^2\,d\alpha
+&\le 8 x^{1 - 10\xi} && \text{(Minkowski over $h, i$)}.
+\end{align*}
+With the residual $x^{1 - 2s + 5\xi}$ and $\|F\|_\infty^2 \le x^{3/2 + 2\xi}$ (Lemma~\ref{lem:centered-arc-bounds}(2)~\cite{Alpoge2026,GRHLean2026}), some $G := G_{T_i}$ with sides $(M, N)$ satisfies
+\[
+\int_{\bigcup_{i=1}^l G_{T_i}} |F(\alpha)|^2\,d\alpha \ge \frac{\gamma_0}{16}, \qquad
+|G| \ge \frac{1}{16} x^{-1/2 - 3.25\xi}.
+\]
+
+\emph{Step 3. Step variance contradiction.}
+Since $N \le m x^{-s} \le \frac{1}{4}v_0 m$, Lemma~\ref{lem:fine-triples}(3)(a) ($\mu \equiv 1$) gives $d = |h_\tau| \in [1, X/N]$ with $|\{\alpha \in G : \|d\alpha\| \le \Gamma/N\}| \ge \frac{1}{32}x^{-1/2 - 24.25\xi}$.
+Applying Proposition~\ref{prop:grh-step-variance}(2)~\cite{Alpoge2026,GRHLean2026} to $\mathcal{Z} \equiv 2V \le 2|G_d|$ gives
+\begin{align*}
+\frac{1}{8} V^2 x^{-1/2 - 24.25\xi}
+&\le 4V^2 \bigl|\{\alpha \in G : \|d\alpha\| \le \Gamma/N\}\bigr| && \text{(near-period lower bound)} \\
+&\le C_{\mathrm{var}} X L^4 \frac{\Gamma}{N} \le 2 x^{1 + 22\xi} N^{-1} && \text{($d/X \le \Gamma/N \le 1/2$)},
+\end{align*}
+forcing $x^r \le N \ll x^{2\delta + 46.25\xi}$ against $r - 2\delta = 170000\xi$.
+
+\emph{Step 4. Consequences.}
+Given $\theta>1/3$, take $a=\min(\theta,5/12)$ and let $\delta_{\rm as}=\xi/8$. At most $2\lceil x^a\rceil-2$ integers satisfy $|(f_R*f_R)(n)|\ge x^{1-\xi/4}$, by the two sign cases. The $O(X^{5/6}L^4)$ error in Lemma~\ref{lem:prime-signed-gap}(1) is $o(X^{1-\delta_{\rm as}})$, and $X^{1-\xi/4}=o(X^{1-\delta_{\rm as}})$, so every target in (2) lies in that count for large $X$. Lemma~\ref{lem:prime-signed-gap}(3) puts both exceptional sets in the negative sign case. Increase the constants to cover the finite remaining scales, and apply Lemma~\ref{lem:dyadic-quarter-reduction}(1) to the classical count.
+\end{proof}
+
+\section{The hereditary additive-energy inequality}
+\label{sec:hereditary-energy}
+
+Weighting by the $2k$-th moment $|\widehat{A}|^{2k}$ replaces $m = \#A \ge 1$ by the effective size (in $[1, m^k]$, with $m \ge X^{a/k}$ if $M_k(A) \ge X^a$)
+\[
+M_k(A) = \frac{m^{2k}}{E_k(A)}.
+\]
+Note $E_k(B) \le E_k(A)$ for $B \subseteq A$.
+Writing the tuple sum $\sigma(\mathbf{a}) = \sum_{i=1}^k a_i \in [kX, 2kX]$ on $A^k$ gives $\widehat{A}(\alpha)^k = \sum_{\mathbf{a} \in A^k} e(\sigma(\mathbf{a})\alpha)$, so orthogonality gives
+\begin{equation}
+\label{eq:moment-parseval}
+\int_{\mathbb{T}} |\widehat{A}(\alpha)|^{2k}\,d\alpha = E_k(A).
+\end{equation}
+This expresses $E_k(A)$ as the $L^{2k}$ moment of $\widehat{A}$.
+
+Put $D_k = \max_{1 \le u \le kX} \tau(u)$ and $\mathcal{S}' = \mathcal{S}_\eta(A) \cap \{B(\alpha) \ge B_{\min}\}$, and define ($\rho_{A,k}(0) = E_k(A)$)
+\begin{gather*}
+\rho_{A,k}(h) = \#\bigl\{(\mathbf{a}, \mathbf{b}) \in A^k \times A^k : \sigma(\mathbf{a}) - \sigma(\mathbf{b}) = h\bigr\}, \\
+\mathcal{W}_{A,k,M,N}(\alpha) = \int_{\mathbb{T}} |\widehat{A}(\gamma)|^{2k} C_{M,N}(\alpha, \gamma)\,d\gamma.
+\end{gather*}
+Applying Lemmas~\ref{lem:offset-count} and~\ref{lem:weighted-schur}--\ref{lem:fine-triples} to $\widehat{A}^k$ (\cite[Lemma~5.1]{Companion}, \texttt{Goldbach.\allowbreak EnergyK.\allowbreak weighted\_\allowbreak schur\_map}) gives:
+\begin{itemize}
+\item $|\mathcal{S}_\eta(A)| \le (\eta^{2k} M_k(A))^{-1}$, offset moment $\le 2Q_1^2 E_k(A) + 2Q_1 m^{2k} D_k$, and
+\[
+\int_{\mathcal{S}'} \Bigl(\frac{X}{B(\alpha)}\Bigr)^2\,d\alpha
+\ll \eta^{-2k} L^2 D_k X\Bigl(\frac{1}{B_{\min}} + \frac{1}{M_k(A)}\Bigr);
+\]
+\item the $k$-tuple difference-row identity and Schur bound ($E \subseteq \mathcal{S}_\eta(A)$):
+\begin{gather*}
+\mathcal{W}_{A,k,M,N}(\alpha) = \sum_{n, n' \in J_N} \sum_{j=-2M}^{2M} w_{2M}(j)\,\rho_{A,k}(jn')\,e(jn\alpha), \\
+\int_E |T_0(\alpha)|^2\,d\alpha \le \frac{4\|a\|_2^2 \|b\|_\infty^2}{(\eta m)^{2k}} \sup_{\alpha \in E} \mathcal{W}_{A,k,M,N}(\alpha);
+\end{gather*}
+\item on tuple triples $\mathcal{T}_{A,k}(N)$ ($1 \le |h_\tau| \le kX/N$, $\#\mathcal{T}_{A,k}(N) \le D_\tau m^{2k}$ for $D_\tau \ge D_k$), under $N \le \frac{1}{4}v_0 M_k(A)$, $\Gamma = 2D_\tau/v_0$, and $\mathcal{W}_{A,k,M,N} \ge v_0 N m^{2k}$ on $G$, a step $d = |h_\tau| \in [1, kX/N]$ with
+\[
+\int_{G \cap \{\alpha \in \mathbb{T} : \|d\alpha\| \le \Gamma/N\}} \mu(\alpha)\,d\alpha \ge \frac{v_0}{2D_\tau} \int_G \mu(\alpha)\,d\alpha
+\]
+(yielding $1/3$ hereditary energy in~\cite[Theorem~5.3]{Companion}).
+\end{itemize}
+
+\begin{proposition}[General hereditary-energy transfer for decomposed weights and quarter coverings]
+\label{prop:general-energy-transfer}
+Fix an integer $k \ge 1$, and let $0 < a < 1/2$, $\nu_0, r, \lambda, \epsilon, \epsilon_{\mathrm{env}}, K_0, B_\eta, \delta_{\mathrm{low}}, \delta_{\mathrm{thin}}, \kappa_0$, $B_{\min} = x^{\nu_0}$, and $\eta = L^{-B_\eta}$ satisfy the parameter conditions of Proposition~\ref{prop:general-branch-closing}.
+\begin{enumerate}
+\item \emph{(Effective-size branch bound.)} Suppose $(F, \{F_d\}_{1 \le d \le X})$ and $W : \mathbb{N} \to \mathbb{C}$ (on $[1, Y]$) satisfy \textbf{(N)}, \textbf{(E)}, and \textbf{(Wn)} of Proposition~\ref{prop:general-branch-closing}, and for large $X$ and nonempty $A \subset [X, 2X] \cap \mathbb{Z}$ with $M_k(A) \ge x^a$:
+\begin{itemize}
+\item[\textbf{($\mathrm{L}_k$)}] $\displaystyle\int_{\mathcal{S}_\eta(A) \cap \{B(\alpha) < B_{\min}\}} |F(\alpha)|^2\,d\alpha \ll_k X^{1 - \delta_{\mathrm{low}}}$;
+\item[\textbf{($\mathrm{D}_k$)}] $\widehat{W} = T_{\mathrm{thin}} + \sum_{T \in \mathcal{T}} T$, with $\mathcal{T}$ as in Proposition~\ref{prop:general-branch-closing} and
+\[
+\int_{\mathcal{S}_\eta(A) \cap \{B(\alpha) \ge B_{\min}\}} |T_{\mathrm{thin}}(\alpha)|^2\,d\alpha \ll_k X^{1 - \delta_{\mathrm{thin}}}.
+\]
+\end{itemize}
+(In particular, \textbf{($\mathrm{L}_k$)} holds for $F_0$ when $\nu_0 = 1/60$, $0 < 2\epsilon_{\mathrm{env}} < 1/60$, $a > 1/60 + 2\epsilon_{\mathrm{env}}$, and $0 < \delta_{\mathrm{low}} \le a - 1/60 - 2\epsilon_{\mathrm{env}}$, and whenever $\int_{\{B(\alpha) < B_{\min}\}} |F|^2 \ll X^{1 - \delta_{\mathrm{low}}}$ globally; \textbf{($\mathrm{D}_k$)} holds for any Type~I sum $T_{\mathrm{I}}$ as in \cite[Lemma~4.5]{Companion} with $K \le X^{(1+a)/2 - r}$, $4\epsilon < \min(2r, \nu_0, a)$, and $0 < \delta_{\mathrm{thin}} \le \kappa_1 = \frac{1}{2}\min(2r, \nu_0, a) - 2\epsilon$, plus any thin piece saving $\delta_{\mathrm{thin}}$ on $\mathcal{S}_\eta(A) \cap \{B \ge B_{\min}\}$.)
+Then for every $c_1 > 0$, large $X$, and nonempty $A \subset [X, 2X] \cap \mathbb{Z}$ with $m = \#A$ and $M_k(A) \ge x^a$,
+\[
+\int_{\mathbb{T}} |F(\alpha)|\,\bigl|\widehat{W}(\alpha)\bigr|\,|\widehat{A}(\alpha)|\,d\alpha < c_1 X m.
+\]
+\item \emph{Quarter-to-dyadic energy transfer.} Fix a finite family $(f_Z^{(i)},W_Z^{(i)})$ ($1\le i\le r_{\mathrm{br}}$) obeying part~(1) at exponent $a$ for all large $Z$ with uniform constants, and fix real $\beta_i$ and $c_0>0$. Suppose that for all large $Z$,
+\[
+\sum_{i=1}^{r_{\mathrm{br}}} \beta_i \operatorname{Re}\bigl(W_Z^{(i)} * f_Z^{(i)}\bigr)(n) \le -c_0 Z \qquad \bigl(\forall n \in \mathcal{T}_{\mathrm{qtr}}(Z)\bigr).
+\]
+Then for every real $\beta > a$, there exists an integer $X_0 \ge 1$ such that for all integers $X \ge X_0$, subsets $A \subseteq \mathcal{E}_{\mathrm{dyad}}(X)$, and reals $\kappa \ge 0$,
+\[
+E_k(A) \ge (\#A)^{2k} X^{-\beta},
+\qquad
+\bigl(E_k(A) \le \kappa (\#A)^k \implies (\#A)^k \le \kappa X^\beta\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+Inserting the three $2k$-moment bounds into branch closing rules out $M_k(A) \ge x^a$ because $m^{2k}$ cancels identically.
+Covering $[X, 2X]$ by five quarter pieces and applying $E_k(B_*) \le E_k(A)$ to the largest piece then gives~(2).
+
+\begin{proof}
+\emph{Step 1. Log-factor checks.}
+Since $|\mathcal{S}_\eta(A)| \le L^{2k B_\eta} x^{-a}$, Lemmas~\ref{lem:centered-arc-bounds}(1)~\cite{Alpoge2026,GRHLean2026} and~\ref{lem:second-approx}(2) incur $L^{2k B_\eta + 6}$ losses absorbed into $x^{1 - \delta_{\mathrm{low}}}$ and $X^{1 - \kappa_1}$.
+
+\emph{Step 2. Effective-size closing.}
+Suppose $M_k(A) \ge x^a$ and $\int_{\mathbb{T}} |F|\,|\widehat{W}|\,|\widehat{A}| \ge c_1 X m$.
+The moment $(X/B)^2$ bound isolates $U = \{\alpha \in \mathcal{S}' : |F(\alpha)| > 2x^{1+\epsilon_{\mathrm{env}}}/B(\alpha)\}$ with $\int_U |F|\,|\widehat{W}| \ge \frac{c_1}{4}X$ and $|F| \le 2|F_d|$.
+For $v_0 = X^{-\lambda}$, $D_\tau = X^\lambda$, $\Gamma = 2X^{2\lambda}$, and $G_T = \{\alpha \in U : \mathcal{W}_{A,k,M,N}(\alpha) \ge v_0 N m^{2k}\}$, the moment Schur bound cancels $m^{2k}$:
+\[
+\int_{U \setminus G_T} |T_\xi(\alpha)|^2\,d\alpha
+\le \frac{4M X^{4\epsilon}}{(\eta m)^{2k}}\, v_0 N m^{2k}
+\le 8 L^{2k B_\eta} X^{1 + 4\epsilon - \lambda}.
+\]
+On the complement of the union of the $G_T$, take the $\ell^1$ mode sum for each rectangle, then use Minkowski over the $O(L^2)$ rectangles. The squared mode bound becomes $O(X^{1+6\epsilon-\lambda}L^{O_k(1)})$ after the mode sum, which saves a power. By \textbf{($\mathrm D_k$)} and Cauchy--Schwarz with \textbf{(N)}, the thin piece and all these bad-row pieces contribute $o(X)$ to the mixed integral. Cauchy--Schwarz with $\|\widehat W\|_2^2\ll XL^{K_0}$ gives mass $\gg XL^{-K_0}$ of $|F|^2$ on the union, so one $G_T$ carries $\gg XL^{-K_0-2}$.
+
+Since $N\le v_0M_k(A)/4$ and the divisor bound is uniform up to $kX$, moment averaging gives a step $1\le d\le kX/N$ which retains $\gg X^{1-2\lambda}L^{-K_0-2}$ on the window of width $w=\Gamma/N$. Eventually $N>k$, $\Gamma\ge k$ and $w\le1/2$, hence $d\le X$ and $d/X\le w$. By \textbf{(Wn)} the retained mass is at most
+\[
+C_{\rm win}XL^{K_{\rm win}}\Bigl(\frac{2X^{2\lambda}}{N}+X^{-\kappa_0}\Bigr).
+\]
+As $\kappa_0>2\lambda$, the second term is negligible. This forces $N\ll X^{4\lambda}L^{K_0+K_{\rm win}+2}$, contrary to $N>X^r/2$.
+
+\emph{Step 3. Five-piece covering.}
+For the fixed finite branch family with coefficients $\beta_i$ independent of $Z$, apply Proposition~\ref{prop:general-usable-shell}(1) and part~(1) with $c_1=c_0/(1+\sum_i|\beta_i|)$. This gives $Z_*\ge4$ so $(\#B)^{2k}<Z^a E_k(B)$ on nonempty $B\subseteq\mathcal T_{\rm qtr}(Z)$ for $Z\ge Z_*$. The assertion for empty $A$ is immediate.
+For $X \ge Z_*$ and nonempty $A \subseteq \mathcal{E}_{\mathrm{dyad}}(X)$, Lemma~\ref{lem:dyadic-quarter-reduction}(2) covers $A$ by $B_0 = A \cap \{X\}$ and $B_{j+1} = A \cap \mathcal{T}_{\mathrm{qtr}}(Z_j)$ ($Z_* \le Z_j \le 2X$).
+Choosing $B_*$ with $\#A \le 5\,\#B_*$, $E_k(B_*) \le E_k(A)$ gives
+\begin{align*}
+(\#A)^{2k} &\le 5^{2k} (\#B_*)^{2k} && \text{(pigeonhole over $5$ pieces)} \\
+&\le 5^{2k} (2X)^a E_k(A) \le X^\beta E_k(A) && \text{(for $5^{2k} 2^a \le X_0^{\beta - a}$)}.
+\end{align*}
+For the singleton piece $B_*=\{X\}$ the middle bound uses $E_k(B_*)=1$; for any other piece it follows from the lower-quarter bound. If $E_k(A)\le\kappa(\#A)^k$, combine it with $(\#A)^{2k}\le X^\beta E_k(A)$ and divide by $(\#A)^k>0$.
+\end{proof}
+\section{Sieve weights with marked divisors}
+\label{sec:marked-sieve}
+
+In Section~\ref{sec:rank-one}, Heath-Brown's identity~\cite{HeathBrown1982} stalls at exponent $1/3$. When $a<1/3$, balanced trilinear terms near $X^{1/3}$ have no factor in $[X^r,X^{a-\lambda}]$.
+
+We instead keep one prime-like factor whole and mark prime tuples on an $X^t$-rough weight. Only the unmarked cofactor is expanded up to a small power $x^r$ of $X$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.46\textwidth}p{0.23\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Scale} \\
+\hline
+$Z=\lceil x^t\rceil,\ \mathcal{S}_{<Z}$ & roughness cutoff ($0<t\le 1/3$) and smooth set & $Z\asymp X^t$ \\
+$\Omega(n)$ & prime factors with multiplicity ($\Omega(1)=0$) & $\le k_0$ on marks \\
+$J_X,\ J_{X,k}$ & support interval and $\{u:ku\in J_X\}$ & lengths $X$, $X/k$ \\
+$D_0=x^r,\ U_{Z,D_0},\ V_{Z,D_0}$ & stopping scale, smooth prefix, stopped sum & $D_0=X^r$ small \\
+$B_{\min},\ \eta,\ \Gamma$ & cutoffs $x^{1/60}$, $L^{-5}$, factor $2x^{2\lambda}$ & $X^{1/60}$, $L^{-5}$, $X^{2\lambda}$ \\
+$f_V,\ F_V,\ G_{V,d},\ \mathcal{D}_a$ & centered whole factor, step sum, weight class & $\|F_V\|_2^2\ll XL^2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Marked rough weights and the Buchstab prefix identity}
+\label{subsec:buchstab-prefix}
+
+Let $\Omega(n)$ count prime factors of $n\ge 1$ with multiplicity ($\Omega(1)=0$). For $Z\ge 2$, define the set of $Z$-smooth integers by
+\[
+\mathcal{S}_{<Z}=\{e\ge 1:p<Z\text{ for every prime }p\mid e\}.
+\]
+
+\begin{definition}[Marked rough weight]
+\label{def:marked-rough-weight}
+Fix real exponents $0<t\le 1/3$ and $h\ge 0$, an integer $k_0\ge 1$, and real endpoints $0<\beta_0<\gamma_0\le 1$. For each integer $X\ge 3$, set the roughness cutoff $Z=\lceil x^t\rceil$ (a fixed power of $X$) and the support interval
+\[
+J_X=(\lfloor\beta_0 x\rfloor,\lfloor\gamma_0 x\rfloor]\cap\mathbb{Z}
+\]
+of length of order $X$. A \emph{marked rough weight} on $J_X$ of roughness $t$, mark level $h$, and multiplicity cap $k_0$ is an $X$-indexed family $W=W_X:\mathbb{N}\to\mathbb{R}$ ($X\ge 3$) given by
+\[
+W(n)=\mathbf{1}_{J_X}(n)\,\Phi_Z(n)\sum_{d\mid n}c(d,n),
+\]
+whose real coefficients $c(d,n)=c_X(d,n)$ satisfy, with every $X^{o(1)}$ bound uniform in $n$, $k$, and $d$ at fixed $(t,h,k_0,\beta_0,\gamma_0)$ in the sense of Section~\ref{subsec:notation}:
+\begin{enumerate}
+\item[\textup{(M1)}] \emph{(Rough bounded marks.)} $c(d,n)=0$ unless $\Phi_Z(d)=1$, $d\le x^h$, and $\Omega(d)\le k_0$ (in particular $d=1$ is permitted).
+\item[\textup{(M2)}] \emph{(Pointwise divisor budget.)} Uniformly for $n\in J_X$,
+\[
+\sum_{d\mid n}|c(d,n)|\le X^{o(1)}.
+\]
+\item[\textup{(M3)}] \emph{(Piecewise-constant quotient variation.)} For every integer $k\ge 1$ and divisor $d\mid k$ with $\Phi_Z(d)=1$ and $\Omega(d)\le k_0$, the quotient set
+\[
+J_{X,k}=\{u\in\mathbb{N}:ku\in J_X\}=(\lfloor\beta_0 x/k\rfloor,\lfloor\gamma_0 x/k\rfloor]\cap\mathbb{Z}
+\]
+partitions into $B\ge 0$ consecutive nonempty half-open integer intervals ($B=0$ when $J_{X,k}=\varnothing$) on each of which $u\mapsto c(d,ku)$ is constant, with $B\le X^{o(1)}$ and the sum of $|c(d,ku)|$ over one representative $u$ per nonempty interval bounded by $X^{o(1)}$, uniformly in $k$ and $d$.
+\end{enumerate}
+\end{definition}
+
+For each rough marked divisor $d\mid n$, set $w=n/d$; then $\Phi_Z(n)=\Phi_Z(w)$. Thus
+\[
+\widehat{W}(\alpha)=\sum_{\substack{1\le d\le x^h\\\Phi_Z(d)=1,\;\Omega(d)\le k_0}}\sum_{w\in J_{X,d}}c(d,dw)\,\Phi_Z(w)\,e(dw\alpha).
+\]
+This reindexing isolates $\Phi_Z(w)$ for the Buchstab expansion in Lemma~\ref{lem:exact-decomposition}.
+
+\begin{lemma}[Buchstab prefix identity]
+\label{lem:buchstab-prefix}
+Let $Z\ge 2$ be an integer and let $D_0>1$ be a real stopping threshold. For every integer $w\ge 1$, define
+\begin{align*}
+U_{Z,D_0}(w)&=\sum_{\substack{e\mid w\\e\in\mathcal{S}_{<Z},\;e<D_0}}\mu(e),\\
+V_{Z,D_0}(w)&=\sum_{\substack{s\mid w\\s\in\mathcal{S}_{<Z},\;\mu(s)\neq 0\\s\ge D_0,\;s/P^-(s)<D_0}}\mu(s)\,\Phi_{P^-(s)}(w/s).
+\end{align*}
+Then for every integer $w\ge 1$,
+\[
+\Phi_Z(w)=U_{Z,D_0}(w)+V_{Z,D_0}(w),
+\]
+and every divisor $s$ contributing to $V_{Z,D_0}(w)$ satisfies
+\[
+D_0\le s<D_0 Z\qquad\bigl(\text{and }D_0\le s<D_0 x^t\text{ when }Z=\lceil x^t\rceil\bigr).
+\]
+\end{lemma}
+
+If $q=P^-(w)<Z$ and $s>1$ divides $w$, then $w/s$ is $P^-(s)$-rough exactly when $q\mid s$. Multiplication by $q$ pairs the unmarked smooth divisors below the stopping threshold with opposite M\"obius signs across the two sums.
+
+\begin{proof}
+\emph{Step~1. Stopping range and why $D_0>1$.}
+Take $s\in\mathcal{S}_{<Z}$ with $s\ge D_0>1$ and $s/P^-(s)<D_0$. Its least prime factor $p:=P^-(s)<Z$ divides $s$, giving
+\[
+D_0\le s=(s/p)p<D_0 p<D_0 Z,
+\]
+and $p<Z$ implies $s<D_0 x^t$ when $Z=\lceil x^t\rceil$. Strictness $D_0>1$ excludes $s=1$ from $V_{Z,D_0}(w)$. At $D_0=1$, the sentinel $P^-(1)=Y+1$ makes $\Phi_{Y+1}(w)=0$ on rough $1<w\le Y$ (\cite[Lemma~6.2]{Companion}).
+
+\medskip\noindent\emph{Step~2. Least-prime pairing.}
+Separate two cases:
+\begin{itemize}
+\item If $\Phi_Z(w)=1$, only $e=1<D_0$ divides $w$ in $\mathcal{S}_{<Z}$, giving $1+0$.
+\item If $\Phi_Z(w)=0$, put $q=P^-(w)<Z$ and let $\mathcal{F}$ be the squarefree divisors of $w$ in $\mathcal{S}_{<Z}$. Every $s\in\mathcal{F}$ above $D_0$ obeys $q\le P^-(s)$, so $\Phi_{P^-(s)}(w/s)=\mathbf{1}_{q\mid s}$ with $P^-(s)=q$ when $q\mid s$.
+\end{itemize}
+In the second case, define
+\[
+\mathcal{A}=\{e\in\mathcal{F}:e<D_0,\ q\nmid e\},\qquad
+\mathcal{C}'=\{s\in\mathcal{F}:q\mid s,\ s/q<D_0\}.
+\]
+Combining the multiples of $q$ from both sums gives
+\begin{align*}
+U_{Z,D_0}(w)+V_{Z,D_0}(w)
+&=\sum_{e\in\mathcal{A}}\mu(e)+\sum_{s\in\mathcal{C}'}\mu(s) && \text{($s<D_0\implies s/q<D_0$)} \\
+&=\sum_{e\in\mathcal{A}}\bigl(\mu(e)+\mu(qe)\bigr)=0 && \text{(bijection $e\mapsto qe$, $\mu(qe)=-\mu(e)$)}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}[Two-factor Buchstab prefix identity]
+\label{cor:two-prefix}
+Let $Z\ge 2$ be an integer, let $D_0>1$ be real, and let $u,v\ge 1$ be integers. Then
+\[
+\Phi_Z(u)\Phi_Z(v)=U_{Z,D_0}(u)U_{Z,D_0}(v)+V_{Z,D_0}(u)\Phi_Z(v)+U_{Z,D_0}(u)V_{Z,D_0}(v).
+\]
+\end{corollary}
+
+Symmetric expansion would multiply two stopped sums. Expanding $\Phi_Z(u)$ first and expanding $\Phi_Z(v)$ only against $U_{Z,D_0}(u)$ keeps each stopped divisor on one coordinate.
+
+\begin{proof}
+Applying Lemma~\ref{lem:buchstab-prefix} to $u$ and then to $v$ in the first term gives
+\[
+\Phi_Z(u)\Phi_Z(v)=U_{Z,D_0}(u)\bigl(U_{Z,D_0}(v)+V_{Z,D_0}(v)\bigr)+V_{Z,D_0}(u)\Phi_Z(v). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Exact Type~I and stopped-rectangle decomposition]
+\label{lem:exact-decomposition}
+Assume:
+\begin{itemize}
+\item $W$ is a marked rough weight on $J_X\subseteq[1,Y]$ with parameters $(t,h,k_0)$;
+\item $r>0$ satisfies $h+r\le 1$, and $X\ge 3$ so that $D_0:=x^r>1$.
+\end{itemize}
+Then for every $\alpha\in\mathbb{T}$,
+\begin{equation}
+\label{eq:exact-decomp}
+\widehat{W}(\alpha)=T_{\mathrm{I}}(\alpha)+\sum_{(M,N)\in\mathcal{R}}R_{M,N}(\alpha),
+\end{equation}
+where:
+\begin{enumerate}
+\item The Type~I sum and its coefficients are
+\begin{align*}
+T_{\mathrm{I}}(\alpha)&=\sum_{1\le k<x^{h+r}}\sum_{u\in J_{X,k}}c_{\mathrm{I}}(k,u)\,e(ku\alpha),\\
+c_{\mathrm{I}}(k,u)&=\sum_{\substack{de=k\\\Phi_Z(d)=1,\;d\le x^h,\;\Omega(d)\le k_0\\e\in\mathcal{S}_{<Z},\;e<x^r}}\mu(e)\,c(d,ku),
+\end{align*}
+and each integer $k$ admits at most one factorization $k=de$ with $\Phi_Z(d)=1$ and $e\in\mathcal{S}_{<Z}$.
+\item With $\mathcal{C}=\{s\in\mathcal{S}_{<Z}:\mu(s)\neq 0,\ s\ge x^r,\ s/P^-(s)<x^r\}$, the set $\mathcal{R}$ consists of all dyadic pairs $(M,N)=(2^i,2^j)$ for which there exist $v\sim M$ and $s\sim N$ with $s\in\mathcal{C}$ and $vs\in J_X$. Every $(M,N)\in\mathcal{R}$ obeys $\#\mathcal{R}\le(1+\lfloor\log_2 Y\rfloor)^2\le 4L^2$ (with $M\ge 2$ whenever $r+t\le\log_x(\beta_0 x/2)$),
+\[
+M\ge 1,\qquad N\ge 1,\qquad MN\le Y,\qquad \frac{1}{2}x^r<N<x^{r+t},
+\]
+and
+\[
+R_{M,N}(\alpha)=\sum_{v\sim M}\sum_{s\sim N}\mathbf{1}_{\mathcal{C}}(s)\,\mu(s)\Bigl(\sum_{\substack{d\mid v\\\Phi_Z(d)=1,\;d\le x^h,\;\Omega(d)\le k_0}}\mathbf{1}_{J_X}(vs)\,c(d,vs)\,\Phi_{P^-(s)}(v/d)\Bigr)e(vs\alpha).
+\]
+\end{enumerate}
+\end{lemma}
+
+Identity~\eqref{eq:exact-decomp} splits $\widehat{W}$ into a prefix below $x^{h+r}$ and $O(L^2)$ dyadic rectangles for Section~\ref{sec:grh-pays}. This is a routine application of Lemma~\ref{lem:buchstab-prefix}; see \cite[Lemma~6.6]{Companion} and the Lean declaration \texttt{Goldbach.ds\_decomposition\_of}.
+
+\subsection{Admissible decomposed weights and whole factors}
+\label{subsec:admissible-weights}
+
+Fix a target exponent $0<a\le 1/3$, stopping exponent $r$, Schur slack $\lambda$, and envelope slack $\epsilon$ obeying
+\begin{equation}
+\label{eq:param-ledger}
+0<11\epsilon<\lambda,\qquad 2\lambda<\frac{1}{120},\qquad 4\lambda+\epsilon<r<a-\lambda,\qquad a>\frac{1}{30}.
+\end{equation}
+Ledger~\eqref{eq:param-ledger} keeps $\epsilon$-losses below $\lambda$ and separates $x^r$ from $x^{a-\lambda}$ in Theorem~\ref{thm:branch-annihilation}. Set the low-arc cutoff $B_{\min}$, spectrum threshold $\eta$ (order $L^{-5}$), and window factor $\Gamma$:
+\[
+B_{\min}=x^{1/60},\qquad \eta=L^{-5},\qquad \Gamma=2x^{2\lambda}.
+\]
+
+\begin{definition}[Admissible whole factor]
+\label{def:whole-factor}
+An \emph{admissible whole factor} at $(a,r,\lambda,\epsilon)$ obeying~\eqref{eq:param-ledger} consists of nonnegative sequences $V,\rho:\mathbb{N}\to\mathbb{R}$ supported in $[1,Y]$ with $\|\rho\|_{\mathrm{BV}}\ll 1$, together with
+\begin{align*}
+f_V&=(V-\rho g_{R_0})\mathbf{1}_{[1,Y]},\qquad F_V=\widehat{f_V},\\
+G_{V,d}(\alpha)&=\sum_{k=1}^{Y}\bigl(V(k)-\rho(k)u_d(k)\bigr)e(k\alpha)\qquad(1\le d\le X),
+\end{align*}
+such that for some constants $C_V>0$, $K_V\in\mathbb{N}$, and $\delta_0>0$, and all sufficiently large $X$:
+\begin{enumerate}
+\item[\textup{(WF1)}] \emph{($L^2$ norm.)}
+\[
+\int_{\mathbb{T}}|F_V(\alpha)|^2\,d\alpha\le C_V X L^2.
+\]
+\item[\textup{(WF2)}] \emph{(Low arcs on the spectrum.)} For every $A\subseteq\mathcal{E}_{\mathrm{dyad}}(X)$ with $\#A=\lceil x^a\rceil$,
+\[
+\int_{\mathcal{S}_\eta(A)\cap\{\alpha\in\mathbb{T}:B(\alpha)<B_{\min}\}}|F_V(\alpha)|^2\,d\alpha\le x^{1-\delta_0}.
+\]
+\item[\textup{(WF3)}] \emph{(Uniform step-center envelope.)} Whenever $B(\alpha)\ge B_{\min}$,
+\[
+\sup_{1\le d\le X}|F_V(\alpha)-G_{V,d}(\alpha)|\le x^{2\epsilon}\frac{X}{B(\alpha)}.
+\]
+\item[\textup{(WF4)}] \emph{(Step-uniform progression window.)} For every integer $1\le d\le X$, real $0\le w\le 1/2$, measurable $U\subseteq\mathbb{T}$, and measurable $\mathcal{Z}:\mathbb{T}\to\mathbb{C}$ obeying $|\mathcal{Z}(\alpha)|\le 2|G_{V,d}(\alpha)|$ on $U$,
+\[
+\int_{U\cap\{\alpha\in\mathbb{T}:\|d\alpha\|\le w\}}|\mathcal{Z}(\alpha)|^2\,d\alpha\le C_V X L^{K_V}\Bigl(\max\Bigl(w,\,\frac{d}{X}\Bigr)+x^{-1/8}\Bigr).
+\]
+\end{enumerate}
+\end{definition}
+
+Bound~(WF4) caps $L^2$ mass on narrow progression arcs in Theorem~\ref{thm:branch-annihilation}.
+
+\begin{lemma}[Centered primes form an admissible whole factor]
+\label{lem:prime-whole-factor}
+Assume~\eqref{eq:param-ledger}. Then the centered prime pair
+\[
+V=\Lambda\mathbf{1}_{[1,Y]},\qquad \rho=\mathbf{1}_{[1,Y]}\qquad(f_V=f_0,\;F_V=F_0,\;G_{V,d}=G_d)
+\]
+is an admissible whole factor with $\delta_0=1/200$ and $K_V=4$.
+\end{lemma}
+
+This is a routine application of Lemma~\ref{lem:model-properties}(3)--(5) and Propositions~\ref{prop:grh-major-arcs}(3),~\ref{prop:grh-step-variance}(2) via~\cite{Alpoge2026,GRHLean2026}; see \cite[Lemma~6.10]{Companion} and the Lean declaration \texttt{Goldbach.ds\_prime\_whole\_of}.
+
+\begin{definition}[Spectrally admissible decomposed weight]
+\label{def:spectrally-admissible}
+Let $(a,r,\lambda,\epsilon)$ satisfy~\eqref{eq:param-ledger}. A real sequence $W:\mathbb{N}\to\mathbb{R}$ supported in $[1,Y]$ belongs to the class $\mathcal{D}_a$ of \emph{spectrally admissible decomposed weights} if there exist constants $C_W,\delta_{\mathrm{th}}>0$ such that for all sufficiently large $X$:
+\begin{enumerate}
+\item[\textup{(D0)}] \emph{($L^2$ norm.)}
+\[
+\int_{\mathbb{T}}|\widehat{W}(\alpha)|^2\,d\alpha\le C_W X L^2.
+\]
+\item[\textup{(D1)}] \emph{(Exact decomposition.)} For all $\alpha\in\mathbb{T}$,
+\[
+\widehat{W}(\alpha)=T_{\mathrm{I}}(\alpha)+\sum_{(M,N)\in\mathcal{R}}R_{M,N}(\alpha)+E(\alpha),
+\]
+where $\#\mathcal{R}\le 4L^2$ and every $(M,N)\in\mathcal{R}$ satisfies
+\[
+M\ge 2,\qquad N\ge 1,\qquad MN\le Y,\qquad \frac{1}{2}x^r<N\le\frac{1}{4}x^{a-\lambda}.
+\]
+\item[\textup{(D2)}] \emph{(Thin non-bilinear pieces.)} For every $A\subseteq\mathcal{E}_{\mathrm{dyad}}(X)$ with $\#A=\lceil x^a\rceil$, writing $\mathcal{S}'=\mathcal{S}_\eta(A)\cap\{\alpha\in\mathbb{T}:B(\alpha)\ge B_{\min}\}$,
+\[
+\int_{\mathcal{S}'}|T_{\mathrm{I}}(\alpha)|^2\,d\alpha\le C_W x^{1-\delta_{\mathrm{th}}},\qquad
+\int_{\mathcal{S}'}|E(\alpha)|^2\,d\alpha\le C_W x^{1-\delta_{\mathrm{th}}}.
+\]
+\item[\textup{(D3)}] \emph{(Factored bilinear mode expansion.)} For every $(M,N)\in\mathcal{R}$, there exist $J\ge 1$, scalars $(c_\nu)_{1\le\nu\le J}\subset\mathbb{C}$, and sequences $a_\nu,b_\nu:\mathbb{N}\to\mathbb{C}$ ($1\le\nu\le J$) such that
+\[
+R_{M,N}(\alpha)=\sum_{\nu=1}^{J}c_\nu\sum_{v\sim M}\sum_{s\sim N}a_\nu(v)\,b_\nu(s)\,e(vs\alpha)\qquad(\alpha\in\mathbb{T}),
+\]
+with mode bounds
+\[
+\sum_{\nu=1}^{J}|c_\nu|\le x^{2\epsilon},\qquad \max_{v\sim M}|a_\nu(v)|\le x^\epsilon,\qquad \max_{s\sim N}|b_\nu(s)|\le x^\epsilon\qquad(1\le\nu\le J).
+\]
+\end{enumerate}
+\end{definition}
+
+Expansion~(D3) decouples $v$ and $s$ into rank-one modes for Lemma~\ref{lem:weighted-schur}, with $E\equiv 0$ in Section~\ref{sec:grh-pays}.
+
+\subsection{Reduction to positivity of a signed combination of marked weights}
+\label{subsec:positivity-reduction}
+
+\begin{lemma}[Profile-smoothed model correlation and subinterval mean transfer]
+\label{lem:profile-model-conv}
+Assume:
+\begin{itemize}
+\item $R_0=\lfloor x^{1/30}\rfloor$, and $\rho:\mathbb{N}\to\mathbb{R}$ is supported in $[1,Y]$ with $\|\rho\|_{\mathrm{BV}}\le C_1$;
+\item $W:\mathbb{N}\to\mathbb{R}$ is supported in $J_X=(\lfloor\beta_0 x\rfloor,\lfloor\gamma_0 x\rfloor]\cap\mathbb{Z}\subseteq[1,Y]$.
+\end{itemize}
+Then:
+\begin{enumerate}
+\item If for every integer $1\le d\le R_0$, coprime residue $b\bmod d$, and subinterval $(l,h]\subseteq J_X$,
+\[
+\Bigl|\sum_{\substack{l<k\le h\\k\equiv b\pmod{d}}}W(k)-\frac{1}{\phi(d)}\sum_{l<k\le h}W(k)\Bigr|\le\mathcal{E}_{\mathrm{cls}}(X),\qquad
+\sum_{\substack{k\in J_X\\\gcd(k,d)>1}}|W(k)|\le\mathcal{E}_{\mathrm{nc}}(X),
+\]
+then for every integer $n\in[X,2X]$,
+\[
+\bigl|(W*(\rho g_{R_0}\mathbf{1}_{[1,Y]}))(n)-\mathfrak{S}_{R_0}(n)\,(W*\rho)(n)\bigr|\ll C_1 R_0 L^2\bigl(\mathcal{E}_{\mathrm{cls}}(X)+\mathcal{E}_{\mathrm{nc}}(X)\bigr).
+\]
+\item If there exist $\mu_W\in\mathbb{R}$ and $\mathcal{E}_{\mathrm{mean}}(X)\ge 0$ such that for every subinterval $(l,h]\subseteq J_X$,
+\[
+\Bigl|\sum_{l<k\le h}(W(k)-\mu_W)\Bigr|\le\mathcal{E}_{\mathrm{mean}}(X),
+\]
+then for every integer $n\in[X,2X]$,
+\[
+\bigl|(W*\rho)(n)-\mu_W\,(\mathbf{1}_{J_X}*\rho)(n)\bigr|\le 2C_1\,\mathcal{E}_{\mathrm{mean}}(X).
+\]
+\end{enumerate}
+\end{lemma}
+
+When $R_0L^2(\mathcal E_{\rm cls}+\mathcal E_{\rm nc})=o(X)$, part~(1) replaces the model convolution by $\mathfrak S_{R_0}(n)(W*\rho)(n)$ up to $o(X)$. Part~(2) then transfers the interval mean by Abel summation. See \cite[Lemma~6.15]{Companion}; the separate Lean declaration \texttt{Goldbach.ds\_profile\_convolution\_of} supplies the stage-specific upper bound.
+
+For $B_0\ge 1$ and signs $s_\beta\in\{-1,+1\}$, condition~\textup{(G1')} of \cite[Lemma~6.17]{Companion} on $\mathcal{T}(X)$ asks that for all $n\in\mathcal{T}(X)$,
+\begin{gather*}
+\sum_{\beta=1}^{B_0}s_\beta\bigl(W_\beta*(\rho_\beta g_{R_0}\mathbf{1}_{[1,Y]})\bigr)(n)\ge c_0 X,\qquad
+\sum_{\beta=1}^{B_0}s_\beta(W_\beta*V_\beta)(n)\le\frac{1}{2}c_0 X,\\
+\sum_{\beta=1}^{B_0}s_\beta(W_\beta*f_{V_\beta})(n)\le-\frac{1}{2}c_0 X,
+\end{gather*}
+where subtraction gives the third inequality.
+
+\begin{proposition}[Reduction of the exceptional-set bound to branch positivity]
+\label{prop:positivity-reduction}
+Assume:
+\begin{itemize}
+\item $(a,r,\lambda,\epsilon)$ obeys~\eqref{eq:param-ledger}, $B_0\ge 1$ is fixed, and $s_1,\dots,s_{B_0}\in\{-1,+1\}$;
+\item $(V_\beta,\rho_\beta)$ are admissible whole factors and $W_\beta\in\mathcal{D}_a$ for $1\le\beta\le B_0$;
+\item for some $c_0>0$ and all sufficiently large $X$, condition~\textup{(G1')} (\cite[Lemma~6.17]{Companion}) holds on $\mathcal{T}_{\mathrm{qtr}}(X)=\{n\in\mathcal{E}_{\mathrm{dyad}}(X):\allowbreak X<n\le X+\lfloor X/4\rfloor\}$ (Section~\ref{subsec:notation}).
+\end{itemize}
+Theorem~\ref{thm:branch-annihilation} gives a dyadic bound
+\[
+E_{\rm dyad}(X)\le C X^a\quad\text{for }X\ge3.
+\]
+At this fixed $a>0$, the geometric induction in Lemma~\ref{lem:dyadic-to-classical} gives
+\[
+E(X)\le C(1-2^{-a})^{-1}X^a\quad\text{for }X\ge1.
+\]
+\end{proposition}
+
+Summing the gap over $A$ via Proposition~\ref{prop:general-usable-shell}(1) and bounding $\mathbb{T}\setminus\mathcal{S}_\eta(A)$ by~(WF1) and~(D0) isolates one branch:
+\[
+\int_{\mathcal{S}_\eta(A)}|F_{V_\beta}(\alpha)|\,\bigl|\widehat{W_\beta}(\alpha)\bigr|\,d\alpha\ge\frac{c_0}{4B_0}X.
+\]
+Apply Theorem~\ref{thm:branch-annihilation} to a lower-quarter subset of size $\lceil x^a\rceil$ and then use the four-quarter cover with its endpoint singleton. See \cite[Proposition~6.19]{Companion} and \texttt{Goldbach.ds6\_no\_subset\_of}.
+
+\section{What the Dirichlet zero-line theorem pays for and the one-factor minorant}
+\label{sec:grh-pays}
+
+The Riemann hypothesis for Dirichlet $L$-functions~\cite{Alpoge2026,GRHLean2026} enters at four points:
+\begin{itemize}
+\item cancelling low Farey arcs in~(WF2) (upper-arc Type~I bounds are elementary);
+\item bounding narrow progression windows uniformly in~(WF4);
+\item counting primes in intervals for rough sums in Subsection~\ref{subsec:rough-means-classes};
+\item bounding cofactor prime character sums in Subsection~\ref{subsec:rough-means-classes}.
+\end{itemize}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.45\textwidth}p{0.23\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Scale} \\
+\hline
+$H\ge 1,\ b_n(p)$ & mesh and cell $\lfloor H\log p/\log n\rfloor$ & order $1$ \\
+$B_*=k_0(H-1)+g_0+1$ & cap on constant slices of $c(d,ku)$ & order $1$ \\
+$\mathcal{S}',\ \mathcal{U}_V$ & upper spectrum and usable shell & subsets of $\mathcal{S}_\eta(A)$ \\
+$v_0=x^{-\lambda},\ D_\tau=x^\lambda$ & high-row factor and divisor cap & small powers of $X$ \\
+$\mathcal{W}_{A,M,N},\ \mathcal{G}_{M,N}$ & difference row and high-row set & $\mathcal{W}\ge v_0 N m^2$ \\
+$g_j(u),\ \omega(u),\ f_t(s)$ & $j$-prime density, Buchstab $\omega$, $t^{-1}\omega(s/t)$ & order $1$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{The Type~I estimate up to the marked level}
+\label{subsec:type-I}
+
+Suppose $W$ obeys~(M1) with $h<1$ and $|c(d,n)|\le C_0\ell$ (order $\log X$). In \cite[Lemma~7.1]{Companion}, $c(d,n)$ varies with $n$ only across cells $b_n(p)$ and $\le g_0$ gates $m_\gamma^{A_\gamma}>n^{B_\gamma}$ ($m_\gamma\mid d$). Monotonicity cuts $J_{X,k}$ into at most
+\[
+B_*:=k_0(H-1)+g_0+1
+\]
+constant slices (\texttt{Goldbach.SieveRange4Pieces.\allowbreak coeff\_intervals}), giving~(M2)--(M3) and $\le B_*$ slices for $c_{\mathrm{I}}(k,\cdot)$.
+
+\begin{proposition}[Pointwise and large-spectrum Type~I bounds for a marked modulus]
+\label{prop:typeI-mass}
+Assume:
+\begin{itemize}
+\item $(a,r,\lambda,\epsilon)$ obeys~\eqref{eq:param-ledger}, and $W$ satisfies \cite[Lemma~7.1]{Companion} with $h<1$ and $h+r\le1$;
+\item $T_{\mathrm{I}}(\alpha)$ is the Type~I sum of Lemma~\ref{lem:exact-decomposition}(1) at stopping threshold $D_0=x^r$.
+\end{itemize}
+Then:
+\begin{enumerate}
+\item For all sufficiently large $X$ and every $\alpha\in\mathbb{T}$ with $B(\alpha)\ge B_{\min}$,
+\[
+|T_{\mathrm{I}}(\alpha)|\ll_{H,k_0,g_0,C_0}L^3\Bigl(x^{h+r}+\frac{X}{B(\alpha)}\Bigr).
+\]
+\item If $h+2r\le\frac{1+a}{2}$, there exists $\delta_{\mathrm{th}}>0$ such that for all sufficiently large $X$ and every subset $A\subseteq[X,2X]\cap\mathbb{Z}$ with $m=\#A\ge x^a$,
+\[
+\int_{\mathcal{S}_\eta(A)\cap\{\alpha\in\mathbb{T}:B(\alpha)\ge B_{\min}\}}|T_{\mathrm{I}}(\alpha)|^2\,d\alpha\ll_{H,k_0,g_0,C_0}x^{1-\delta_{\mathrm{th}}}.
+\]
+\end{enumerate}
+\end{proposition}
+
+Once~\cite{Alpoge2026,GRHLean2026} clears low Farey arcs via~(WF2), multiplier blocks bound each slice of $T_{\mathrm{I}}$ elementarily on $B(\alpha)\ge B_{\min}$. Integrating the square against $|\mathcal{S}_\eta(A)|$ saves a power of $X$ whenever $h+2r\le(1+a)/2$.
+
+\begin{proof}
+\emph{Step~1. Pointwise bound.}
+Set $K=\lceil x^{h+r}\rceil-1$ and let $B_1\le B(\alpha)<2B_1$ be the dyadic scale of $B(\alpha)$. On each block $k\sim K'\le K$, Lemma~\ref{lem:second-approx}(2) across the $\le B_*$ slices of $c_{\mathrm{I}}(k,\cdot)$ gives
+\[
+\sum_{k\sim K'}\Bigl|\sum_{u\in J_{X,k}}c_{\mathrm{I}}(k,u)\,e(ku\alpha)\Bigr|\ll_{H,k_0,g_0,C_0}\ell L\Bigl(K'+\frac{X}{B_1}\Bigr),
+\]
+and summing $O(L)$ blocks yields~(1).
+
+\medskip\noindent\emph{Step~2. Mean-square bound on $\mathcal{S}'$.}
+Squaring~(1) on the upper spectrum $\mathcal{S}'$ gives
+\begin{align*}
+\int_{\mathcal{S}'}|T_{\mathrm{I}}(\alpha)|^2\,d\alpha
+&\ll_{H,k_0,g_0,C_0}L^6\Bigl(x^{2(h+r)}|\mathcal{S}_\eta(A)|+\int_{\mathcal{S}'}\Bigl(\frac{X}{B(\alpha)}\Bigr)^2\,d\alpha\Bigr) && \text{(by~(1))} \\
+&\ll_{H,k_0,g_0,C_0} L^{18}\Bigl(\max_{1\le u\le X}\tau(u)\Bigr) \\
+&\qquad\times\bigl(x^{2(h+r)-a}+x^{1-1/60}+x^{1-a}\bigr) && \text{(Lemma~\ref{lem:offset-count}(1),~(3))}.
+\end{align*}
+Since $2(h+r)-a\le 1-2r$ and $a>1/30$, taking $\delta_{\mathrm{th}}=\min(r,1/120)>0$ gives~(2).
+\end{proof}
+
+\subsection{The Type~II estimate in its window and single-branch annihilation}
+\label{subsec:type-II}
+
+When $h<1$, $r+t<1$, and $h+r\le 1$, each box $(M,N)\in\mathcal{R}$ has $M\ge 2$ eventually. Finite Fourier inversion modulo $2N+1$ (order $N$) and modulo $4Y+5$ (order $X$) separates each slice $I'\subseteq[N,2N)$ and roughness test $\Phi_{P^-(s)}(v/d)$:
+\begin{align*}
+\mathbf{1}_{I'}(s)&=\sum_{j=0}^{2N}\widehat{\mathbf{1}}_{I'}(j)\,e\Bigl(\frac{js}{2N+1}\Bigr),\\
+\Phi_{P^-(s)}(v/d)&=\sum_{\xi=0}^{4Y+4}c'_\xi\,e\Bigl(\frac{\xi(P^-(v/d)-P^-(s))}{4Y+5}\Bigr).
+\end{align*}
+By~\eqref{eq:geom-bound}, both mode series have $\ell^1$ norm $O(L)$, giving~(D3); see \cite[Lemma~7.5]{Companion} and \texttt{Goldbach.\allowbreak ds\_\allowbreak rect\_modes\_of}.
+
+\begin{corollary}[Spectral admissibility of marked rough weights]
+\label{cor:marked-admissible}
+Assume:
+\begin{itemize}
+\item $(a,r,\lambda,\epsilon)$ obeys~\eqref{eq:param-ledger}, and $W$ satisfies \cite[Lemma~7.1]{Companion} with parameters $(t,h,k_0)$;
+\item $|W(n)|\le C_1 L$ for all $n\in J_X$ (in particular if $|W(n)|\le C_1\ell$), and
+\[
+h+2r\le\frac{1+a}{2}\qquad\text{and}\qquad r+t<a-\lambda.
+\]
+\end{itemize}
+Then
+\[
+W\in\mathcal{D}_a\qquad(E\equiv 0).
+\]
+\end{corollary}
+
+Here $r+t<a-\lambda$ places every stopped scale $N$ inside the Type~II window, while $h+2r\le(1+a)/2$ controls $T_{\mathrm{I}}$. This is a routine application of Parseval, Lemma~\ref{lem:exact-decomposition}, Proposition~\ref{prop:typeI-mass}(2), and \cite[Lemma~7.5]{Companion}; see \cite[Corollary~7.6]{Companion} and the Lean declaration \texttt{Goldbach.\allowbreak ds\_\allowbreak rect\_modes\_of}.
+
+\begin{theorem}[Single-branch annihilation in the Type~II window]
+\label{thm:branch-annihilation}
+Assume:
+\begin{itemize}
+\item $(a,r,\lambda,\epsilon)$ satisfies~\eqref{eq:param-ledger};
+\item $(V,\rho)$ is an admissible whole factor (Definition~\ref{def:whole-factor}), and $W\in\mathcal{D}_a$ (Definition~\ref{def:spectrally-admissible}).
+\end{itemize}
+Then for every real $b>0$, there exists an integer $X_1\ge 3$ such that for all $X\ge X_1$ and every subset $A\subseteq\mathcal{E}_{\mathrm{dyad}}(X)$ with $\#A=\lceil x^a\rceil$,
+\[
+\int_{\mathcal{S}_\eta(A)}|F_V(\alpha)|\,\bigl|\widehat{W}(\alpha)\bigr|\,d\alpha\le b X.
+\]
+\end{theorem}
+
+Conditions~(WF2) (from~\cite{Alpoge2026,GRHLean2026}) and~(WF3) isolate $\mathcal{U}_V$, where $N\le\frac{1}{4}x^{a-\lambda}$ beats the $j=0$ Schur diagonal to extract a step $d\le X/N$. Condition~(WF4) (from~\cite{Alpoge2026,GRHLean2026}) then caps $L^2$ mass on narrow progression arcs, contradicting $N>\frac{1}{2}x^r$.
+
+\begin{proof}
+Suppose the integral exceeds $bX$ for arbitrarily large $X$ and some $A$ of size $m=\lceil x^a\rceil$.
+
+\medskip\noindent\emph{Step~1. Localization to the usable shell.}
+On the upper spectrum $\mathcal{S}'$, define
+\[
+\mathcal{U}_V=\Bigl\{\alpha\in\mathcal{S}':|F_V(\alpha)|>2 x^{2\epsilon}\frac{X}{B(\alpha)}\Bigr\}.
+\]
+By~(WF2),~(D0), and Lemma~\ref{lem:offset-count}(3), $\mathcal{U}_V$ retains correlation at least $\frac{b}{2}X$ (\cite[Theorem~7.8]{Companion}). By~(WF3), every $1\le d\le X$ obeys $|F_V|\le 2|G_{V,d}|$ on $\mathcal{U}_V$.
+
+\medskip\noindent\emph{Step~2. Weighted Schur bound off the good union.}
+Put $v_0=x^{-\lambda}$ and $D_\tau=x^\lambda$, and set
+\[
+\mathcal{G}_{M,N}=\{\alpha\in\mathcal{U}_V:\mathcal{W}_{A,M,N}(\alpha)\ge v_0 N m^2\},\qquad
+\mathcal{G}_*=\bigcup_{(M,N)\in\mathcal{R}}\mathcal{G}_{M,N},\qquad
+\mathcal{B}_*=\mathcal{U}_V\setminus\mathcal{G}_*.
+\]
+On $\mathcal{B}_*$ every rectangle has a bad row. The weighted Schur bound for each mode and the $\ell^1$ bound in~(D3) give the first inequality below. Summing the resulting norms over at most $4L^2$ rectangles and adding the thin pieces gives $o(X)$ in the mixed integral by~(WF1). Hence the integral on $\mathcal{G}_*$ is at least $bX/4$. Cauchy--Schwarz and~(D0) give $\int_{\mathcal{G}_*}|F_V|^2\ge b^2 X/(16C_W L^2)$. One high-row set $\mathcal{G}=\mathcal{G}_{M,N}$ carries at least $1/(4L^2)$ of this mass:
+\[
+\|R_{M,N}\|_{L^2(\mathcal{B}_*)}^2\le 8L^{10}x^{1+8\epsilon-\lambda},\qquad
+\int_{\mathcal{G}}|F_V(\alpha)|^2\,d\alpha\ge\frac{b^2}{64 C_W}X L^{-4}.
+\]
+The second bound concentrates $L^2$ mass of $F_V$ on one high-row set $\mathcal{G}$ for Step~3.
+
+\medskip\noindent\emph{Step~3. Common near-period vs.\ progression variance.}
+Since $N\le\frac{1}{4}v_0 m$ and $\tau(j)\le D_\tau$ on $[1,X]$, Lemma~\ref{lem:fine-triples}(3)(a) ($\mu=|F_V|^2$) gives $d=|t-t'|/n'\in[1,X/N]$. Setting $w=2x^{2\lambda}/N\le 1/2$ gives
+\begin{align*}
+\frac{b^2}{128 C_W}x^{1-2\lambda}L^{-4}
+&\le\frac{v_0}{2D_\tau}\int_{\mathcal{G}}|F_V(\alpha)|^2\,d\alpha && \text{(Step~2 lower bound)} \\
+&\le\int_{\mathcal{G}\cap\{\alpha\in\mathbb{T}:\|d\alpha\|\le w\}}|F_V(\alpha)|^2\,d\alpha && \text{(Lemma~\ref{lem:fine-triples}(3)(a))} \\
+&\le C_V X L^{K_V}\Bigl(\frac{2x^{2\lambda}}{N}+x^{-1/8}\Bigr) && \text{(by~(WF4), $d/X\le w$)}.
+\end{align*}
+Since $2\lambda<1/8$, this forces $x^r<2N\ll x^{4\lambda}L^{K_V+4}$, contradicting $r>4\lambda+\epsilon$.
+\end{proof}
+
+\subsection{Rough counts, subinterval means, and residue classes}
+\label{subsec:rough-means-classes}
+
+On $u\ge 1$, define the $j$-prime densities $g_j$, Buchstab's function $\omega$ (order $1$), and the rough density $f_t$ ($s\ge t$) by
+\[
+g_1(u)=\frac{1}{u},\qquad g_{j+1}(u)=\frac{\mathbf{1}_{u>j+1}}{u}\int_j^{u-1}g_j(w)\,dw,\qquad
+\omega(u)=\sum_{j=1}^\infty g_j(u),\qquad f_t(s)=\frac{1}{t}\,\omega\!\Bigl(\frac{s}{t}\Bigr).
+\]
+Delay induction gives $\frac{1}{2}\le\omega(u)\le\frac{3}{5}$ for $u\ge 2$ (\cite[Lemma~7.10]{Companion}), used in Proposition~\ref{prop:buchstab-minorant}.
+
+\begin{lemma}[Rough-number counts in dilated intervals]
+\label{lem:rough-count}
+Fix an integer $J\ge 2$, real numbers $\frac{1}{J+1}\le t<1$ and $0<b_0\le 1$, and $Z=\lceil x^t\rceil$. Then:
+\begin{enumerate}
+\item For every integer $1\le j\le J+1$, all sufficiently large $X$, and every real $T\in[Z,Z^{J+1}]$, writing $N_j(T,Z)=\#\{1\le m\le T:\Phi_Z(m)=1,\ \Omega(m)=j\}$,
+\[
+(\log Z)\,N_j(T,Z)=T\,g_j\!\Bigl(\frac{\log T}{\log Z}\Bigr)+O_J\!\Bigl(\frac{T}{\log Z}+Z\Bigr).
+\]
+\item For every fixed $s_0\in(t,1]$, uniformly for all real $b',c'$ with $b_0\le b'\le c'\le 1$ and all $s\in[s_0,1]$ with $y=x^s$,
+\[
+\sum_{b'y<m\le c'y}\Phi_Z(m)=\frac{(c'-b')y}{\ell}\,f_t(s)+O_{J,t,b_0,s_0}\!\Bigl(\frac{y}{\ell^2}\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+This is a routine application of Proposition~\ref{prop:grh-major-arcs}(2) via~\cite{Alpoge2026,GRHLean2026}; see \cite[Lemma~7.12]{Companion} and the Lean declaration \texttt{Goldbach.ds\_rough\_count\_of}.
+
+\begin{proposition}[Subinterval equidistribution of marked rough weights in residue classes]
+\label{prop:marked-classes}
+Assume $W$ satisfies \cite[Lemma~7.1]{Companion} with roughness $t\in(1/30,1/3]$ and $Z=\lceil x^t\rceil$. Then for all sufficiently large $X$:
+\begin{enumerate}
+\item For every integer $1<d\le R_0=\lfloor x^{1/30}\rfloor$,
+\[
+\sum_{\substack{n\in J_X\\\gcd(n,d)>1}}|W(n)|=0.
+\]
+\item Uniformly for every integer $1\le d\le R_0$, coprime residue $b\bmod d$, and subinterval $(l,h_0]\subseteq J_X$,
+\[
+\Bigl|\sum_{\substack{l<n\le h_0\\n\equiv b\pmod{d}}}W(n)-\frac{1}{\phi(d)}\sum_{l<n\le h_0}W(n)\Bigr|\ll_{H,k_0,g_0,C_0,t}x^{1-t/2}L^4.
+\]
+\end{enumerate}
+\end{proposition}
+
+This is a routine application of $R_0<Z$, character orthogonality, fixed-mark slicing, and Proposition~\ref{prop:grh-major-arcs}(2) via~\cite{Alpoge2026,GRHLean2026} along $q=P^+(n/d')\ge Z$; see \cite[Proposition~7.16]{Companion} and the Lean declaration \texttt{Goldbach.ds\_classes\_of}.
+
+\subsection{One-factor minorants and exponents below \texorpdfstring{$1/3$}{1/3}}
+\label{subsec:one-factor-minorants}
+
+On $I=(X/4,X/2]\cap\mathbb{Z}$ at $t\in(1/6,1/3)$ and $Z=\lceil x^t\rceil$, define the Buchstab minorant (size $O(\ell)$) by
+\[
+W_{\mathrm{B}}(n)=\mathbf{1}_I(n)\,\ell\,\Phi_Z(n)\Bigl(1-\sum_{\substack{p\mid n\\Z\le p\le\sqrt{X/2}}}1\Bigr).
+\]
+Composites $n\in I$ have $P^-(n)\le\sqrt{X/2}$, giving $W_{\mathrm{B}}(n)\le 0$ at mark level $h=1/2<(1+a)/2$.
+
+\begin{proposition}[One-step Buchstab minorants]
+\label{prop:buchstab-minorant}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Purely analytic bound.)} For every real $\theta>\frac{1}{2}e^{-5/6}=0.21729910\ldots$ (in particular $\theta>1/4$), there exists $C>0$ such that for all integers $X\ge 3$,
+\[
+E_{\mathrm{dyad}}(X)\le C X^\theta.
+\]
+\item \emph{(Rational polynomial-enclosure bound.)} Define
+\[
+t_0=\frac{1841084030870174}{10^{16}}=0.1841084030870174.
+\]
+For every real $\theta>t_0$, there exists $C>0$ such that for all integers $X\ge 3$,
+\[
+E_{\mathrm{dyad}}(X)\le C X^\theta.
+\]
+\end{enumerate}
+\end{proposition}
+
+By Lemma~\ref{lem:rough-count}(2), the mean of $W_{\mathrm{B}}$ on $I$ tends to $C_{\mathrm{B}}(t)$. For $\frac{1}{2}e^{-5/6}<t<1/4$, the bounds on $\omega$ give
+\[
+t\,C_{\mathrm{B}}(t)=\omega\!\Bigl(\frac{1}{t}\Bigr)-\int_t^{1/2}\omega\!\Bigl(\frac{1-u}{t}\Bigr)\frac{du}{u}\ge\frac{1}{2}-\frac{3}{5}\log\!\Bigl(\frac{1}{2t}\Bigr)>0.
+\]
+Degree-$36$ rational polynomials on $[1,6]$ certify positivity down to $t_0$:
+\[
+\frac{26}{10^{17}}\le t_0 C_{\mathrm{B}}(t_0)\le\frac{28}{10^{17}},\qquad
+t\,C_{\mathrm{B}}(t)\ge 10^{-16}\quad(t\in[t_0,1/3]).
+\]
+This is a routine application of Proposition~\ref{prop:positivity-reduction} and Section~\ref{sec:grh-pays} via~\cite{Alpoge2026,GRHLean2026}; see \cite[Proposition~7.18]{Companion} and the Lean declaration \texttt{Goldbach.\allowbreak Unconditional.\allowbreak goldbach\_unconditional\_\allowbreak buchstab}.
+
+At $t=23/160$ and mesh $H=960$, replacing single-prime deductions on $I\cap[2,\infty)$ by $A:\mathcal{B}_3\to\mathbb{Z}$ over
+\[
+\mathcal{B}_3=\Bigl\{(b_1,\dots,b_k):1\le k\le 3,\ 138\le b_1\le\dots\le b_k,\ \sum_{r=1}^k(b_r+1)\le 549\Bigr\}
+\]
+and prime-power terms defines $W_3$ (\cite[7.1]{Companion}, \texttt{Goldbach.\allowbreak sr3W}~\cite{GoldbachFrontier}).
+
+\begin{theorem}[Three-prime divisor-weight minorant at exponent $23/160$]
+\label{thm:divisor-weight-23-160}
+For every real number $\theta>23/160$, there exists $C>0$ such that for every integer $X\ge 3$ (and hence $E(X)\le C'_\theta X^\theta$ for every integer $X\ge 1$),
+\[
+E_{\mathrm{dyad}}(X)\le C X^\theta.
+\]
+\end{theorem}
+
+Taking $r=\min(a-\frac{23}{160},\frac{1}{15})/4$ at $h=\frac{549}{960}=\frac{1+23/160}{2}$ gives
+\[
+h+2r\le\frac{1+a}{2},\qquad r+t<a-\lambda\qquad(a>23/160).
+\]
+The three-prime sign check gives $W_3\le0$ on composites, and its marked-mean and rational midpoint estimates give limiting mean $>1/1250$. See \cite[Theorem~7.20]{Companion}. The spectral contracts follow by the preceding Type~I and Type~II estimates, then Proposition~\ref{prop:positivity-reduction} gives the bound. The separate mesh-$1001$ construction gives $1/7$. These two milestones were checked on the development tree; their heavy modules were outside the dated default public rebuild.
+\section{The double sieve and the proof of the main dyadic theorem}\label{sec:double-sieve}
+
+The one-sided Type~I score family has a reported parity obstruction at $33/250$ (Section~\ref{sec:limits}). Marking both summands on complementary intervals lets each slot's overshoot be absorbed by a score in the opposite slot.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\hline
+Symbol & Meaning & Size or range \\
+\hline
+$X,\;\ell,\;L$ & scale ($Y=2X$, $x=X$) and logs & $X\ge 3$ large; $\ell,L\asymp\log X$ \\
+$t,\;Z=\lceil(2X)^t\rceil$ & roughness exponent and cutoff & $t\in(1/8,1/7)\cap\mathbb{Q}$; small power of $X$ \\
+$R_0=\lfloor x^{1/30}\rfloor$ & prime-model truncation & small power of $X$, $R_0<Z$ \\
+$(l_L,u_L),\;(l_R,u_R)$ & left and right slot intervals & $(X/4,X/2)$ and $(X/2,X)$ \\
+$w_\sigma,\;\Delta=X/1000$ & $\max(0,\min(1,\frac{u-l_\sigma}{\Delta},\frac{u_\sigma-u}{\Delta}))$ & trapezoid in $[0,1]$, ramp $\asymp X$ \\
+$\mathcal T_t,\,\mu$ & rough-factor types and their measure & dimension at most $6$ \\
+$\pi,\,P_0,\,U$ & prime type, its indicator, and the constant $1$ & $\mu(\{\pi\})=1$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Rough types and alternating comparison}
+
+Fix $t \in (1/8, 1/7) \cap \mathbb{Q}$, so eight primes $\ge Z$ exceed $2X$. With prime atom $\pi$, set
+\[
+\Delta_k(t):=\Bigl\{x \in [t, 1]^k : x_1 \le \cdots \le x_k,\; \sum_{i=1}^k x_i = 1\Bigr\}\; (2 \le k \le 7),\quad
+\mathcal{T}_t:=\{\pi\} \sqcup \bigsqcup_{k=2}^7 \Delta_k(t).
+\]
+In coordinates $(x_1, \dots, x_{k-1})$ on $\Delta_k(t)$, equip $\mathcal{T}_t$ with
+\begin{equation}\label{eq:type-mean}
+\mu(f):=f(\pi)+\sum_{k=2}^7 \int_{\Delta_k(t)} \frac{f(x_1, \dots, x_k)}{x_1 \cdots x_k}\,dx_1 \cdots dx_{k-1}.
+\end{equation}
+This measure gives $\{\pi\}$ mass~$1$ and supplies the prime-reciprocal density in Proposition~\ref{prop:table-admissible}.
+
+Each squarefree $Z$-rough $u \in (1, 2X]$ factors into $1 \le k \le 7$ primes $Z \le p_1 < \cdots < p_k$. Set $\mathbf{x}(u):=\pi$ for $u$ prime, and for $k \ge 2$ put
+\[
+\mathbf{x}(u):=\Bigl(\frac{\log p_1}{\log u}, \dots, \frac{\log p_k}{\log u}\Bigr) \in \Delta_k(t).
+\]
+Set $\mathrm{slot}(j):=L$ for odd $j$ and $R$ for even $j$. For $f, g : \mathcal{T}_t \to \mathbb{R}$, define
+\[
+[f, g]_L(x, y):=f(x) g(y),\quad [f, g]_R(x, y):=g(x) f(y),
+\]
+placing $f$ in the decomposed slot and $g$ in the whole slot.
+
+\begin{lemma}[Alternating residual comparison]
+\label{lem:alt-comparison}
+Assume:
+\begin{itemize}
+\item $s \ge 2$ is an integer, $D_1, \dots, D_s : \mathcal{T}_t \to \mathbb{R}$ are bounded measurable, and $R_0, \dots, R_s : \mathcal{T}_t \to \mathbb{R}_{\ge 0}$ are defined pointwise on $\mathcal{T}_t$ (including $\pi$, with $(v)_+:=\max(0, v)$) by
+\begin{equation}
+\label{eq:residual-rec}
+R_0:=P_0,\quad R_1:=(D_1 - P_0)_+,\quad R_j:=(R_{j-2} - D_j)_+\; (2 \le j \le s);
+\end{equation}
+\item $\mathcal{O}_L, \mathcal{O}_R \subseteq \mathcal{T}_t$ are measurable, $\tau \in \{s - 1, s\}$ has partner $\tau':=2s - 1 - \tau \in \{s - 1, s\} \setminus \{\tau\}$, and $\Pi \ge 0$ obeys $R_\tau(z) \le \Pi$ for all $z \in \mathcal{O}_{\mathrm{slot}(\tau)}$.
+\end{itemize}
+Define
+\begin{equation}
+\label{eq:alt-kernel}
+K_{\mathrm{alt}}(x, y):=[D_1, P_0]_L(x, y)-\sum_{j=2}^s [D_j, R_{j-1}]_{\mathrm{slot}(j)}(x, y)-\Pi\cdot [U, R_{\tau'}]_{\mathrm{slot}(\tau)}(x, y).
+\end{equation}
+Then:
+\begin{enumerate}
+\item For every $(x, y) \in \mathcal{O}_L \times \mathcal{O}_R$ with $(x, y) \neq (\pi, \pi)$,
+\[
+K_{\mathrm{alt}}(x, y) \le 0.
+\]
+\item With respect to the product measure $\mu \otimes \mu$ on $\mathcal{T}_t \times \mathcal{T}_t$,
+\[
+(\mu \otimes \mu)(K_{\mathrm{alt}}) = \mu(D_1)-\sum_{j=2}^s \mu(D_j)\,\mu(R_{j-1}) - \Pi\,\mu(U)\,\mu(R_{\tau'}).
+\]
+\end{enumerate}
+\end{lemma}
+
+Each step flips slots and clips the residual two steps back against the next table. At step $s$, $\Pi$ absorbs $R_\tau$, and Fubini's theorem gives the mean.
+
+\begin{proof}
+\emph{Step 1. Inductive bound.}
+With $\sigma_j:=\mathrm{slot}(j)$, set
+\[
+S_1:=[D_1, P_0]_L,\quad S_j:=S_{j-1} - [D_j, R_{j-1}]_{\sigma_j}\; (2 \le j \le s).
+\]
+Off $(\pi, \pi)$, we prove $S_j \le [R_j, R_{j-1}]_{\sigma_j}$. At $j = 1$, both vanish if $y \neq \pi$, and $D_1(x) \le R_1(x) R_0(\pi)$ if $y = \pi \neq x$. For $j \ge 2$, as $\sigma_j$ flips $\sigma_{j-1}$ and $R_{j-1} \ge 0$,
+\begin{align*}
+S_j(x, y) &\le [R_{j-1}, R_{j-2}]_{\sigma_{j-1}}(x, y) - [D_j, R_{j-1}]_{\sigma_j}(x, y)&&\text{(induction)} \\
+&= [R_{j-2} - D_j, R_{j-1}]_{\sigma_j}(x, y) \le [R_j, R_{j-1}]_{\sigma_j}(x, y)&&\text{(slot flip, $R_{j-1} \ge 0$)}.
+\end{align*}
+This bounds $S_s$ off $(\pi, \pi)$ for step $s$.
+
+\emph{Step 2. Terminal cap and mean.}
+As $\{s, s - 1\} = \{\tau, \tau'\}$, step $s$ gives $S_s \le [R_\tau, R_{\tau'}]_{\sigma_\tau} \le \Pi[U, R_{\tau'}]_{\sigma_\tau}$ on $\mathcal{O}_L \times \mathcal{O}_R \setminus \{(\pi, \pi)\}$, proving~(1). Fubini's theorem and $\mu(P_0) = 1$ give~(2).
+\end{proof}
+
+For a squarefree rough composite $u=p_1\cdots p_k\le X$ and integers $H\ge1$, $b\ge0$, equality in the next display would give $(\prod_{i\in T}p_i)^H=u^b$. A prime in the complement of $T$ forces $b=0$, and a prime in $T$ then forces $H=0$. Thus (Companion Lemma~8.3)
+\[
+H \sum_{i \in T} \frac{\log p_i}{\log u} \neq b\quad (\varnothing \neq T \subsetneq [k]:=\{1, \dots, k\}).
+\]
+
+\subsection{Columns, linear program, and certificate}
+
+Tables combine a constant term, Type~$\mathrm{I}$ marks below $(1 + t)/2$, and two-smooth-side marks isolating a short prime below $1/8 + t/4$.
+
+\begin{definition}[Knot grid, open types, and table score]\label{def:grid-table}
+Fix $t \in (1/8, 1/7) \cap \mathbb{Q}$.
+\begin{enumerate}
+\item A \emph{valid knot grid} at $t$ is $\mathcal{G} = (H, L_0, h_1, y_2, K_p, K_g, K_a, K_s)$ with integer $H \ge 1$, $L_0, h_1, y_2 \in \mathbb{N}$ obeying
+\[
+\frac{L_0}{H} = t,\quad \frac{h_1}{H} \le \frac{1 + t}{2},\quad \frac{y_2}{H} \le \frac{1}{8} + \frac{t}{4},
+\]
+and strictly increasing $K_p, K_g, K_a, K_s \subseteq \{0, \dots, H\}$ with $\min K_p = L_0$, $h_1 \in K_g$, $y_2 \in [0, L_0] \cup K_p$, and $K_a, K_s \subseteq K_g$.
+\item Set $b_G(u):=\#\{b \in G : b \le H u\}$, $q(u):=\max(b_{K_p}(u) - 1, 0)$, and $x_T:=\sum_{j \in T} x_j$. The \emph{$\mathcal{G}$-open types} $\mathcal{O}(\mathcal{G}) \subseteq \mathcal{T}_t$ consist of $\pi$ and all $x \in \bigsqcup_{k=2}^7 \Delta_k(t)$ obeying
+\[
+H x_i \notin \{y_2\} \cup K_p\; (1 \le i \le k),\quad
+H x_T \notin K_g\; (\varnothing \neq T \subsetneq [k]).
+\]
+\item A \emph{table} $D = (S, L_D)$ has integer $S \ge 1$ and finite $L_D$ on keys $\kappa$: $0$; $\mathtt{I}(\mathbf{b}, \alpha)$ (sorted $\mathbf{b} \in \mathbb{N}^r$, $r \ge 1$, $\alpha \in \{\bot\} \cup \mathbb{N}$); $\mathtt{F}(b)$ ($b \in \mathbb{N}$); and $\mathtt{S}(b, a_1, a_2)$ ($b, a_1 \in \mathbb{N}$, $a_2 \in \{\bot\} \cup \mathbb{N}$). With $c_\kappa:=\sum_{(\kappa, z) \in L_D} z \in \mathbb{Z}$, set $D(\pi):=c_0 / S$, and on $x \in \Delta_k(t)$ ($b_j:=q(x_j)$, $x':=1 - x_i - x_T$) set
+\begin{equation}\label{eq:table-score}
+\begin{aligned}
+S D(x) &:= c_0
+ +\sum_{\varnothing \neq T \subsetneq [k],\, H x_T < h_1} c_{\mathtt{I}((b_j)_{j \in T},\, \alpha)}
+ +\sum_{H x_i < y_2} (2^{k-1} - 2)\, c_{\mathtt{F}(b_i)} \\
+&\quad + \frac{1}{2} \sum_{H x_i < y_2} \sum_{\varnothing \neq T \subsetneq [k]\setminus\{i\}}
+  \Bigl(c_{\mathtt{S}(b_i, a_1, \bot)} + c_{\mathtt{S}(b_i, a_1, a_2)}\Bigr),
+\end{aligned}
+\end{equation}
+with $\alpha:=\bot$ if $\#T = 1$ or $K_a = \varnothing$ (else $b_{K_a}(x_T)$), $a_1:=b_{K_s}(\min(x_T, x'))$, and $a_2:=b_{K_s}(\max(x_T, x'))$.
+\end{enumerate}
+\end{definition}
+
+Formula~\eqref{eq:table-score} is constant on chambers $c \subset \mathcal{O}(\mathcal{G}) \setminus \{\pi\}$, used below and in Proposition~\ref{prop:table-admissible}. Offline, in chamber slacks $r_j \ge 0$, stage LPs solve
+\[
+\max_{\substack{D_1(\pi) = 1 \\ r_1 \ge (D_1)_+ \text{ on } c \neq \pi}} 1+\sum_{c \neq \pi} \mu(c)(D_1 - \lambda_1 r_1),\quad
+\min_{\substack{r_j \ge (R_{j-2} - D_j)_+ \\ r_\tau \le \Pi}} \mu(R_{j-1})\mu(D_j) + \lambda_j\mu(r_j)\; (j \ge 2).
+\]
+Only the integer tables enter the proof. For exceptional $n$, the rough-pair measure $\nu_n$ places mass only off $(\pi,\pi)$. A certificate ($\eta_0>0$) obeys
+\[
+D_1(\pi) = 1,\quad R_\tau \le \Pi \text{ on } \mathcal{O}(\mathcal{G}),\quad
+(\mu \otimes \mu)(K_{\mathrm{alt}}) - \eta_0 \ge b_{\mathrm{cert}} > 0.
+\]
+Lemma~\ref{lem:alt-comparison} then gives $\int K_{\mathrm{alt}}\,d\nu_n\le0$, while the product model mean is positive.
+
+At $t = 29/225$, the witness \texttt{compact225} uses seven knots on mesh $H = 3600$ and four tables at $S = 10^7$ ($115$ entries). In terminal slot $L$ ($\tau = 3$, $\Pi = 6$) with allowance $\eta_0 = 10^{-12}$, its kernel is
+\begin{equation}\label{eq:compact225-kernel}
+K_{\mathrm{alt}}(x, y) = D_1(x)P_0(y)-R_1(x)D_2(y)-D_3(x)R_2(y)-R_3(x)D_4(y)-6\,U(x)R_4(y).
+\end{equation}
+Identity~\eqref{eq:compact225-kernel} gives the five main branches in Theorem~\ref{thm:dyadic-225}; on $1{,}153$ chambers ($9{,}996$ simplices), Lean checks walls, separators, volumes, and cubature~\cite[Section~8.3]{Companion}.
+
+\begin{proposition}[Certificate at $29/225$]
+\label{prop:compact225-cert}
+For the witness \texttt{compact225} at $t = 29/225$ with grid $\mathcal{G}_{225}$, tables $D_1, D_2, D_3, D_4$, terminal slot $L$, and peak $\Pi = 6$:
+\begin{enumerate}
+\item $\mathcal{G}_{225}$ is a valid knot grid at $t = 29/225$, $D_1(\pi) = 1$, and $R_3(z) \le 6$ for all $z \in \mathcal{O}(\mathcal{G}_{225})$.
+\item The five-term alternating kernel~\eqref{eq:compact225-kernel} satisfies $K_{\mathrm{alt}}(x, y) \le 0$ for all $(x, y) \in \mathcal{O}(\mathcal{G}_{225}) \times \mathcal{O}(\mathcal{G}_{225}) \setminus \{(\pi, \pi)\}$ and
+\begin{equation}
+\label{eq:b-cert}
+\begin{aligned}
+(\mu \otimes \mu)(K_{\mathrm{alt}}) - 10^{-12}
+&\ge b_{\mathrm{cert}}:=\frac{23195005217329561118692999615427532526220862146050379}{2 \times 10^{57}} \\
+&> \frac{1}{87000}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Bound~\eqref{eq:b-cert} leaves margin $> 1/87000$ after reserving $10^{-12}$ for guards in Theorem~\ref{thm:dyadic-225}. Exact determinant, separator, and cubature checks prove~(1) and~\eqref{eq:b-cert}; Lemma~\ref{lem:alt-comparison} gives $K_{\mathrm{alt}} \le 0$ off $(\pi, \pi)$. This is a routine application of $\mathbb{Q}$-arithmetic and Lemma~\ref{lem:alt-comparison}; see \cite[Proposition~8.6]{Companion} and the Lean declaration \texttt{Goldbach.DS6.Finite.compact\allowbreak 225\_certificate}.
+
+\subsection{Prime-box whole factors and \texorpdfstring{$L^2$}{L2} bounds}
+
+For $I_i=[\alpha_i,\beta_i)\subseteq[0,2]$ put $I_{i,X}=I_i\cap[\log Z/\ell,\log Y/\ell]$. Define $N_{\mathbf I}$ on all positive integers $v$ and $C_{\mathbf I,X}$ on $y\ge0$, with the same clips on every factor and $C_{\mathbf I,X}(0)=0$. At degree $1$ use $I_1=[0,2)$ and $m_{\mathbf I}=1$; for $2\le k\le7$ define $m_{\mathbf I}$ by the first line below.
+\begin{align*}
+k!\, m_{\mathbf{I}} &:= \int_{\{x_i \in I_i \cap [t, 2],\, \sum x_i = 1\}} \frac{dx_1 \cdots dx_{k-1}}{x_1 \cdots x_k}, \\
+k!\, N_{\mathbf{I}}(X, v) &:= \mu^2(v)\,\#\Bigl\{(p_1, \dots, p_k) \text{ primes} : p_1 \cdots p_k = v,\; \frac{\log p_i}{\ell} \in I_{i,X}\Bigr\}, \\
+k!\, C_{\mathbf{I},X}(y) &:= \int_{\substack{\log u_i / \ell \in I_{i,X} \\ \prod u_i \le y}} \prod_{i=1}^k \frac{du_i}{\log u_i}.
+\end{align*}
+Scaling by $1/k!$ matches prime-box counts with their log-integrals below.
+
+\begin{proposition}[Coarea regularity and admissibility of prime-box whole factors]
+\label{prop:prime-box-whole}
+Assume:
+\begin{itemize}
+\item $t \in (1/8, 1/7) \cap \mathbb{Q}$, $\sigma \in \{L, R\}$, and a finite family $\mathcal{F} = \{(\mathbf{I}, c_{\mathbf{I}})\}$ of boxes $\mathbf{I}$ ($1 \le k \le 7$, $I_1 = [0, 2)$ at $k = 1$) with real weights $c_{\mathbf{I}} \ge 0$;
+\item $\mu_{\mathrm{box}}:=\sum_{(\mathbf{I}, c_{\mathbf{I}}) \in \mathcal{F}} c_{\mathbf{I}} m_{\mathbf{I}}$, and on $v \in [1, Y]$,
+\[
+V(v):=\ell\, w_\sigma(v) \sum_{(\mathbf{I}, c_{\mathbf{I}}) \in \mathcal{F}} c_{\mathbf{I}}\, N_{\mathbf{I}}(X, v),\quad
+\rho(v):=\ell\, w_\sigma(v) \sum_{(\mathbf{I}, c_{\mathbf{I}}) \in \mathcal{F}} c_{\mathbf{I}}\, \bigl(C_{\mathbf{I},X}(v) - C_{\mathbf{I},X}(v - 1)\bigr).
+\]
+\end{itemize}
+Then:
+\begin{enumerate}
+\item \emph{(Profile regularity and limiting density.)} Uniformly for large $X$ (implied constants depending on the weights $c_{\mathbf{I}}$ as well as the boxes),
+\[
+\|\rho\|_{\mathrm{BV}} \ll_{\mathcal{F}, t} 1,\quad
+\sup_{1 \le v \le Y} \bigl|\rho(v) - \mu_{\mathrm{box}}\, w_\sigma(v)\bigr| \ll_{\mathcal{F}, t} \ell^{-1}.
+\]
+\item \emph{(Step-uniform progression variance.)} There exists $K_1 \in \mathbb{N}$ such that for all sufficiently large $X$ and integers $1 \le d \le X$, $H' \ge 1$ with $d H' \le X$, extending $(V - \rho u_d)\mathbf{1}_{[1,Y]}$ by zero outside $[1, Y]$,
+\begin{equation}
+\label{eq:box-step-variance}
+\sum_{z \in \mathbb{Z}} \Bigl|\sum_{j=0}^{H'-1} \bigl(V - \rho u_d\bigr)\mathbf{1}_{[1,Y]}(z + d j)\Bigr|^2
+\ll_{\mathcal{F}, t} L^{K_1}\Bigl(X H' + \frac{X (H')^2}{Z}\Bigr).
+\end{equation}
+\item \emph{(Whole-factor admissibility.)} Under~\eqref{eq:param-ledger}, $(V, \rho)$ is an admissible whole factor (Definition~\ref{def:whole-factor}) with $\delta_0 = 1/200$; globally for all sufficiently large $X$, independent of $A$,
+\[
+\int_{\{\alpha \in \mathbb{T} : B(\alpha) < x^{1/60}\}} |F_V(\alpha)|^2\,d\alpha \le x^{1 - 1/200}.
+\]
+\end{enumerate}
+\end{proposition}
+
+The term $Z^{-1}\ll x^{-1/8}$ gives the residual allowance in~(WF4). See \cite[Proposition~8.7]{Companion} for coarea regularity and the progression variance. Its additive-to-relative-window change follows the argument of~\cite[Section~6.2]{SaffariVaughan1977}; the estimates for the prime boxes use Alp\"oge's theorem~\cite{Alpoge2026,GRHLean2026}. The designated cyclic-grid whole-factor inputs are \texttt{Goldbach.DS6.\allowbreak guarded\_\allowbreak wholeInputs}.
+
+\begin{theorem}[Two-smooth-side $L^2$ estimate on the large spectrum]
+\label{thm:typeI2-shell}
+Assume:
+\begin{itemize}
+\item an integer $k \ge 1$ and reals $a \in (1/8, 1/3]$, $\sigma > 0$, $K_0 \ge 1$, and $0 < \rho_0 < \min(a/2, 1/30)$;
+\item a family $\mathcal C=(\mathcal C_X)_{X\ge3}$ of complex sequences. For each $\nu>0$ one constant $C_{\mathcal C,\nu}$ bounds $|c_n|\le C_{\mathcal C,\nu}X^\nu$ for all $X\ge3$, $c\in\mathcal C_X$ and $n\le Y$. Independently, for every such $X,c$, all integers $1\le d_0,v_0\le Y$, $1\le q'\le Q$, nonprincipal $\chi\bmod q'$, reals $1/2\le F\le Y$, $|\tau|\le X^4$, and subintervals $I_0\subseteq[F,2F]$, the same constant satisfies
+\begin{equation}
+\label{eq:masked-short-twist}
+\Bigl|\sum_{\substack{n' \in I_0 \cap \mathbb{Z} \\ \gcd(n', v_0) = 1}} c_{d_0 n'}\,\chi(n')\, (n')^{-i\tau}\Bigr|
+\le C_{\mathcal{C},\nu} \sqrt{F}\, X^\nu.
+\end{equation}
+\end{itemize}
+Then there exist $\lambda_{A,k}, \delta_A > 0$ (depending only on $k, a, \sigma, \rho_0$) such that for all sufficiently large $X$ and every choice of:
+\begin{itemize}
+\item $\eta \in [x^{-\lambda_{A,k}}, 1]$ (in particular $\eta = L^{-5}$) and nonempty $A \subseteq [X, 2X] \cap \mathbb{Z}$ with
+\[
+M_k(A) = \frac{(\#A)^{2k}}{E_k(A)} \ge x^a\; (\text{at } k = 1,\; m:=\#A \ge x^a),\quad
+\mathcal{S}':=\mathcal{S}_\eta(A) \cap \{\alpha \in \mathbb{T} : B(\alpha) \ge x^{\rho_0}\};
+\]
+\item $c \in \mathcal{C}_X$, $b_1, b_2 \in \{1, \log\}$, half-open integer intervals $I_{\mathrm{sh}} \subseteq [Y_0, 2Y_0]$, $I_1 \subseteq [D_1, 2D_1]$, $I_2 \subseteq [D_2, 2D_2]$ in $[1, Y]$, and $(L_1, H_1] \subseteq [X/8, Y]$ at reals $Y_0, D_1, D_2 \ge 1$ obeying
+\[
+K_0^{-1} X \le Y_0 D_1 D_2 \le K_0 X,\quad Y_0 \le x^{1/8 + a/4 - \sigma},
+\]
+\end{itemize}
+the box sum
+\[
+T(\alpha) = \sum_{n \in I_{\mathrm{sh}}} \sum_{v \in I_1} \sum_{w \in I_2} c_n\, b_1(v)\, b_2(w)\, \mathbf{1}_{(L_1, H_1]}(n v w)\, e(n v w \alpha)
+\]
+satisfies
+\begin{equation}
+\label{eq:typeI2-bound}
+\int_{\mathcal{S}'} |T(\alpha)|^2\,d\alpha \ll_{k, a, \sigma, K_0, \rho_0, \mathcal{C}} x^{1 - \delta_A}.
+\end{equation}
+\end{theorem}
+
+For the real-circle proof, see \cite[Theorem~8.11]{Companion}. Here one may take $r_A=\min(a,\sigma,\rho_0,1)/4000$ and $\lambda_{A,k}=r_A/(4k)$, so $|\mathcal S'|\le x^{r_A/2-a}$. The large-side Type~I bound, squared and integrated using the offset estimate of Section~\ref{sec:hereditary-energy}, is
+\[
+ \ll_k x^{1-3r_A/2+o(1)}+
+ x^{1+r_A/2+o(1)}(x^{-\rho_0}+x^{-a})\ll_k x^{1-r_A}.
+\]
+The fourth-moment step accordingly uses $|\mathcal S'|^{1/2}\le x^{r_A/4-a/2}$. In the character expansion, translating the argument from $z$ to $a_0z$ multiplies the coefficient of $\chi(z)$ by $\chi(a_0)$. The formal cyclic-grid specialization used for the energy argument is \texttt{Goldbach.DS6.\allowbreak energy\_\allowbreak typeI2\_grid}.
+
+\begin{proposition}[Subinterval equidistribution and uniform spectral admissibility of table weights]
+\label{prop:table-admissible}
+Fix $t \in (1/8, 1/7) \cap \mathbb{Q}$. For a valid grid $\mathcal{G}$ at $t$, table $D$ on $\mathcal{G}$ (Definition~\ref{def:grid-table}), $\sigma \in \{L, R\}$, and integer subinterval $I' = (a', b'] \cap \mathbb{Z} \subseteq (l_\sigma, u_\sigma]$, set
+\[
+W_{D,I'}^\sharp(u):=\ell\,\mathbf{1}_{I'}(u)\,\mathbf{1}_{u > 1}\,\mu^2(u)\,\Phi_Z(u)\,D(\mathbf{x}(u)).
+\]
+Then:
+\begin{enumerate}
+\item \emph{(Subinterval mean and residue classes.)} Uniformly over all $I' \subseteq (l_\sigma, u_\sigma]$,
+\begin{align}
+\sum_{u \in I'} W_{D,I'}^\sharp(u) &= \mu(D)\,\#I' + O_{\mathcal{G}, D}\bigl(X \ell^{-1}\bigr), \label{eq:sharp-mean} \\
+\max_{1 \le q \le R_0}\, \max_{\substack{b \bmod q \\ \gcd(b,q)=1}} \Bigl|\sum_{\substack{u \in I' \\ u \equiv b \pmod q}} W_{D,I'}^\sharp(u) - \frac{1}{\phi(q)}\sum_{u \in I'} W_{D,I'}^\sharp(u)\Bigr| &\ll_{\mathcal{G}, D, \nu} x^{1 - t/2 + \nu}\; (\nu > 0), \label{eq:sharp-classes}
+\end{align}
+and $\sum_{u \in I',\, \gcd(u, q) > 1} |W_{D,I'}^\sharp(u)| = 0$ whenever $1 < q \le R_0 < Z$.
+\item \emph{(Common-record spectral admissibility.)} For every $a \in (t, 1/6)$ and integer $k \ge 1$, there exists $(r, \lambda, \epsilon)$ satisfying~\eqref{eq:param-ledger} (depending only on $t, a, k$) such that for every valid grid $\mathcal{G}$ at $t$, table $D$ on $\mathcal{G}$, and $\sigma \in \{L, R\}$, there exist $C_W, \delta_{\mathrm{th}} > 0$ independent of $I'$ with
+\[
+W_{D,I'}^\sharp \in \mathcal{D}_a\quad \text{uniformly over } I' \subseteq (l_\sigma, u_\sigma],
+\]
+and hypothesis~\textbf{($\mathrm{D}_k$)} of Proposition~\ref{prop:general-energy-transfer}(1) holds at $(r, \lambda, \epsilon)$ uniformly in $I'$.
+\end{enumerate}
+\end{proposition}
+
+See \cite[Proposition~8.13]{Companion} and \texttt{Goldbach.DS6.\allowbreak Pieces.\allowbreak choose\_\allowbreak sharp\_admissible}. For the analytic decomposition, define the two-smooth-side scores on all integers by counting the actual arithmetic factorizations; remove the resulting squareful terms as a thin piece, since their support has size $O(X/Z)$ and the coefficients have subpower size. In freezing walls, a zero knot is a unit-endpoint test; apply the power-wall calculation only to positive knots. Assemble the resulting sums on one common set of dyadic rectangles, using the same interval and roughness Fourier envelopes on each rectangle before taking the absolute mode sum. The fixed stopping parameters are chosen before the grid and table, with $\lambda=r/10$, $\epsilon=r/1000$ and $r$ sufficiently small to absorb the dilation and wall-freezing losses. Bounds~\eqref{eq:sharp-mean}--\eqref{eq:sharp-classes} give the model correlation; Theorem~\ref{thm:typeI2-shell} supplies the thinness of the retained two-smooth-side boxes.
+
+\subsection{Proof of the main dyadic theorem}
+
+\begin{theorem}[Main dyadic theorem, exponent $29/225$]
+\label{thm:dyadic-225}
+For every real $\theta > 29/225$, there exists $C > 0$ such that for every integer $X \ge 3$,
+\[
+E_{\mathrm{dyad}}(X) \le C X^\theta.
+\]
+\end{theorem}
+
+Guarding the walls of $\mathcal{G}_{225}$ at loss $\le 10^{-12}$ gives prime-box weights with a negative gap on $\mathcal{T}_{\mathrm{qtr}}(X)$. Averaging each trapezoid over $X$ subintervals contradicts Theorem~\ref{thm:branch-annihilation} when $\#\mathcal{T}_{\mathrm{qtr}}(X) \ge \lceil X^a\rceil$.
+
+\begin{proof}
+Pick $a \in (29/225, \min(\theta, 1/6))$, put $b_*:=b_{\mathrm{cert}}$, and set $\omega_\sigma:=\ell w_\sigma \mathbf{1}_{>1}\mu^2 \Phi_Z$ at $t = 29/225$.
+
+\emph{Step 1. Guarded gap.}
+Write the five terms of~\eqref{eq:compact225-kernel} as $\alpha_\iota[A_\iota,V_\iota]_{\sigma_\iota}$, where $A_\iota$ is the decomposed score and $V_\iota$ the nonnegative whole score. Companion Lemma~8.15 replaces the whole scores by prime-box weights $V'_\iota$ with profiles $\rho_\iota$. It adds two terms with $A_\iota=U$ and negative coefficients to cover the cells meeting a wall. Thus there are seven branches. Set
+\[
+ W_\iota=\omega_{\sigma_\iota}(A_\iota\circ\mathbf{x}),
+ \qquad f_\iota=(V'_\iota-\rho_\iota g_{R_0})\mathbf{1}_{[1,Y]}.
+\]
+The physical comparison follows from the pointwise sign away from the walls and guard domination at the walls. The model comparison uses the product mean after the guard charge, the class and interval estimates of Proposition~\ref{prop:table-admissible}(1), and the overlap
+\[
+ \sum_{u+v=n} w_L(u)w_R(v)\ge X/5
+ \qquad (X<n\le X+\lfloor X/4\rfloor,\ X\ge32).
+\]
+Indeed the plateau on the left contains at least $X/4-2X/1000-1\ge X/5$ integers whose partners lie on the right plateau. Since $\mathfrak S_{R_0}(n)\ge1$ on the even targets, the lemma gives
+\begin{equation}\label{eq:physical-and-gap}
+ \sum_{\iota=1}^7\alpha_\iota(W_\iota*V'_\iota)(n)\le0,
+ \qquad
+ \sum_{\iota=1}^7\alpha_\iota(W_\iota*f_\iota)(n)\le-b_*X/8.
+\end{equation}
+
+\emph{Step 2. Spectral contradiction.}
+Fix $(r, \lambda, \epsilon)$ at $(29/225, a, 1)$ by Proposition~\ref{prop:table-admissible}(2), and put $\varepsilon_0:=b_* / (8(\sum_{\iota=1}^7 |\alpha_\iota| + 1))$; each $(V'_\iota, \rho_\iota)$ is admissible and $W_{A_\iota, I'}^\sharp \in \mathcal{D}_a$ uniformly in $I'$. For $A \subseteq \mathcal{T}_{\mathrm{qtr}}(X)$ of size $m:=\#A = \lceil x^a \rceil$, write
+\[
+W_\iota = \frac{1}{X}\sum_{j=0}^{X-1} W_{A_\iota, I'_{j,X}}^\sharp,\quad
+I'_{j,X}:=\{u \in \mathbb{Z} : w_{\sigma_\iota}(u) > j/X\}.
+\]
+Summing~\eqref{eq:physical-and-gap} over $A$ ($X \ge X_0$ large, $\eta = L^{-5}$) gives
+\begin{align*}
+\frac{b_*}{8}\, X m
+&\le \sum_{\iota=1}^7 |\alpha_\iota| \int_{\mathbb{T}} |\widehat{W_\iota}|\,|\widehat{f_\iota}|\,|\widehat{A}|&&\text{(by~\eqref{eq:physical-and-gap}, Plancherel)} \\
+&\le \sum_{\iota=1}^7 \frac{|\alpha_\iota|}{X} \sum_{j=0}^{X-1} \Bigl(\int_{\mathbb{T}\setminus\mathcal{S}_\eta(A)} + \int_{\mathcal{S}_\eta(A)}\Bigr) \bigl|\widehat{W_{A_\iota, I'_{j,X}}^\sharp}\bigr|\,|\widehat{f_\iota}|\,|\widehat{A}|&&\text{(ramp average)} \\
+&< \sum_{\iota=1}^7 |\alpha_\iota| \Bigl(o(X m) + \frac{\varepsilon_0}{2}\, X m\Bigr) < \frac{b_*}{8}\, X m&&\text{(Parseval, Theorem~\ref{thm:branch-annihilation})},
+\end{align*}
+a contradiction; thus $\#\mathcal{T}_{\mathrm{qtr}}(Z') < 2(Z')^a$ for all $Z' \ge X_0$.
+
+\emph{Step 3. Quarter cover.}
+For $X \ge \max(X_0, 4)$, Lemma~\ref{lem:dyadic-quarter-reduction}(2) covers $\mathcal{E}_{\mathrm{dyad}}(X)$ by $\{X\}$ and four quarters $\mathcal{T}_{\mathrm{qtr}}(Z_j)$ ($Z_j \le 2X$), giving (with $X < \max(X_0, 4)$ in $C$)
+\[
+E_{\mathrm{dyad}}(X) \le 1 + 8(2X)^a \le C X^\theta. \qedhere
+\]
+\end{proof}
+
+\section{Corollaries}\label{sec:corollaries}
+
+We deduce bounds for $E(X) \le X$, $k$-fold energy $E_k(A) \in [(\#A)^k, (\#A)^{2k-1}]$, and small prime-pair count $r_0(n)$ (typically $\asymp n/\log^2 n$).
+
+\begin{lemma}[Dyadic-to-classical transfer]
+\label{lem:dyadic-to-classical}
+Assume:
+\begin{itemize}
+\item $t \ge 0$ is real;
+\item for every $\theta > t$ there exists $C_\theta > 0$ with $E_{\mathrm{dyad}}(X) \le C_\theta X^\theta$ for all integers $X \ge 3$.
+\end{itemize}
+Then for every $\theta > t$ there exists $D_\theta > 0$ such that for all integers $X \ge 1$,
+\[
+E(X) \le D_\theta X^\theta.
+\]
+\end{lemma}
+
+Splitting $[4, X]$ at $X' = \lfloor(X + 1)/2\rfloor$ covers $\mathcal{E}(X)$ by $\mathcal{E}(X')$ and $\mathcal{E}_{\mathrm{dyad}}(X')$. Inducting on $(X - 1)^\theta$ absorbs ceiling rounding at each step.
+
+\begin{proof}
+Set $r:=2^{-\theta} < 1$ and $D_\theta:=C_\theta / (1 - r)$. Since $4 = 2 + 2$, $E(X) = 0$ for $X \le 4$. For $X \ge 5$, $X':=\lfloor (X + 1)/2 \rfloor \in [3, X - 1]$ obeys $X \le 2X'$ and $X' - 1 \le \frac{1}{2}(X - 1)$, so
+\begin{align*}
+E(X) &\le E(X') + E_{\mathrm{dyad}}(X')&&\text{(covering split)} \\
+&\le D_\theta (X' - 1)^\theta + C_\theta (X')^\theta&&\text{(induction, dyadic bound)} \\
+&\le (D_\theta r + C_\theta)(X - 1)^\theta = D_\theta (X - 1)^\theta \le D_\theta X^\theta&&\text{(choice of $D_\theta$)}. \qedhere
+\end{align*}
+\end{proof}
+
+Theorem~\ref{thm:dyadic-225} and Lemma~\ref{lem:dyadic-to-classical} prove Theorem~\ref{thm:main}.
+
+\begin{theorem}[Hereditary additive energy at $29/225$]
+\label{thm:energy-225-body}
+For every integer $k \ge 1$ and real $\varepsilon > 0$, there exists an integer $X_0 \ge 1$ such that for all integers $X \ge X_0$ and every subset $A \subseteq \mathcal{E}_{\mathrm{dyad}}(X)$,
+\begin{equation}
+\label{eq:energy-225-main}
+E_k(A) \ge (\#A)^{2k} X^{-(29/225 + \varepsilon)}.
+\end{equation}
+In particular, at $k = 2$, $E_2(A) \ge (\#A)^4 X^{-(29/225 + \varepsilon)}$ for all $X \ge X_0$ and $A \subseteq \mathcal{E}_{\mathrm{dyad}}(X)$.
+\end{theorem}
+
+Let $\beta=29/225+\varepsilon$ and choose $29/225<a<\min(\beta,1/6)$. The guarded gap~\eqref{eq:physical-and-gap} holds pointwise on every lower quarter regardless of the target size. Use the common parameters of Proposition~\ref{prop:table-admissible}(2) for this $k$, with $22\epsilon<\lambda$ so the generic mode tolerance can be $2\epsilon$. The prime-box low-arc bound is global, and the sharp slices satisfy $\mathrm{D}_k$ uniformly. Apply Proposition~\ref{prop:general-energy-transfer}(1) to the sharp slices, then average them as in~\eqref{eq:physical-and-gap}'s application. Part~(2) gives the five-piece transfer at $\beta$, including the endpoint singleton and the empty set. For nonempty $A$, divide the comparison with $E_k(A)\le\kappa(\#A)^k$ by $(\#A)^k$; the empty set satisfies the implication directly. See \cite[Theorem~9.4]{Companion} and \texttt{Goldbach.Unconditional.\allowbreak goldbach\_\allowbreak unconditional\_\allowbreak energy\_\allowbreak twenty\_nine\_225ths}.
+
+\begin{theorem}[Integers with few representations, exponent $83/641$]
+\label{thm:few-pairs-641}
+For every real $\theta > 83/641$, there exists $C > 0$ such that for every integer $X \ge 3$,
+\[
+\#\Bigl\{n \in \mathbb{N} : X \le n \le 2X,\; 2 \mid n,\; r_0(n) < \frac{n}{768000 \log^2 n}\Bigr\} \le C X^\theta.
+\]
+\end{theorem}
+
+Put $t_4=83/641$, $Z_4=\lceil X^{t_4}\rceil$, and $c_4=1/12000$. Use the certified weights $W^-,W^+,R$ of \texttt{DoubleSieve4Defs.lean}, including the additive root and square corrections in $W^\pm$ and the support gate and scaled constant term in $R$. The sign checks give $W^-(p)=\ell$ on primes in $I$, $W^+(q)=\ell$ on primes in $I^+$, $W^+\ge0$, $0\le R\le2000\ell$, and $W^-\le R$ on composites in $I$. Let $n$ be even with $X<n\le X+\lfloor X/4\rfloor$ and $r_0(n)<c_4n/(64\log^2n)$. For $u\in I$, $v=n-u$ lies in $I^+$. A prime pair contributes at most $\ell^2$ to $W^-(u)\Lambda(v)-R(u)W^+(v)$. If $v$ is a proper prime power its contribution is at most $2000\ell\Lambda(v)$, using $W^-\le R$ when $u$ is composite. All other pairs contribute nonpositively, including $u\notin I$. Thus the physical convolution difference is at most
+\[
+ \ell^2r_0(n)+O(\sqrt X L^3)<c_4X/32+o(X).
+\]
+
+Let $\rho_R$ be the bounded-variation overshoot profile and set $f_R=(R-\rho_R g_{R_0})\mathbf 1_{[1,Y]}$. Let $L_-$ be the certified lower bound on the limiting mean of $W^-$ and $U_+$ the certified upper bound on the nonnegative limiting mean of $W^+$. Write $\rho_*=\mathtt{ds4RMass}(\tau^-)$ for the mass parameter of the lower table. The certificate gives $L_--(257/256)U_+\rho_*\ge c_4$. The factor $257/256$ enters the upper bound on the total mass of $\rho_R$. With the interval and residue estimates from the Dirichlet zero theorem~\cite{Alpoge2026,GRHLean2026}, the bounds used in \texttt{FewPairsDS4.gap\_of} give
+\[
+ (W^-*(g_{R_0}\mathbf1_{[1,Y]}))(n)
+ -((\rho_R g_{R_0}\mathbf1_{[1,Y]})*W^+)(n)
+ \ge c_4X/8-o(X).
+\]
+Subtracting from the physical difference gives, for sufficiently large $X$,
+\[
+ (W^-*f_0)(n)-(f_R*W^+)(n)\le-c_4X/32.
+\]
+Fix $t_4<a<\min(\theta,1/3)$. By the definition of \texttt{Targets} in \texttt{FewPairsDS4Rows.lean}, the two applications of \texttt{FewPairsDS4.branch\_of} bound each mixed integral by $c_4X\#A/64$ strictly for every $A\subseteq[X,2X]\cap\mathbb Z$ with $\#A\ge X^a$ and all sufficiently large $X$. If such an $A$ lay in the lower quarter and consisted of even integers meeting the few-pairs cutoff, summing the gap and applying Fourier inversion would force the sum of the integrals to be at least $c_4X\#A/32$. Covering the dyad by four quarters and the singleton at $X$ gives the eventual bound $1+4(2X)^a$. See \cite[Theorem~9.7]{Companion} and \texttt{Goldbach.Unconditional.\allowbreak goldbach\_unconditional\_\allowbreak few\_pairs\_\allowbreak eighty\_three\_641sts}.
+
+\section{What limits the method}\label{sec:limits}
+
+Spectral barriers at $m = \#A \asymp X^a$ and dual measures on $\mathcal{T}_t \times \mathcal{T}_t$ govern our exponents; we separate proved bounds, $\mathbb{Q}$-mesh checks, and open questions.
+
+\emph{Schur diagonal and dilution.}
+In Lemma~\ref{lem:weighted-schur}, the Schur row sum $\mathcal{W}(\alpha) \ge x^{-\lambda} N m^2$ at short scale $N$ must clear the $j = 0$ diagonal
+\begin{equation}\label{eq:diagonal-wall}
+\mathcal{W}_{j=0}(\alpha) = \sum_{n, n' \sim N} \rho_A(0) = N^2 m.
+\end{equation}
+The extraction in Lemma~\ref{lem:fine-triples}(3) uses $N\le mX^{-\lambda}/4$ so that the diagonal spends at most a quarter of the good-row lower bound. Extending this large-spectrum estimate past $N=m$ for the boxes of interest remains open.
+
+For an integer $N\ge17$, define $\Lambda_1(n)=\mathbf1_{n\ \mathrm{prime}}\log n$ on $[1,N]$. The theorem \texttt{Goldbach.\allowbreak Unconditional.\allowbreak dilution\_\allowbreak barrier\_\allowbreak exact}~\cite{GoldbachFrontier} gives a nonnegative weight $w$ supported on $[1,N-1]$, with $w\le2\Lambda_1$ and $w(u)w(v)=0$ when $u+v=N$. It satisfies $w=\Lambda_1$ on $[1,P]$, where $P\le\lfloor(N-1)/2\rfloor$ is the largest cutoff containing at most three smaller primes $p$ of pairs $p<N-p$. For each integer $0\le y\le N$, the same weight satisfies
+\[
+ \Bigl|\sum_{n=1}^y(w-\Lambda_1)(n)\Bigr|\le7\log N,\qquad
+ \Bigl|\sum_{n=1}^y(w-\Lambda_1)(n)c(n)\Bigr|\le26\sqrt{y+1}\log N,
+\]
+for either $c(n)=\chi(n)$, with $\chi$ any character of modulus $1\le q\le N^2$, or $c(n)=e(nk/N^3)$, with integer $0\le k\le N^3$. These tests alone therefore allow a weight with a missing pair at the chosen $N$.
+
+\emph{Dual measures and ceilings.}
+For a column space $\mathcal{V} \subseteq L^\infty(\mathcal{T}_t, \mu)$ ($U \in \mathcal{V}$), put $\mathcal{T}(\mathcal{V}):=\mathcal{V} \otimes L^\infty + L^\infty \otimes \mathcal{V}$. If $\delta \in \mathcal{V}^\perp$ has $\delta(\pi) < 0$ and $|\delta| \le 1$ a.e.\ off $\pi$, \cite[Proposition~10.1]{Companion} proves for $\Phi \in \mathcal{T}(\mathcal{V})$ ($\Phi(\pi, \pi) \le 1$, $\Phi \le 0$ a.e.\ off $(\pi, \pi)$) that
+\[
+(\mu \otimes \mu)(\Phi) \le \max\bigl(0,\, 2 v_2 - v_2^2\bigr)\quad \bigl(v_2:=1 + \delta(\pi)\bigr).
+\]
+This proved bound organizes three families~\cite[Section~10]{Companion}:
+\begin{enumerate}
+\item \emph{One-sided Type~I.} The development-tree Lean milestone is $1/7$. The working notes sketch a parity obstruction at $a\le33/250$ for the specified one-sided Type~I score family. Its band enclosure is not verified here, and the continuum threshold remains open. Compare the signed sieve minorant in~\cite{GrimmeltTeravainen2025}.
+\item \emph{Type~I multisieves.} The formal bound is $83/641$. Floating-point band LPs give crossings near $0.1281$ and $0.1268$; the continuum values remain open.
+\item \emph{Two smooth sides.} The formal bounds are $29/225$, using Alp\"oge's theorem~\cite{Alpoge2026,GRHLean2026}, and $19/150$ under~\eqref{eq:pkb}. On fixed meshes \texttt{dual\_replay.py}~\cite{GoldbachLedger} checks negative $v_2$ at $7/55$, positive $v_2$ at $5/39$, and opposite signs at $t=1/8$ on two quarter-cutoff meshes. The continuum questions remain open. The two further exponents in Remark~\ref{rem:sec12-certificates} are announcements.
+\end{enumerate}
+\section{Formal verification}
+\label{sec:formal}
+
+\begingroup\emergencystretch=1.5em
+Theorems~\ref{thm:main}--\ref{thm:kloosterman} have formal proofs checked by the Lean~4 kernel in~\cite{GoldbachFrontier} (\cite[Section~11]{Companion}). Theorems~\ref{thm:main}--\ref{thm:few-pairs} use~\cite{Alpoge2026,GRHLean2026} with no hypotheses; Theorem~\ref{thm:kloosterman} assumes~\eqref{eq:pkb} alone.
+
+\subsection{Lean~4, Mathlib, and formal libraries}
+\label{subsec:lean-mathlib}
+
+In Lean~4, a proof is a term checked by the kernel. Tactics and LP solvers can produce certificates, whose proof obligations are checked by the kernel. The public deductions use the following libraries and formal inputs:
+\begin{enumerate}
+  \item \emph{Lean~4} (\texttt{v4.33.1}).
+  \item \emph{Mathlib} (Lean community): analysis, measure, Fourier theory, \texttt{Finset}, \texttt{ZMod}, and \texttt{DirichletCharacter.\allowbreak LFunction}.
+  \item \emph{The Riemann hypothesis for Dirichlet $L$-functions}, proved by Alp\"oge~\cite{Alpoge2026} (outline note only) and formalized in~\cite{GRHLean2026}. Reductions take \texttt{DirichletLZerosOnLine}, discharged by \texttt{LFunction\_eq\_zero\_re}~\cite{GRHLean2026}, with explicit-formula lemmas from~\cite{Alpoge2026} (\cite[Section~11]{Companion}).
+  \item \emph{The prime number theorem in arithmetic progressions}~\cite{PrimeNumberTheoremAnd} (\texttt{WeakPNT}, \texttt{WeakPNT\_AP}).
+\end{enumerate}
+
+\subsection{The formal statement of Theorem~\ref{thm:main}}
+\label{subsec:formal-statement}
+
+With \texttt{Finset} open, Theorem~\ref{thm:main}(1) in \texttt{CanonicalStatements.lean} reads:
+\begin{quote}\ttfamily\small
+theorem goldbach\_exceptional\_classical\_29\_225\\
+\hspace*{2em}(H : DirichletLZerosOnLine) :\\
+\hspace*{1em}$\forall$ $\theta$ : $\mathbb{R}$, (29 / 225 : $\mathbb{R}$) < $\theta$ $\to$\\
+\hspace*{2em}$\exists$ C : $\mathbb{R}$, 0 < C $\land$ $\forall$ X : $\mathbb{N}$, 1 $\le$ X $\to$\\
+\hspace*{3em}(((Icc 4 X).filter (fun n =>\\
+\hspace*{4em}Even n $\land$ $\lnot$ $\exists$ p q : $\mathbb{N}$, p.Prime $\land$ q.Prime $\land$ p + q = n)).card :\\
+\hspace*{4em}$\mathbb{R}$) $\le$ C * (X : $\mathbb{R}$) \textasciicircum{} $\theta$
+\end{quote}
+The intermediate canonical theorem unfolds the counting predicate. Both public wrappers supply the theorem \texttt{LFunction\_eq\_zero\_re}~\cite{GRHLean2026} to their respective intermediate form. The dyadic statement uses $X\ge3$ and \texttt{Icc X (2 * X)}. Line by line:
+\begin{itemize}
+  \item \emph{Critical-line input.} For every modulus $N \ge 1$ and character $\chi \bmod N$, \texttt{H} asserts
+  \[
+    0 < \operatorname{Re} s < 1 \quad\text{and}\quad L(s, \chi) = 0 \implies \operatorname{Re} s = \frac{1}{2}.
+  \]
+  Euler factors dividing $N$ vanish only on $\operatorname{Re} s = 0$, so imprimitive characters are included.
+  \item \emph{Quantifiers.} In Cauchy reals, $\theta \in \mathbb{R}$ strictly exceeds $29/225$. Non-effective $C > 0$ precedes $X \ge 1$. Since $4 = 2 + 2$, one has $E(X) = 0$ up to 5.
+  \item \emph{Exceptional count.} Filtering \texttt{Finset.Icc 4 X} gives $\mathcal E(X)$, allowing 2 and equal primes. The cardinality is cast to $\mathbb R$. The factor $X^\theta$ uses \texttt{Real.rpow}.
+\end{itemize}
+Restatements for Theorems~\ref{thm:energy}--\ref{thm:few-pairs} appear in~\cite[Section~11.2]{Companion}.
+
+\subsection{Axioms and in-kernel certificate verification}
+\label{subsec:axioms-kernel}
+
+For the audited proof declarations the only axioms reported are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. A hole would add \texttt{sorryAx}, an extra axiom would appear by name, and \texttt{native\_decide} in the pinned version would introduce a per-computation axiom. The reported list contains none of these additions. See \cite[Section~11.3]{Companion}.
+
+For degree $k \in \{2, \dots, 7\}$ and rational roughness $t \in (1/8, 1/7)$, define the ordered rough log-simplex and its volume by
+\[
+  \Delta_k(t) = \Bigl\{(x_1, \dots, x_k) \in [t, 1]^k : x_1 \le \cdots \le x_k,\; \sum_{i=1}^k x_i = 1\Bigr\},
+  \qquad
+  \operatorname{vol}\bigl(\Delta_k(t)\bigr) = \frac{(1 - k t)^{k-1}}{k!\,(k - 1)!}.
+\]
+Via \texttt{decide +kernel}, \texttt{decide}, \texttt{norm\_num}, and soundness lemmas, the kernel checks three steps on $\Delta_k(t)$:
+\begin{enumerate}
+  \item \emph{Partitions.} Wall signs, signatures, and determinants sum to that volume over 1,153 chambers (9,996 simplices) at $29/225$ and 2,361 chambers (19,128 simplices) at $19/150$.
+  \item \emph{Cubature.} At order $s_0 \in \{1, \dots, 5\}$, exact degree-$(2s_0 + 1)$ moments and outward natural-number bounds enclose, on each rational simplex,
+  \[
+    \int_\sigma \frac{dx_1 \cdots dx_{k-1}}{x_1 \cdots x_k}.
+  \]
+  \item \emph{Margin.} The positive and negative lanes check the signed table data. The certificate theorems combine the component intervals and the terminal cap to give margins above $1/87000$ at $29/225$ and $1/34000$ at $19/150$.
+\end{enumerate}
+This is a routine application of simplex geometry and Taylor remainders; see \cite[Section~11.3]{Companion} and the Lean declaration \texttt{Goldbach.DS6.Finite.\allowbreak massRow\_sound}.
+
+\subsection{Verification record and reproduction}
+\label{subsec:scale-repro}
+
+As of 29~November~2026,~\cite{GoldbachFrontier} records (\cite[Section~11.4]{Companion}):
+\begin{enumerate}
+  \item \emph{Rebuild and audit.} On 29~November~2026, Lean \texttt{v4.33.1} compiled 6,675 default public-tree modules (5,288 in \texttt{Goldbach.*}), with zero failures and zero blocked; the 178 heavy legacy modules were outside that build. \texttt{scripts/\allowbreak axioms.lean} reported exactly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} for all 117 audited declarations. The separate canonical audit reported the same axioms for 58 expanded restatements.
+  \item \emph{Streams and replays.} The end-to-end cumulative proof streams and the substantive fresh-kernel replays of the headline dependencies were run on the development tree. The rebuilt public tree has a passed 6,558-declaration smoke replay and an unfinished four-powers-of-two replay, stopped at 45 minutes.
+  \item \emph{Reproduction.} \texttt{Challenge.lean} states 116 propositions, including the intermediate two-input form and the two public forms at level~2. See \texttt{VERIFY.md} and \texttt{scripts/\allowbreak verify.md} for build and replay commands, and \texttt{scripts/\allowbreak level3/} for the announced finite certificates.
+\end{enumerate}
+
+\subsection{What is not formalized}
+\label{subsec:not-formalized}
+
+Outside Lean:
+\begin{enumerate}
+  \item The certificates for Remark~\ref{rem:sec12-certificates} are checked by the public rational scripts. The analytic column estimates and transfers for cap clipping and degree $8$ remain to be supplied here.
+  \item The comparison of the published Kloosterman estimate with~\eqref{eq:pkb}, including the sketched uniformity in $\tau$.
+  \item The continuum questions and working-note obstruction of Section~\ref{sec:limits}, and numerical values for $C(\theta)$ and $X_0$.
+\end{enumerate}
+
+\section{Further results}
+\label{sec:further}
+
+We explain the deduction of $19/150$ from the Kloosterman-sum hypothesis~\eqref{eq:pkb} and record two certificate-based announcements.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lll}
+\hline
+Symbol & Meaning & Typical size / range \\
+\hline
+$X = x,\; L$ & dyadic scale and $1 + \log(2x)$ & $X \ge 3$, $L$ of order $\log X$ \\
+$t,\; Z$ & roughness and $\lceil (2X)^t\rceil$ & $t = 19/150$, $Z \asymp X^t$ \\
+$A,\; m = \#A$ & subset of $\mathcal{E}_{\mathrm{dyad}}(X)$ and size & $m \ge X^a$ ($t < a < 1/6$) \\
+$\mathcal S',\,\eta$ & upper large spectrum and threshold $L^{-5}$ & $B(\alpha)\ge x^{1/60}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{The Kloosterman-sum hypothesis and Theorem~\ref{thm:kloosterman}}
+\label{subsec:kloosterman-hypothesis}
+
+The hypothesis is~\eqref{eq:pkb}. In the Lean definition \texttt{Published\allowbreak Kloosterman\allowbreak BoundWith}, the exponent of $1+T$ is a parameter $\alpha$. We use $\alpha=1/2$. Since $T\ge0$, a bound with a smaller $\alpha$ implies the one used here.
+
+For a fixed weight this is the form of~\cite[Corollary~5.5]{Pascadi2026} (journal numbering) at level $R$, cusps $\infty,1$, with $Z=Y_J=1$. Lemma~3.2 there gives moduli $h\sqrt R$ with $(h,R)=1$ and the sum $S(m\overline R,sj;h)$; the substitution $x=Ry$ in the unit sum gives $S(m,sj\overline R;h)$. The arbitrary-vector large sieve and homogeneity give $A_J=A$, and (5.20), (5.23) and (5.27) give the fixed-index factor $\sqrt{gm}/R$. Selberg's exponent is $\alpha=1/2$~\cite{Selberg1965}, and Kim--Sarnak's is $7/32$~\cite[Appendix~2]{Kim2003}.
+
+The uniform $(1+|\tau|)^7$ comparison is a sketch. Four Fourier derivatives and two scaled Bessel derivatives would suffice if the corresponding finite-seminorm estimates hold for all spectral terms and both signs; see the discussion in \cite[Section~12.1]{Companion}. Theorem~\ref{thm:kloosterman} takes the full uniform bound~\eqref{eq:pkb} as its hypothesis.
+
+The resulting classical and dyadic bounds are those of Theorem~\ref{thm:kloosterman}.
+
+In \texttt{Published/\allowbreak Spectral150.lean}, the public dyadic theorem applies the endpoint to~\eqref{eq:pkb} and the theorem \texttt{LFunction\_eq\_zero\_re}~\cite{Alpoge2026,GRHLean2026}. The endpoint uses \texttt{small150\_certificate} internally. The public classical theorem applies \texttt{classical\_\allowbreak bound\_\allowbreak of\_\allowbreak dyadic\_\allowbreak bound} to that dyadic theorem.
+
+\subsection{How the Kloosterman-sum bound enters the proof}
+\label{subsec:kloosterman-sketch}
+
+The following is an outline of the formal deduction from~\eqref{eq:pkb}. Take $19/150=t<a<\min(\theta,1/6)$ and $\eta=L^{-5}$. Work on the upper large spectrum, with height defined by the same measurable Farey chart used to center the box sums, with $1\le q\le\lfloor\sqrt X\rfloor$ and $|\beta|\le2/(q\sqrt X)$. Write $Y_0$ for the short length, reserving $Y=2X$. In the two-smooth-side columns, a short prime $p<n^y$, $y<1/4$, is marked and $n/p=uv$ with $u,v>1$. In the two-coordinate prefix identity of Corollary~\ref{cor:two-prefix}, the stopped divisor fits the Type~II window for small $r_B,\lambda>0$ with $t+r_B<a-\lambda$. In the unstopped term the dilations $e_1,e_2<x^{r_B}$ give short length $Y_0\ll x^{y+2r_B}$. Choose $2r_B<(1/4-y)/2$ before setting $\sigma=(1/4-y)/2$, so $Y_0\le x^{1/4-\sigma}$ eventually. The fixed boxes have product support in $[X/8,2X]$ and uniform subpower coefficient and masked nonprincipal twist bounds as in Theorem~\ref{thm:typeI2-shell}; the twists use Alp\"oge's zero-line theorem~\cite{Alpoge2026,GRHLean2026}.
+
+\medskip\noindent\emph{Poisson summation and the modulus average.}
+After pruning and the low-denominator and large-divisor estimates, the retained shell has $x^{1/2-r}<q\le\sqrt X$ and $|\beta|\le2x^{-1+r}$. Fix the three exact gcds $d_0,d_1,d_2$ of the three summation variables with $q$, and the two divisors $t_1,t_2$ from imposing coprimality on the smooth sides by M\"obius inversion. Set $V=d_0d_1d_2t_1t_2\le x^r$. For $g_0=\gcd(q,V)$, write $q=g_0h$, $c=V/g_0$, and group $h$ into dyads $h\asymp H$. If $D_1,D_2$ are the original smooth-side lengths, set $A_1=D_1/(d_1t_1)$, $B_1=D_2/(d_2t_2)$, and $F=Y_0/d_0$.
+
+Poisson summation modulo $h$ gives the prefactor $A_1B_1/h$ and the unit-centered short sum $W_h(a_0;\beta)-M_h(\beta)$. Here $M_h$ is the mean of $W_h$ over units modulo $h$. The sum $W_h$ has terms
+\[
+ b_{n',k}(h/H;\beta)e(-k\overline{cn'a_0}/h),
+ \qquad n'\asymp F,\quad 0<|k|\le K\ll Fx^{26r},
+\]
+restricted by $(n',g_0/d_0)=(n',h)=1$. The unnormalized coefficients have $j$th derivatives in $h/H$ bounded by $x^{12jr+O(r)+o(1)}$. Use $|W_h-M_h|^2\le2|W_h|^2+2|M_h|^2$ before enlarging the unprojected square. For the mean, the divisor formula gives $\sum_{0<|k|\le K}|c_h(k)|\le2K\tau(h)$.
+
+Majorize the large-spectrum indicator on $|W_h|^2$ by $|\widehat A|^2/(\eta m)^2$. The product is nonnegative. Enlarge the modulus sum to all $h$ under the smooth dyadic cutoff with $(h,c)=1$, retaining the short masks, and enlarge the numerator sum to all $a_0\bmod g_0h$ with $(a_0,h)=1$. The $g_0$ lifts $a_0=a+jh$ of a fixed unit $a\bmod h$ leave $W_h$ unchanged and sum the phase $e(fa_0/(g_0h))$ to zero unless $g_0\mid f$. When $g_0\mid f$, opening the square gives $g_0 S(f/g_0,-d\overline{R_*};h)$ with
+\[
+  R_*=cn_1'n_2',\qquad d=k_1n_2'-k_2n_1',\qquad (h,R_*)=1.
+\]
+Here $n_i'\asymp F=Y_0/d_0$ and $|k_i|\le K\ll Fx^{26r}$. For a fixed short pair the fiber at $d$ has size $O(1+K\gcd(n_1',n_2')/F)$ by the step $(n_1',n_2')/\gcd(n_1',n_2')$. The total fiber size is $O(K^2)$. Cauchy--Schwarz gives the $\ell^2$ bound $O(F\sqrt{\gcd(n_1',n_2')}\,x^{O(r)+o(1)})$ for the determinant coefficients, with the corresponding derivative losses. At $f=0$ the large-spectrum weight is $1/(\eta^2 m)$. At $d=0$ sum the fiber size over the short pairs using
+\[
+  \sum_{n_1',n_2'\asymp F}\gcd(n_1',n_2')\ll F^2\log(2F).
+\]
+At nonzero Ramanujan frequency $j$ use $\sum_{h\le5H/2+1}|c_h(j)|\ll H\tau(|j|)$, again by the divisor formula. These estimates treat the three degenerate cases.
+
+For $fd\ne0$, a change of sign in the summation unit puts $m_0=|f|/g_0$ in the first entry and gives the sign $-\operatorname{sgn}(f)\operatorname{sgn}(d)$ in the second. Ten integrations by parts in the dyadic weight give summable Fourier coefficients after the order-seven modulation loss. Put $P_*=H/F^2$ and $g=(R_*,m_0)$. The two entries of the maximum in $T$ control both $T$ and $T\sqrt{gm_0}/R_*$ by $P_*\sqrt g$ up to fixed dyadic constants. Keeping these terms together gives a loss $P_*^{1/2}$ in the product of the spectral and fixed-index factors. After summing the short pairs this yields the relative saving $P_*^{-1/2}$.
+
+\medskip\noindent\emph{Loss accounting and the common guard.}
+The precise fixed-stratum, fixed-dyad numerator bound, with the squared Poisson prefactor and projection and truncation errors included, is \texttt{retained\_\allowbreak stratum\_\allowbreak dyad\_\allowbreak bound} in \texttt{DoubleSieve7\allowbreak SpectralEstimate\allowbreak Stratum.lean}. At each common offset it is
+\[
+  \ll x^2 \eta^{-2}(x^{130r+10\varepsilon})^{10}
+              (x^{-a}+x^{-\sigma/2}+x^{-1/4}).
+\]
+Set $s_0=\min(a,\sigma/2,1/4)$, $\varepsilon=s_0/1000$ and $r=\min(s_0/10000,\rho_0/2)$ with $\rho_0=1/60$. Counting strata and lift factors, applying Cauchy--Schwarz in the stratum sum, and absorbing the dyad count and $\eta^{-2}$ cost at most $x^{11r+2\varepsilon}$ beyond the displayed power. The common offsets have total length $O(x^{-1+r})$. Since $1313r+102\varepsilon\le s_0$, the retained integral is $O(x^{1-r})$. With the earlier errors this gives $O(x^{1-r/2})$, as in \texttt{Goldbach.ds7\_typeI2\_circle} and its cyclic-grid transfer.
+
+For the arithmetic step, choose termwise absolute score bounds uniform in the trim by summing the absolute coefficients times the maximum number of marks, then choose the wall mesh finely enough that both changes of scores and both guard charges together cost at most $10^{-12}$ in the product mean. Finally trim the $1/4$ gate by less than the positive distance from the finitely many nonempty unmarked closed cells to the $1/4$ wall. On unmarked cells the scores are unchanged, and on a marked cell the guard dominates the full trimmed kernel by the common score bounds. Telescoping each product against the original pair bounds its mean change by the sum of the two strip costs. This is the use of the shared guard in \texttt{DoubleSieve7\allowbreak GapGuard.lean}, \texttt{DoubleSieve7\allowbreak GapTrim.lean} and \texttt{DoubleSieve7\allowbreak GapModel.lean}. The formal dyadic endpoint applies the resulting branch contradiction with \texttt{small150\_certificate}; the classical statement follows by Lemma~\ref{lem:dyadic-to-classical}. See also \cite[Section~12.2]{Companion}.
+
+\begin{remark}[Two sharper exponents announced from public rational certificates]
+\label{rem:sec12-certificates}
+Two sharper exponents are announced from exact rational certificates. \texttt{cert\_audit.py --verify} replays the archived finite checks, and \texttt{recompute\_nets.py} independently recomputes the cubature at scale $10^{26}$. The column admissions and analytic transfers remain open here.
+\begin{enumerate}
+  \item The Dirichlet-and-Weil certificate \texttt{d128418win.json} has correlated lower net $>2\times10^{-6}$ and targets $E(X)\ll_\theta X^\theta$ for $\theta>64209/500000=0.128418$. Its analytic inputs use Alp\"oge's theorem~\cite{Alpoge2026,GRHLean2026} and composite-modulus Weil bounds~\cite[Lemma~3.7]{Pascadi2026}.
+  \item The spectral-and-dispersion certificate \texttt{last66c.json} has correlated lower net $>66\times10^{-6}$ and targets the same bound for $\theta>6183/50000=0.12366$. It assumes the modulation-uniform bound at $2\theta_{\mathrm{spec}}=7/32$. The remaining admissions would require an adaptation of~\cite[Proposition~5.2]{Lichtman2023} and a uniform Hecke moment estimate using symmetric-power and Rankin--Selberg input~\cite{KimShahidi2002,Kim2003} and Xiannan Li's edge-of-strip bound~\cite[Theorem~2]{XiannanLi2010}.
+\end{enumerate}
+\end{remark}
+\endgroup
+\subsection*{Routes that failed}
+The repository contains a ledger~\cite{GoldbachLedger} of the routes we tried that did not work: estimates that
+turned out to be false, each with its counterexample; methods with a proved limitation; and steps that remain
+unproved. Each entry has a stable identifier, gives the reason for the failure, and says where the route might be
+reopened. The entries have not been refereed to the standard of this paper. The ledger will be extended in place.
+
+\section*{Acknowledgments}
+
+The contributions of the AI systems Claude (Anthropic), Gemini (Google) and GPT (OpenAI) are described in the
+statement that follows the abstract.
+
+This work rests on the Lean~4 proof assistant and its kernel, and on Mathlib, the library of formalized mathematics
+maintained by the Lean community; every line of our formal development depends on the work of its contributors.
+It rests equally on the formal proof of the Riemann hypothesis for Dirichlet $L$-functions
+\cite{Alpoge2026,GRHLean2026}, which we use as a theorem and import as Lean code, and on the formalization of the
+prime number theorem in arithmetic progressions in \cite{PrimeNumberTheoremAnd}.
+\begin{thebibliography}{99}
+
+\bibitem{AlphaSquaredLeanGoldbach2026}
+Alpha Squared Labs, \emph{A $0.345$ exponent for the binary {G}oldbach exceptional set ({L}ean 4 formalization)}, \url{https://github.com/alpha-squared-labs/Lean-Goldbach}, 2026. Public since 28 November 2026.
+
+\bibitem{Alpoge2026}
+Levent Alp\"oge, \emph{{L}ean development of the {R}iemann {H}ypothesis and of {GRH} for {D}irichlet {$L$}-functions, with {C}laude}, Note at \url{https://alpo.ge/remark.pdf}; source mirrored unchanged at \url{https://github.com/leanprover-community/riemann-hypothesis}, commit \texttt{40e56bab}, 2026. Mirror commit dated 20 November 2026.
+
+\bibitem{AlthoferChenPerelliPintz2026}
+I. Alth\"ofer, D. Chen, A. Perelli, and J. Pintz, \emph{The exceptional set of {G}oldbach numbers among polynomial values}, arXiv:2611.09386, 2026.
+
+\bibitem{BhowmikGrimmelt2026}
+Gautami Bhowmik and Lasse Grimmelt, \emph{The exceptional set of the {G}oldbach problem}, arXiv:2607.27282, 2026.
+
+\bibitem{BrudernKawadaWooley2000}
+J. Br\"udern, K. Kawada, and T. D. Wooley, \emph{Additive representation in thin sequences, {II}: the binary {G}oldbach problem}, Mathematika \textbf{47} (2000), no.~1-2, 117--125. Zbl 1023.11053.
+
+\bibitem{Chudakov1937}
+N. G. Chudakov, \emph{Sur le probl\`eme de {G}oldbach}, C. R. (Dokl.) Acad. Sci. URSS, n. Ser. \textbf{17} (1937), 335--338. Zbl 0018.00603.
+
+\bibitem{Davenport2000}
+Harold Davenport, \emph{Multiplicative number theory}, Third edition, Graduate Texts in Mathematics 74, Springer, New York, 2000. Revised and with a preface by Hugh L. Montgomery. Zbl 1002.11001.
+
+\bibitem{Companion}
+Andrew D. Droll, Claude, Gemini, and GPT, \emph{{G}oldbach's conjecture holds for all but {$O(X^{0.129})$} even numbers up to {$X$}: detailed proofs}, 2026. Companion to this paper, distributed with it; file \texttt{papers/goldbach-exceptional-set-detailed-proofs.pdf} of \cite{GoldbachFrontier}.
+
+\bibitem{GoldbachFrontier}
+Andrew D. Droll, Claude, Gemini, and GPT, \emph{goldbach-frontier: {L}ean 4 proofs of bounds for the exceptional set in the binary {G}oldbach problem}, \url{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier}, 2026. Version 0.1.0, archived on Zenodo. \href{https://doi.org/10.5281/zenodo.24657047}{doi:10.5281/zenodo.24657047}.
+
+\bibitem{GoldbachLedger}
+Andrew D. Droll, Claude, Gemini, and GPT, \emph{Ledger of failed, blocked and unproved routes in the binary {G}oldbach problem}, \url{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/ledger/LEDGER-FAILED-ROUTES.md}, 2026. Part of \cite{GoldbachFrontier}. Extended in place; entry identifiers are stable.
+
+\bibitem{Estermann1938}
+T. Estermann, \emph{On {G}oldbach's problem: proof that almost all even positive integers are sums of two primes}, Proc. London Math. Soc. (2) \textbf{44} (1938), 307--314. \href{https://doi.org/10.1112/plms/s2-44.4.307}{doi:10.1112/plms/s2-44.4.307}.
+
+\bibitem{GoldstonYildirim1998}
+D. A. Goldston and C. Y. Y{\i}ld{\i}r{\i}m, \emph{Primes in short segments of arithmetic progressions}, Canad. J. Math. \textbf{50} (1998), no.~3, 563--580. Zbl 0929.11032.
+
+\bibitem{GRHLean2026}
+\emph{{GRH} for {D}irichlet {$L$}-functions, in {L}ean 4: readable and compact editions}, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead10}, 2026. A shorter version of the preceding development; Apache License 2.0, Copyright 2026 Anthropic, PBC.
+
+\bibitem{GrimmeltTeravainen2025}
+Lasse Grimmelt and Joni Ter{\"a}v{\"a}inen, \emph{The exceptional set in {G}oldbach's problem with two {C}hen primes}, arXiv:2508.16400, 2025.
+
+\bibitem{HardyLittlewood1924}
+G. H. Hardy and J. E. Littlewood, \emph{Some problems of `{P}artitio {N}umerorum' ({V}): a further contribution to the study of {G}oldbach's problem}, Proc. London Math. Soc. (2) \textbf{22} (1924), 46--56. \href{https://doi.org/10.1112/plms/s2-22.1.46}{doi:10.1112/plms/s2-22.1.46}.
+
+\bibitem{HeathBrown1982}
+D. R. Heath-Brown, \emph{Prime numbers in short intervals and a generalized {V}aughan identity}, Canad. J. Math. \textbf{34} (1982), no.~6, 1365--1377. \href{https://doi.org/10.4153/CJM-1982-095-9}{doi:10.4153/CJM-1982-095-9}.
+
+\bibitem{Kim2003}
+Henry H. Kim, \emph{Functoriality for the exterior square of {$GL_4$} and the symmetric fourth of {$GL_2$}}, J. Amer. Math. Soc. \textbf{16} (2003), no.~1, 139--183. With appendix 1 by D. Ramakrishnan and appendix 2 by H. H. Kim and P. Sarnak. \href{https://doi.org/10.1090/S0894-0347-02-00410-1}{doi:10.1090/S0894-0347-02-00410-1}.
+
+\bibitem{KimShahidi2002}
+Henry H. Kim and Freydoon Shahidi, \emph{Cuspidality of symmetric powers with applications}, Duke Math. J. \textbf{112} (2002), no.~1, 177--197. \href{https://doi.org/10.1215/S0012-9074-02-11215-0}{doi:10.1215/S0012-9074-02-11215-0}.
+
+\bibitem{Lichtman2023}
+Jared Duker Lichtman, \emph{Primes in arithmetic progressions to large moduli, and {G}oldbach beyond the square-root barrier}, arXiv:2309.08522, 2023.
+
+\bibitem{Li2000}
+Hongze Li, \emph{The exceptional set of {G}oldbach numbers ({II})}, Acta Arith. \textbf{92} (2000), no.~1, 71--88. \href{https://doi.org/10.4064/aa-92-1-71-88}{doi:10.4064/aa-92-1-71-88}.
+
+\bibitem{LiLiu2026fourth}
+Huixi Li and Zhixin Liu, \emph{Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes}, arXiv:2610.26756, 2026.
+
+\bibitem{XiannanLi2010}
+Xiannan Li, \emph{Upper bounds on {$L$}-functions at the edge of the critical strip}, Int. Math. Res. Not. IMRN \textbf{2010} (2010), no.~4, 727--755. \href{https://doi.org/10.1093/imrn/rnp148}{doi:10.1093/imrn/rnp148}.
+
+\bibitem{MontgomeryVaughan1975}
+H. L. Montgomery and R. C. Vaughan, \emph{The exceptional set in {G}oldbach's problem}, Acta Arith. \textbf{27} (1975), 353--370. \href{https://doi.org/10.4064/aa-27-1-353-370}{doi:10.4064/aa-27-1-353-370}.
+
+\bibitem{Pascadi2026}
+Alexandru Pascadi, \emph{Large sieve inequalities for exceptional {M}aass forms and the greatest prime factor of $n^2+1$}, Forum Math. Pi \textbf{14} (2026), e8. \href{https://doi.org/10.1017/fmp.2026.10025}{doi:10.1017/fmp.2026.10025}.
+
+\bibitem{PerelliPintz2026squares}
+A. Perelli and J. Pintz, \emph{The exceptional set of {G}oldbach numbers within the set of squares}, arXiv:2610.29470, 2026.
+
+\bibitem{Pintz2018}
+J\'anos Pintz, \emph{A new explicit formula in the additive theory of primes with applications {II}. {T}he exceptional set in {G}oldbach's problem}, arXiv:1804.09084, 2018.
+
+\bibitem{PintzAlthofer2026}
+J\'anos Pintz and Ingo Alth\"ofer, \emph{The {G}oldbach exceptional set: an exponent $7/12$ and conditional refinement}, arXiv:2610.15559, 2026.
+
+\bibitem{Prachar1976}
+K. Prachar, \emph{Generalisation of a theorem of {A}. {S}elberg on primes in short intervals}, in: Topics in number theory (Debrecen, 1974), Colloq. Math. Soc. J\'anos Bolyai 13, 1976, pp.~267--280. Zbl 0339.10035.
+
+\bibitem{PrimeNumberTheoremAnd}
+\emph{{PrimeNumberTheoremAnd}}, \url{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}, commit \texttt{55270df8}. Apache License 2.0.
+
+\bibitem{SaffariVaughan1977}
+Bahman Saffari and R. C. Vaughan, \emph{On the fractional parts of $x/n$ and related sequences. {II}}, Ann. Inst. Fourier (Grenoble) \textbf{27} (1977), no.~2, 1--30. \href{https://doi.org/10.5802/aif.649}{doi:10.5802/aif.649}.
+
+\bibitem{Selberg1965}
+Atle Selberg, \emph{On the estimation of {F}ourier coefficients of modular forms}, in: Proc. Sympos. Pure Math., vol.~8, Amer. Math. Soc., 1965, pp.~1--15. \href{https://doi.org/10.1090/pspum/008/0182610}{doi:10.1090/pspum/008/0182610}.
+
+\bibitem{vanderCorput1937}
+J. G. van der Corput, \emph{Sur l'hypoth\`ese de {G}oldbach pour presque tous les nombres pairs}, Acta Arith. \textbf{2} (1936), 266--290. \href{https://doi.org/10.4064/aa-2-2-266-290}{doi:10.4064/aa-2-2-266-290}.
+
+\bibitem{Weil1948}
+Andr\'e Weil, \emph{On some exponential sums}, Proc. Nat. Acad. Sci. U.S.A. \textbf{34} (1948), no.~5, 204--207. \href{https://doi.org/10.1073/pnas.34.5.204}{doi:10.1073/pnas.34.5.204}.
+
+\bibitem{Zhao2025}
+Genheng Zhao, \emph{The exceptional set of {G}oldbach problem and {L}innik's constant}, arXiv:2511.05631, 2025. v2, January 2026.
+
+\end{thebibliography}
+\end{document}

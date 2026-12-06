@@ -1,0 +1,25 @@
+# Lean / Lake build outputs
+.lake/
+build/
+*.olean
+*.ilean
+*.c
+*.o
+*.trace
+*.hash
+_build/
+_logs/
+_status.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Logs and temporary artifacts
+*.log
+*.tmp
+.DS_Store
+
+# Modules of the original GRH release: fetched by scripts/fetch_original_library.sh, not redistributed here
+/lean/vendor/release-lib/**/*.lean

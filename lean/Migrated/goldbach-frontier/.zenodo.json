@@ -1,0 +1,18 @@
+{
+  "title": "goldbach-frontier: Lean 4 proofs of bounds for the exceptional set in the binary Goldbach problem",
+  "upload_type": "software",
+  "description": "<p>Lean 4 formalization, with exact rational certificates, of bounds for the exceptional set in the binary Goldbach problem: the number of even integers up to X that are not a sum of two primes is O(X^θ) for every θ &gt; 29/225, together with hereditary additive-energy inequalities, bounds for numbers with few representations, a theorem on two primes and four powers of two, and related results. The proofs use the Riemann hypothesis for Dirichlet L-functions, which is imported as a formally verified theorem, so the statements carry no hypothesis. See README.md, STATEMENTS.md and VERIFY.md for the exact statements and the verification status of each result.</p>",
+  "creators": [
+    {"name": "Droll, Andrew D."},
+    {"name": "Claude", "affiliation": "Anthropic"},
+    {"name": "Gemini", "affiliation": "Google"},
+    {"name": "GPT", "affiliation": "OpenAI"}
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": ["Goldbach conjecture", "exceptional set", "analytic number theory", "Lean 4", "Mathlib", "formal verification", "generalized Riemann hypothesis"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/lsernau/grh-lean", "relation": "requires", "resource_type": "software"},
+    {"identifier": "https://github.com/leanprover-community/mathlib4", "relation": "requires", "resource_type": "software"}
+  ]
+}

@@ -1,0 +1,18 @@
+import Goldbach.DoubleSieve6ChambersChunks
+import Goldbach.DoubleSieve6Data225GeometryD7Part28Input
+
+namespace Goldbach.DS6.Finite
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 0
+
+theorem geometryD7Chunk136_rows01 : sliceAll (List.finRange geometryD7Chunk136Packet.masses.length) (geometryD7Chunk136Packet.massTest compactGrid [1, 2, 3, 4, 5]) 0 4 = true := by
+  decide +kernel
+
+theorem geometryD7Chunk136_rows02 : sliceAll (List.finRange geometryD7Chunk136Packet.masses.length) (geometryD7Chunk136Packet.massTest compactGrid [1, 2, 3, 4, 5]) 4 4 = true := by
+  decide +kernel
+
+theorem geometryD7Chunk136_rows_all : sliceLedger (List.finRange geometryD7Chunk136Packet.masses.length) (geometryD7Chunk136Packet.massTest compactGrid [1, 2, 3, 4, 5]) 0 [4, 4] = true := by
+  simp only [sliceLedger, Nat.reduceAdd, Bool.true_and, Bool.and_self, geometryD7Chunk136_rows01, geometryD7Chunk136_rows02] <;> decide
+
+end Goldbach.DS6.Finite

@@ -1,0 +1,168 @@
+import Goldbach.SieveRange3MeanAuxClassesB
+import Goldbach.SieveRange3MeanAuxBad
+
+/-! A monotone score separates the cell data on a fibre, so the weight is constant on each of
+boundedly many prime intervals. -/
+
+namespace Goldbach
+
+open Finset
+open scoped Classical
+
+noncomputable section
+
+namespace SieveRange3Mean
+
+open SieveRangeMean (phi_eq_one_iff)
+
+/-- The monotone score of the cell data of `u q`. -/
+def score (X u q : ℕ) : ℕ :=
+  (∑ p ∈ u.primeFactors, (960 - sr3Cell (u * q) p)) + sr3Cell (u * q) q +
+    ∑ j ∈ Icc 2 6, ((if X / 4 < q ^ j then 1 else 0) + (if X / 2 < q ^ j then 1 else 0))
+
+lemma cell_le_960 {n p : ℕ} (hn : 1 < n) (hp : 0 < p) (hpn : p ≤ n) : sr3Cell n p ≤ 960 := by
+  unfold sr3Cell
+  apply Nat.floor_le_of_le
+  have hlogn : 0 < Real.log (n : ℝ) := Real.log_pos (by exact_mod_cast hn)
+  have hle : Real.log (p : ℝ) ≤ Real.log n :=
+    Real.log_le_log (by exact_mod_cast hp) (by exact_mod_cast hpn)
+  rw [div_le_iff₀ hlogn]
+  push_cast
+  nlinarith
+
+lemma cell_top_mono {u q q' : ℕ} (hu : 0 < u) (hq : 2 ≤ q) (hqq : q ≤ q') :
+    sr3Cell (u * q) q ≤ sr3Cell (u * q') q' := by
+  unfold sr3Cell
+  apply Nat.floor_le_floor
+  have hu1 : (1 : ℝ) ≤ u := by exact_mod_cast hu
+  have hq1 : (1 : ℝ) < q := by exact_mod_cast hq
+  have hqq' : (q : ℝ) ≤ q' := by exact_mod_cast hqq
+  have ha : 0 ≤ Real.log (u : ℝ) := Real.log_nonneg hu1
+  have hb : 0 < Real.log (q : ℝ) := Real.log_pos hq1
+  have hbb : Real.log (q : ℝ) ≤ Real.log q' := Real.log_le_log (by linarith) hqq'
+  push_cast
+  rw [Real.log_mul (by linarith) (by linarith), Real.log_mul (by linarith) (by linarith),
+    div_le_div_iff₀ (by linarith) (by linarith)]
+  nlinarith
+
+lemma ite_le_ite {P Q : Prop} [Decidable P] [Decidable Q] (h : P → Q) :
+    (if P then 1 else 0 : ℕ) ≤ (if Q then 1 else 0) := by
+  split_ifs <;> simp_all
+
+lemma iff_of_ite_eq {P Q : Prop} [Decidable P] [Decidable Q]
+    (h : (if P then 1 else 0 : ℕ) = (if Q then 1 else 0)) : P ↔ Q := by
+  split_ifs at h with hP hQ <;> simp_all
+
+lemma score_parts {X u q q' : ℕ} (hu : 0 < u) (hq : 2 ≤ q) (hqq : q ≤ q') :
+    (∀ p ∈ u.primeFactors, 960 - sr3Cell (u * q) p ≤ 960 - sr3Cell (u * q') p) ∧
+    sr3Cell (u * q) q ≤ sr3Cell (u * q') q' ∧
+    (∀ j ∈ Icc 2 6, (if X / 4 < q ^ j then 1 else 0 : ℕ) ≤ (if X / 4 < q' ^ j then 1 else 0)) ∧
+    (∀ j ∈ Icc 2 6, (if X / 2 < q ^ j then 1 else 0 : ℕ) ≤ (if X / 2 < q' ^ j then 1 else 0)) := by
+  have hn1 : 1 < u * q := by nlinarith
+  refine ⟨fun p hp => ?_, cell_top_mono hu hq hqq, fun j _ => ite_le_ite fun h =>
+    h.trans_le (Nat.pow_le_pow_left hqq j), fun j _ => ite_le_ite fun h =>
+    h.trans_le (Nat.pow_le_pow_left hqq j)⟩
+  apply Nat.sub_le_sub_left
+  exact cell_le_of_le hn1 (Nat.mul_le_mul_left u hqq) (Nat.prime_of_mem_primeFactors hp).pos
+
+lemma score_mono {X u q q' : ℕ} (hu : 0 < u) (hq : 2 ≤ q) (hqq : q ≤ q') :
+    score X u q ≤ score X u q' := by
+  obtain ⟨h1, h2, h3, h4⟩ := score_parts (X := X) hu hq hqq
+  unfold score
+  apply add_le_add (add_le_add (sum_le_sum h1) h2)
+  exact sum_le_sum fun j hj => add_le_add (h3 j hj) (h4 j hj)
+
+lemma score_le {X u q : ℕ} (hu : 0 < u) (hq : 2 ≤ q) :
+    score X u q ≤ 960 * u.primeFactors.card + 970 := by
+  have hn1 : 1 < u * q := by nlinarith
+  have h1 : (∑ p ∈ u.primeFactors, (960 - sr3Cell (u * q) p)) ≤ 960 * u.primeFactors.card := by
+    calc _ ≤ ∑ _p ∈ u.primeFactors, 960 := sum_le_sum fun p _ => Nat.sub_le _ _
+      _ = _ := by rw [sum_const, smul_eq_mul, mul_comm]
+  have h2 : sr3Cell (u * q) q ≤ 960 :=
+    cell_le_960 hn1 (by omega) (Nat.le_mul_of_pos_left q hu)
+  have h3 : ∑ j ∈ Icc 2 6, ((if X / 4 < q ^ j then 1 else 0 : ℕ) +
+      (if X / 2 < q ^ j then 1 else 0)) ≤ 10 := by
+    calc _ ≤ ∑ _j ∈ Icc 2 6, 2 := sum_le_sum fun j _ => by split_ifs <;> simp
+      _ = 10 := by simp
+  unfold score
+  omega
+
+lemma sameCells_of_score {X u q q' : ℕ} (hu : 0 < u) (hq : 2 ≤ q) (hqq : q ≤ q')
+    (heq : score X u q = score X u q') : SameCells X u q q' := by
+  obtain ⟨h1, h2, h3, h4⟩ := score_parts (X := X) hu hq hqq
+  have hn1 : 1 < u * q := by nlinarith
+  have hn1' : 1 < u * q' := by nlinarith
+  have hA := sum_le_sum h1
+  have hR := sum_le_sum fun j hj => add_le_add (h3 j hj) (h4 j hj)
+  unfold score at heq
+  have hAeq : (∑ p ∈ u.primeFactors, (960 - sr3Cell (u * q) p)) =
+      ∑ p ∈ u.primeFactors, (960 - sr3Cell (u * q') p) := by omega
+  have hBeq : sr3Cell (u * q) q = sr3Cell (u * q') q' := by omega
+  have hReq : (∑ j ∈ Icc 2 6, ((if X / 4 < q ^ j then 1 else 0 : ℕ) +
+      (if X / 2 < q ^ j then 1 else 0))) = ∑ j ∈ Icc 2 6,
+      ((if X / 4 < q' ^ j then 1 else 0 : ℕ) + (if X / 2 < q' ^ j then 1 else 0)) := by omega
+  have hAall := (sum_eq_sum_iff_of_le h1).mp hAeq
+  have hRall := (sum_eq_sum_iff_of_le fun j hj => add_le_add (h3 j hj) (h4 j hj)).mp hReq
+  refine ⟨fun p hp => ?_, hBeq, ?_⟩
+  · have hpp := Nat.prime_of_mem_primeFactors hp
+    have hpu := Nat.le_of_dvd hu (Nat.dvd_of_mem_primeFactors hp)
+    have c1 := cell_le_960 hn1 hpp.pos (hpu.trans (Nat.le_mul_of_pos_right u (by omega)))
+    have c2 := cell_le_960 hn1' hpp.pos (hpu.trans (Nat.le_mul_of_pos_right u (by omega)))
+    have := hAall p hp
+    omega
+  · have hj (j : ℕ) (hj : j ∈ Icc 2 6) : (X / 4 < q ^ j ↔ X / 4 < q' ^ j) ∧
+        (X / 2 < q ^ j ↔ X / 2 < q' ^ j) := by
+      have e := hRall j hj
+      have a := h3 j hj
+      have b := h4 j hj
+      constructor
+      · apply iff_of_ite_eq
+        omega
+      · apply iff_of_ite_eq
+        omega
+    constructor
+    · rintro ⟨j, hjm, hjI⟩
+      obtain ⟨hlo, hhi⟩ := mem_Ioc.mp hjI
+      refine ⟨j, hjm, mem_Ioc.mpr ⟨(hj j hjm).1.mp hlo, ?_⟩⟩
+      by_contra hc
+      exact (not_lt.mpr hhi) ((hj j hjm).2.mpr (not_le.mp hc))
+    · rintro ⟨j, hjm, hjI⟩
+      obtain ⟨hlo, hhi⟩ := mem_Ioc.mp hjI
+      refine ⟨j, hjm, mem_Ioc.mpr ⟨(hj j hjm).1.mpr hlo, ?_⟩⟩
+      by_contra hc
+      exact (not_lt.mpr hhi) ((hj j hjm).2.mp (not_le.mp hc))
+
+lemma sameCells_symm {X u q q' : ℕ} (h : SameCells X u q q') : SameCells X u q' q :=
+  ⟨fun p hp => (h.base p hp).symm, h.top.symm, h.root.symm⟩
+
+/-- A level set of a monotone function on an interval is an interval. -/
+lemma level_interval {σ : ℕ → ℕ} {lo hi : ℕ} (hσ : ∀ q q', lo < q → q ≤ q' → σ q ≤ σ q')
+    (s : ℕ) : ∃ a b : ℕ, b ≤ hi ∧ (Ioc lo hi).filter (fun q => σ q = s) = Ioc a b := by
+  set S := (Ioc lo hi).filter (fun q => σ q = s) with hS
+  rcases S.eq_empty_or_nonempty with h | h
+  · exact ⟨0, 0, Nat.zero_le _, by rw [h]; rfl⟩
+  · have hmin := S.min'_mem h
+    have hmax := S.max'_mem h
+    obtain ⟨hminI, hmins⟩ := mem_filter.mp hmin
+    obtain ⟨hmaxI, hmaxs⟩ := mem_filter.mp hmax
+    obtain ⟨hlo1, -⟩ := mem_Ioc.mp hminI
+    obtain ⟨-, hhi2⟩ := mem_Ioc.mp hmaxI
+    refine ⟨S.min' h - 1, S.max' h, hhi2, ?_⟩
+    ext r
+    constructor
+    · intro hr
+      have h1 := S.min'_le r hr
+      have h2 := S.le_max' r hr
+      exact mem_Ioc.mpr ⟨by omega, h2⟩
+    · intro hr
+      obtain ⟨h1, h2⟩ := mem_Ioc.mp hr
+      have h1' : S.min' h ≤ r := by omega
+      refine mem_filter.mpr ⟨mem_Ioc.mpr ⟨by omega, h2.trans hhi2⟩, ?_⟩
+      have a := hσ _ _ hlo1 h1'
+      have b := hσ _ _ (by omega) h2
+      omega
+
+end SieveRange3Mean
+
+end
+end Goldbach

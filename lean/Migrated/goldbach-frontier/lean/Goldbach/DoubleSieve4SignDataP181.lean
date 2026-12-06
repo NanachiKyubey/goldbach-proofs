@@ -1,0 +1,68 @@
+import Goldbach.DoubleSieve4SignAuxSplitCompute
+import Goldbach.DoubleSieve4SignDataWords
+
+set_option Elab.async false
+
+namespace Goldbach.DS4Sign
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_94_95 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 94 95 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_95_96 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 95 96 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_96_97 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 96 97 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_97_98 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 97 98 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_98_99 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 98 99 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_99_100 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 99 100 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_100_102 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 100 102 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_102_104 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 102 104 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_104_108 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 104 108 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_108_128 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 108 128 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_93_128_641 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 93 128 641 = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem sP_90_94_94_95 : ds4Chunk tabP1 tabP2 tabP3 tabP4 true 90 94 94 95 = true := by
+  decide +kernel
+
+end Goldbach.DS4Sign

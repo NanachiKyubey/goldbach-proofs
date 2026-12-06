@@ -1,0 +1,40 @@
+[
+  {
+    "name": "PrimeNumberTheoremAnd",
+    "repository": "AlexKontorovich/PrimeNumberTheoremAnd",
+    "revision": "55270df807213fc3584523d09e0311d7dc073ff5",
+    "note": "Two files are modified by deletions only (blueprint annotations, the import of the blueprint tool, and four declarations outside the closure of WeakPNT and WeakPNT_AP); see blueprint-strip.diff.",
+    "files": {
+      "PrimeNumberTheoremAnd/Fourier.lean": {
+        "upstream_sha256": "acddc3ebe3def62a3f0242d83ea5423dcbfdf26f540412adeeffea3c8212cdbe",
+        "vendored_sha256": "acddc3ebe3def62a3f0242d83ea5423dcbfdf26f540412adeeffea3c8212cdbe",
+        "modified": false
+      },
+      "PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean": {
+        "upstream_sha256": "e688bf925c2130b291c536d3b93b72c20e41ae95d530c90915921d75a6f52504",
+        "vendored_sha256": "e688bf925c2130b291c536d3b93b72c20e41ae95d530c90915921d75a6f52504",
+        "modified": false
+      },
+      "PrimeNumberTheoremAnd/Mathlib/Analysis/Asymptotics/Asymptotics.lean": {
+        "upstream_sha256": "c1cdb6bb509c6178bf17868c57e5b53721b87fb2774ef8562bc5945ffe5b11ae",
+        "vendored_sha256": "c1cdb6bb509c6178bf17868c57e5b53721b87fb2774ef8562bc5945ffe5b11ae",
+        "modified": false
+      },
+      "PrimeNumberTheoremAnd/SmoothExistence.lean": {
+        "upstream_sha256": "e689045a2d7f92c71c68fda6aa69a89d4a8692187475ba432ed010f453110ea0",
+        "vendored_sha256": "48791f5b1fd3277033841ce5584d47d5f7675730481500883d4bb4adc18c5fac",
+        "modified": true
+      },
+      "PrimeNumberTheoremAnd/Sobolev.lean": {
+        "upstream_sha256": "fe06e13fad5b47dbd324307ba246110515c4cb50f4c41d6cb15764fd53b1b8ef",
+        "vendored_sha256": "fe06e13fad5b47dbd324307ba246110515c4cb50f4c41d6cb15764fd53b1b8ef",
+        "modified": false
+      },
+      "PrimeNumberTheoremAnd/Wiener.lean": {
+        "upstream_sha256": "53d8e626a44b5022f029faa96c12180316fa0fc359a277731f06f45998ad5c8e",
+        "vendored_sha256": "b9f4edbf8169210a9ef139c7dfe911bcc101a4e007cf2b26ad17cec4f322f136",
+        "modified": true
+      }
+    }
+  }
+]

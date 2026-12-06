@@ -1,0 +1,1056 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Sing}{\mathfrak{S}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\providecommand{\PaperAuthors}{Andrew D. Droll}
+\providecommand{\OwnerName}{}
+
+\title{Every sufficiently large even integer is a sum of two primes and four powers of two}
+\author{\PaperAuthors}
+\date{29 November 2026\\[2pt] {\small\href{https://doi.org/10.5281/zenodo.24658988}{doi:10.5281/zenodo.24658988}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every sufficiently large even natural number $N$ can be written as
+\[
+  p + q + 2^{\nu_1} + 2^{\nu_2} + 2^{\nu_3} + 2^{\nu_4} = N
+\]
+with prime numbers $p, q \in \N$ and natural numbers $\nu_1, \nu_2, \nu_3, \nu_4 \ge 1$. Quantitatively, setting $\ell(N) := \max\bigl(0, \lfloor \log_2(N / (16\log^2 N)) \rfloor\bigr)$ for $N \ge 3$ and $\ell(N) := 0$ for $N < 3$, the sum of $(\log p)(\log q)$ over all ordered prime pairs $(p, q)$ and ordered quadruples $(\nu_1, \nu_2, \nu_3, \nu_4) \in \{1, \dots, \ell(N)\}^4$ satisfying this equation is at least $\frac{5}{1000} N\ell(N)^4$ for all sufficiently large even $N \in \N$. The proof combines a signed linear combination of four-power and lower-degree parity-pattern counts, a quadratic majorant on a compact polytope certified via positive test functions satisfying Collatz--Wielandt inequalities for the alternating doubling transfer operator, a power-saving $L^2$ estimate for the centered prime exponential sum outside that polytope, residue-class weights modulo $3$ on the primes, and a class-restricted Selberg $\Lambda^2$ upper-bound sieve. The entire argument is formalized in Lean~4~\cite{GoldbachFrontier} on top of the formal proof of the Riemann hypothesis for Dirichlet $L$-functions~\cite{Alpoge2026,GRHLean2026}.
+\end{abstract}
+
+\section*{Statement on the use of AI systems}
+
+This paper is joint work of Andrew D. Droll with three AI systems: Claude (Anthropic), Gemini (Google) and
+GPT (OpenAI). The versions used in the project were Claude Fable~5.2 and Claude Opus~5.5; Gemini~4 Carbon and
+Gemini~4 Neon; and GPT-6.2 Sol and GPT-6.2 Astra. Claude Sonnet~5.5 was used for auxiliary tasks.
+The mathematical arguments, the Lean formalization, the numerical certificates and the text were
+produced by these systems, working in parallel under his direction. He conceived and directed the project, set its
+goals and its standards of evidence, and decided what to pursue and what to publish.
+
+Two safeguards stand behind the results. Each theorem described here as formally verified has been checked by the
+Lean kernel; the repository \cite{GoldbachFrontier} contains the proofs and the instructions for repeating the check.
+A claim made by one system was relied on only after a system from another family had refereed it. Results that have
+not been formally verified are marked as such where they are stated.
+
+Andrew D. Droll takes responsibility for the contents of the paper. Repositories differ on whether AI systems may be
+named as authors; where they may not, he is the author of record, and this statement records what the systems did.
+
+\section{Introduction}
+\label{sec:intro}
+
+Linnik proved that there is an absolute constant $K$ such that every sufficiently large even integer is a sum of two primes and $K$ powers of two, first assuming the Riemann hypothesis for Dirichlet $L$-functions in 1951~\cite{Linnik1951} and then unconditionally in 1953~\cite{Linnik1953}. Gallagher~\cite{Gallagher1975} simplified the proof and strengthened the representation estimates. Explicit conditional and unconditional values of $K$ were subsequently established and reduced in a series of papers~\cite{LiuLiuWang1998I,LiuLiuWang1998II,LiuLiuWang1999,Wang1999,Li2000linnik,Li2001linnik,HeathBrownPuchta2002}. Heath-Brown and Puchta~\cite{HeathBrownPuchta2002} obtained $K = 13$ unconditionally and, independently of Pintz and Ruzsa, $K = 7$ assuming the Riemann hypothesis for Dirichlet $L$-functions; Pintz and Ruzsa obtained $K = 7$ assuming that hypothesis~\cite{PintzRuzsa2003} and $K = 8$ without it~\cite{PintzRuzsa2020}. In 2026, Johnston and Trudgian~\cite{JohnstonTrudgian2026} obtained $K = 6$ assuming that hypothesis, and H.~Li and Z.~Liu~\cite{LiLiu2026linnik} proved that at most $6$ powers of two suffice without it and at most $5$ suffice assuming it, with positive lower bounds for the corresponding weighted ordered exact-degree counts.
+
+We prove that four powers of two suffice.
+
+\begin{theorem}
+\label{thm:main}
+There exists $N_0 \in \N$ such that for every even $N \in \N$ with $N \ge N_0$, there exist prime numbers $p, q \in \N$ and natural numbers $\nu_1, \nu_2, \nu_3, \nu_4 \ge 1$ satisfying
+\[
+  p + q + 2^{\nu_1} + 2^{\nu_2} + 2^{\nu_3} + 2^{\nu_4} = N.
+\]
+\end{theorem}
+
+The proof uses the Riemann hypothesis for Dirichlet $L$-functions---every zero $\rho$ of $L(s, \chi)$ ($\chi \bmod q$, $q \ge 1$) in $0 < \operatorname{Re}\rho < 1$ satisfies $\operatorname{Re}\rho = 1/2$---proved in Lean~4 by Alp\"oge~\cite{Alpoge2026} (compact edition~\cite{GRHLean2026}), which at the time of writing exists as a kernel-checked formal development without an accompanying full prose proof. Analytically, that theorem enters our argument through three consequences of the truncated explicit formula: the uniform character-sum and progression bound (Proposition~\ref{prop:char-major}(i)--(ii)), the square-root major-arc bound (Proposition~\ref{prop:char-major}(iii)), and the moving-window character variance bound (Proposition~\ref{prop:moving-window}). In the formalization~\cite{GoldbachFrontier}, our entire deduction is proved from the zero-location predicate and instantiated once with \texttt{LFunction\_\allowbreak eq\_\allowbreak zero\_\allowbreak re} of~\cite{GRHLean2026}, so the resulting formal theorems carry no zero-location hypothesis.
+
+The prime-pair upper bound uses a class-restricted Selberg sieve and the proved Dirichlet zero theorem~\cite{Alpoge2026,GRHLean2026}; it requires no beyond-square-root level-of-distribution theorem. Three ingredients combine to reach $K = 4$:
+\begin{enumerate}
+  \item \emph{Signed parity design and transfer-operator polytope.} Weighting $\Lambda$ modulo $3$ by $W_\kappa$, centering $\Lambda_W = g_W + f_W$ around a Ramanujan model $g_2$ with $F_W(\alpha) = \sum_{n \le N} f_W(n)e(n\alpha)$, and splitting $\sum_{\nu=1}^\ell e(2^\nu\alpha)/\ell = u(\alpha) + v(\alpha)$ by the parity of $\nu$, we form a signed combination $T_W(N)$ of four-power and subtracted degree-$2$ and degree-$3$ pattern counts. Expanding $T_W(N)$ yields a model main term of order $N\ell^4$, an $o(N\ell^4)$ mixed term, and the centered integral $\ell^4 \operatorname{Re}\int_{\T} F_W^2 \psi_D(u, v) e(-N\alpha)\,d\alpha$. On a compact polytope $\mathcal{R}' \subset \C^2$, $|\psi_D(u, v)| \le (1 - 10^{-5})\bigl(A(|u|^2 + |v|^2) + 2B\operatorname{Re}(u\bar v)\bigr)$ with $A = \frac{389}{2500}$ and $B = \frac{5703}{40000}$, while positive test functions satisfying Collatz--Wielandt inequalities for the alternating doubling transfer operator force $\meas_{\T}\{(u, v) \notin \mathcal{R}\} \le X^{-67/200 + \varepsilon}$ eventually (Section~\ref{sec:region}).
+  \item \emph{Power-saving $L^2$ mass outside $\mathcal{R}'$.} Outside $\mathcal{R}'$, where $|\psi_D(u, v)| < 14$, we prove $\int_{(u, v) \notin \mathcal{R}'} |F_W(\alpha)|^2\,d\alpha = o(N)$: cyclic-window Fej\'er majorants on $m = \lfloor \log_2(Z^3) \rfloor$ exponents combine with Heath-Brown's identity of order $4$, a Fej\'er-weighted Schur test, and step-progression variance to save a power of $X$ since $a = \frac{67}{200} > \frac{1}{3}$.
+  \item \emph{Modulo-$3$ weights, parity-split order sums, and Selberg's sieve.} Choosing $W_\kappa = 1 \pm \frac{1}{5}$ on $1, 2 \pmod 3$ according to $N \bmod 3$ separates same-parity shifts $2^{\nu_1} - 2^{\nu_2}$ ($3 \mid c$, order mass $\sigma - \sigma_{\mathrm{odd}}$) from mixed-parity shifts ($3 \nmid c$, order mass $\sigma_{\mathrm{odd}} \ge \frac{27}{50}$, weight $\frac{24}{25}$). At model cutoff $X^{4999/10000}$, a class-restricted Selberg $\Lambda^2$ sieve gives a lower bound for $T_W(N)$ with coefficient exceeding $\frac{1}{100}$ on scale $N\ell^4$ in every class of $N \bmod 3$, whence $T_W(N) \le \frac{36}{25} R_4(N)$ and prime-power removal yield $r_4(N) \ge \frac{5}{1000} N\ell^4$.
+\end{enumerate}
+
+\section{Notation and quantitative statement}
+\label{sec:statements}
+
+Throughout, $\N = \{0, 1, 2, \dots\}$, $p$ and $q$ denote primes in the representation counts, $\Lambda$ is von Mangoldt's function, $\mu$ is M\"obius's function, $\varphi$ is Euler's totient, $\tau(n) = \sum_{d \mid n} 1$, and $e(x) = e^{2\pi i x}$ on $\T = \R / \Z \simeq [0, 1)$ with Lebesgue measure $d\alpha$. Representations $p + q + \sum_{i=1}^4 2^{\nu_i} = N$ allow $p = q$, either prime to be $2$, and repeated exponents $\nu_i \ge 1$. All existential constants $C > 0$ and thresholds $N_0, X_0 \in \N$ are finite; no Siegel zeros exist by~\cite{Alpoge2026,GRHLean2026}, though numerical thresholds were not tracked in~\cite{GoldbachFrontier}.
+
+For $N \in \N$, set $\ell(N) := 0$ for $N < 3$, and for $N \ge 3$ put
+\begin{equation}
+\label{eq:ell-scale}
+  \ell = \ell(N) := \max\!\left(0,\, \bigl\lfloor \log_2\!\bigl(N / (16\log^2 N)\bigr) \bigr\rfloor\right),
+  \qquad
+  \operatorname{scale}(N) := N \ell(N)^4.
+\end{equation}
+Whenever $\ell(N) \ge 1$, we have $N \ge 3$ and $4 \cdot 2^{\ell(N)} \le N / (4\log^2 N) < N$. Define the ordered prime-pair and von Mangoldt sums over $(\nu_1, \dots, \nu_4) \in \{1, \dots, \ell(N)\}^4$:
+\begin{align}
+\label{eq:r4-def}
+  r_4(N) &:= \sum_{\nu_1, \dots, \nu_4 = 1}^{\ell(N)}
+    \;\sum_{\substack{p + q = N - 2^{\nu_1} - 2^{\nu_2} - 2^{\nu_3} - 2^{\nu_4} \\ p, q \in \N \text{ prime}}}
+    (\log p)(\log q), \\
+  R_4(N) &:= \sum_{\nu_1, \dots, \nu_4 = 1}^{\ell(N)}
+    \;\sum_{\substack{m_1 + m_2 = N - 2^{\nu_1} - 2^{\nu_2} - 2^{\nu_3} - 2^{\nu_4} \\ m_1, m_2 \ge 1}}
+    \Lambda(m_1)\Lambda(m_2). \nonumber
+\end{align}
+By nonnegativity of $(\log p)(\log q)$, the unrestricted ordered count over all $\nu_1, \dots, \nu_4 \ge 1$ is at least $r_4(N)$ by inclusion. Define the twin-prime product $C_2$, the odd squarefree weight $h(d)$ (set to $0$ if $2 \mid d$ or $\mu^2(d) = 0$), and, with $o_d := \ord_d(2)$ in $(\Z / d\Z)^\times$ for odd $d \ge 1$ ($o_1 := 1$), the order sums $\sigma$ and $\sigma_{\mathrm{odd}}$:
+\begin{gather*}
+  C_2 := \prod_{p > 2} \left(1 - \frac{1}{(p - 1)^2}\right),
+  \qquad
+  h(d) := \mu^2(d) \prod_{p \mid d} \frac{1}{p - 2} \quad (2 \nmid d), \\
+  \sigma := \sum_{d \ge 1,\; 2 \nmid d} \frac{h(d)}{o_d},
+  \qquad
+  \sigma_{\mathrm{odd}} := \sum_{\substack{d \ge 1,\; \gcd(d, 6) = 1 \\ o_d \text{ odd}}} \frac{h(d)}{2 o_d}.
+\end{gather*}
+
+For $\kappa \in \R$, put $W_\kappa(n) := 1 + \kappa$ if $n \equiv 1 \pmod 3$, $1 - \kappa$ if $n \equiv 2 \pmod 3$, and $0$ if $3 \mid n$, and write $\Lambda_W := W_\kappa\Lambda$. Set $\kappa(N) := +\frac{1}{5}$ if $N \equiv 2 \pmod 3$ and $-\frac{1}{5}$ if $N \equiv 0, 1 \pmod 3$, and $\operatorname{cls}(N) := 0$ if $3 \mid N$ and $2$ otherwise. Section~\ref{sec:design} defines the signed parity-pattern count $T_W(N)$~\eqref{eq:TW-def}, satisfying $T_W(N) \le \frac{36}{25} R_4(N)$ when $\ell(N) \ge 1$, and the constants $\operatorname{margin}_4(0) > 0.014025 > \frac{1}{100}$ and $\operatorname{margin}_4(2) > 0.020238 > \frac{1}{100}$~\eqref{eq:margin4-def}.
+
+\begin{theorem}[Quantitative lower bounds]
+\label{thm:quant}
+\begin{enumerate}
+  \item[\textup{(i)}] For every $\varepsilon > 0$, there exists $N_1 \in \N$ such that every even $N \in \N$ with $N \ge N_1$ satisfies $\bigl(\operatorname{margin}_4(\operatorname{cls}(N)) - \varepsilon\bigr) N\ell(N)^4 \le T_W(N)$.
+  \item[\textup{(ii)}] There exists $N_0 \in \N$ such that every even $N \in \N$ with $N \ge N_0$ satisfies $\frac{5}{1000} N\ell(N)^4 \le r_4(N)$.
+\end{enumerate}
+\end{theorem}
+
+Since $\ell(N) \to \infty$ as $N \to \infty$, we may choose $N_2 \in \N$ so that $\ell(N) \ge 1$ for all $N \ge N_2$; replacing $N_0$ in Theorem~\ref{thm:quant}(ii) by $\max(N_0, N_2, 2)$ makes $r_4(N) > 0$ for every even $N \ge N_0$ and implies Theorem~\ref{thm:main}. In~\cite{GoldbachFrontier}, Theorems~\ref{thm:main} and~\ref{thm:quant} are formalized as the declarations \texttt{linnik\_\allowbreak four\_\allowbreak pow\allowbreak ers\_\allowbreak grh\_\allowbreak uncon\allowbreak ditional} and \texttt{linnik\_\allowbreak four\_\allowbreak pow\allowbreak ers\_\allowbreak grh\_\allowbreak weighted\_\allowbreak uncon\allowbreak ditional} in \texttt{Goldbach.\allowbreak Uncon\allowbreak ditional} (Section~\ref{sec:lean}).
+
+Sections~\ref{sec:primes}--\ref{sec:region} prove the prime-sum, variance, Ramanujan-model, transfer-operator, and outside-mass estimates; Sections~\ref{sec:selberg}--\ref{sec:design} establish the Selberg sieve, order sums, pair energies, and main theorems; Section~\ref{sec:lean} and Appendices~\ref{app:decoupling}--\ref{app:certs} record the Lean~4 declarations, hyperbolic-cut decoupling, and certificate encodings.
+
+\section{Character sums, prime variance, and the Ramanujan model}
+\label{sec:primes}
+
+We derive the character-sum, square-root major-arc, and moving-window variance bounds from the truncated explicit formula and the critical-line theorem~\cite{Alpoge2026,GRHLean2026}, and then establish step-progression variance and the modulo-$3$ correlations of the Ramanujan model.
+
+\subsection{Explicit formula, major arcs, and moving-window variance}
+\label{subsec:char-window}
+
+The classical inputs are the unit-interval zero count and truncated explicit formula for primitive characters (Davenport~\cite{Davenport2000}, Chs.~15--17, 19; formalized in~\cite{GRHLean2026,GoldbachFrontier}).
+
+\begin{lemma}[Vertical zero density and truncated explicit formula]
+\label{lem:explicit}
+There exists an absolute constant $A_0 > 0$ such that for every integer $q_1 \ge 1$ and every primitive Dirichlet character $\chi_1 \bmod q_1$:
+\begin{enumerate}
+  \item[\textup{(i)}] For every $t \in \R$, the number of zeros $\rho = \beta + i\gamma$ of $L(s, \chi_1)$ (with multiplicity) in $0 < \beta < 1$ satisfying $|\gamma - t| \le 1$ is at most $A_0 \log\bigl(2 q_1 (|t| + 2)\bigr)$.
+  \item[\textup{(ii)}] Let $\psi_0(x, \chi_1) := {\sum_{n \le x}}' \Lambda(n)\chi_1(n)$, with $n = x$ halved when $x \in \N$. For all real $x \ge 2$ and $2 \le T \le x$, summing over nontrivial zeros $\rho$ of $L(s, \chi_1)$ with multiplicity,
+  \[
+    \left|\psi_0(x, \chi_1) - \mathbf{1}_{q_1 = 1} x
+      + \sum_{\substack{0 < \operatorname{Re}\rho < 1 \\ |\operatorname{Im}\rho| \le T}} \frac{x^\rho}{\rho}\right|
+    \le A_0 \frac{x \log^2(2 q_1 x)}{T}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is Davenport~\cite{Davenport2000}, Chs.~15--16 (\texttt{zeroCount\_\allowbreak holds} in~\cite{GRHLean2026}). For part~(ii), the closed truncated explicit formula (Davenport~\cite{Davenport2000}, Chs.~17 and~19; \texttt{Global\allowbreak Theory.\allowbreak T.\allowbreak norm\_\allowbreak psi0\_\allowbreak add\_\allowbreak zsum\_\allowbreak le} in~\cite{GRHLean2026}, whose centered unhalved sum differs from $\psi_0(x,\chi_1)-\mathbf1_{q_1=1}x$ by at most $\frac12\log x$) bounds the left-hand side by a constant multiple of
+\[
+  \frac{x \log^2(q_1 x T)}{T} + \log(q_1 x)
+    + \sum_{\substack{0 < \operatorname{Re}\rho < 1 \\ |\operatorname{Im}\rho| \le 1}} \frac{1}{|\rho|}.
+\]
+By~\cite{Alpoge2026,GRHLean2026}, every nontrivial zero $\rho$ of $L(s, \chi_1)$ satisfies $\operatorname{Re}\rho = 1/2$, so $|\rho| \ge 1/2$; part~(i) at $t = 0$ therefore bounds the low-zero reciprocal sum uniformly in $q_1$ by $2 A_0 \log(4 q_1) \ll \log(2 q_1)$. Since $2 \le T \le x$ gives $q_1 x T \le (2 q_1 x)^2$, $\frac{x}{T} \ge 1$, and $\log(2 q_1 x) > 1$, both $\log(q_1 x)$ and $\log(2 q_1)$ are absorbed into $\frac{x \log^2(2 q_1 x)}{T}$ (\texttt{Goldbach.\allowbreak major\allowbreak Arc\_\allowbreak dyadic\_\allowbreak explicit}, \texttt{Moving\allowbreak Window.\allowbreak fixed\_\allowbreak height\_\allowbreak explicit} in~\cite{GoldbachFrontier}).
+\end{proof}
+
+\begin{proposition}[Character-sum, progression, and square-root major-arc bounds]
+\label{prop:char-major}
+There exists an absolute constant $K_0 > 0$ such that:
+\begin{enumerate}
+  \item[\textup{(i)}] For every $q \ge 1$, $\chi \bmod q$, and $u \ge 1$, with $\chi_0$ principal modulo $q$,
+  \[
+    \left|\sum_{1 \le n \le u} \Lambda(n)\chi(n) - \mathbf{1}_{\chi = \chi_0} u\right|
+    \le K_0 \sqrt{u}\,\log^2(2qu).
+  \]
+  \item[\textup{(ii)}] For every $q \ge 1$, $\gcd(c, q) = 1$, and $0 \le a \le b$ with $b \ge 1$,
+  \[
+    \left|\sum_{\substack{a < n \le b \\ n \equiv c \pmod q}} \Lambda(n) - \frac{b - a}{\varphi(q)}\right|
+    \le 2 K_0 \sqrt{b}\,\log^2(2qb).
+  \]
+  \item[\textup{(iii)}] Let $S_N(\alpha) := \sum_{n=1}^N \Lambda(n)e(n\alpha)$ and $D_N(\beta) := \sum_{n=1}^N e(n\beta)$. For all integers $q \ge 1$, $\gcd(a, q) = 1$, $N \ge 2$, and $|\beta| \le 1/2$,
+  \[
+    \left|S_N\!\left(\frac{a}{q} + \beta\right) - \frac{\mu(q)}{\varphi(q)} D_N(\beta)\right|
+    \le K_0 \sqrt{1 + N|\beta|}\,\sqrt{qN}\,\log^2(2qN).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) follows at $T = u$ from Lemma~\ref{lem:explicit}(ii), and~(ii) by character orthogonality; for~(iii), we sum Lemma~\ref{lem:explicit}(ii) by parts on dyadic blocks, integrate $\int_X^Y x^{\rho - 1}e(x\beta)\,dx$ by parts with a regularized reciprocal phase derivative, and apply Parseval on $(\Z / q\Z)^\times$.
+
+For~(i), when $1 \le u < 2$, $\Lambda(1) = 0$ and $\sqrt{u}\log^2(2qu) \ge \log^2 2 > 2/5$, so $K_0 \ge 5$ suffices. Assume $u \ge 2$, and let $\chi_1 \bmod q_1$ ($q_1 \mid q$) induce $\chi$. By~\cite{Alpoge2026,GRHLean2026}, every nontrivial zero $\rho$ of $L(s, \chi_1)$ has $\operatorname{Re}\rho = 1/2$, so $|u^\rho| = \sqrt{u}$ and $|\rho| \ge \max(1/2, |\operatorname{Im}\rho|)$. Grouping $|\operatorname{Im}\rho| \le u$ into unit bins $k \le |\operatorname{Im}\rho| < k + 1$ ($0 \le k \le \lfloor u \rfloor$) via Lemma~\ref{lem:explicit}(i) gives
+\begin{equation}
+\label{eq:recip-zero-sum}
+  \sum_{|\operatorname{Im}\rho| \le u} \frac{1}{|\rho|}
+  \ll \log(2q_1) + \sum_{k=1}^{\lfloor u \rfloor} \frac{\log(2q_1(k+2))}{k}
+  \ll \log^2(2q_1 u).
+\end{equation}
+Substituting~\eqref{eq:recip-zero-sum} in Lemma~\ref{lem:explicit}(ii) at $x = T = u$, adding the difference $|\psi(u, \chi_1) - \psi_0(u, \chi_1)| \le \frac{1}{2}\log u$, and bounding prime powers $p^k \le u$ ($p \mid q$) by $\lfloor \log_2 u \rfloor \sum_{p \mid q}\log p \ll \log^2(2qu)$ proves~(i) (\texttt{Goldbach.\allowbreak char\allowbreak Sum\allowbreak Bound\_\allowbreak of\_\allowbreak GRH}).
+
+For~(ii), since $\chi(n) = 0$ when $\gcd(n, q) > 1$, orthogonality on $(\Z / q\Z)^\times$ gives
+\[
+  \sum_{\substack{1 \le n \le u \\ n \equiv c \pmod q}} \Lambda(n) - \frac{u}{\varphi(q)}
+  = \frac{1}{\varphi(q)} \sum_{\chi \bmod q} \overline{\chi(c)}
+    \left(\sum_{1 \le n \le u} \Lambda(n)\chi(n) - \mathbf{1}_{\chi = \chi_0} u\right),
+\]
+bounded by $K_0\sqrt{u}\log^2(2qu)$ for $u \ge 1$. Subtracting $a$ from $b$ proves~(ii) for $a \ge 1$, while for $0 \le a < 1$ the $a$-sum is empty and $\frac{a}{\varphi(q)} < 1 \le K_0\sqrt{b}\log^2(2qb)$.
+
+For~(iii), consider $I_\rho := \int_X^Y x^{\rho - 1} e(x\beta)\,dx$ for $0 < X \le Y \le 2X$, $\beta \in \R$, and $\rho = \frac{1}{2} + i\gamma$ ($\gamma \in \R$, by~\cite{Alpoge2026,GRHLean2026}). Trivially $|I_\rho| \le (Y - X)X^{-1/2} \le \sqrt{X}$, so if $G := |\gamma| \le 1$ ($|\rho| \le 3/2$) then $|I_\rho| \le \frac{3}{2}\sqrt{X}/|\rho|$. Assume $G > 1$, so $|\rho| \le 2G$. Put $w := 2\pi\beta$, $D(x) := \gamma + wx$, $F(x) := x^\rho e(x\beta)$, and $g(x) := x^{\rho - 1}e(x\beta)$, so $F'(x) = (\frac{1}{2} + i D(x))g(x)$ and $|F(x)| \le 2\sqrt{X}$ on $[X, Y]$. For $\delta \ge 0$ with $\mathrm{den}(x) := \delta^2 + D(x)^2 > 0$ on $[X, Y]$, set $b(x) := D(x)/\mathrm{den}(x)$ and $A(x) := -i b(x)$. Then $g - A F' = g\bigl(\frac{\delta^2}{\mathrm{den}} + \frac{i}{2}b\bigr)$ and $|A'(x)| = |w(\delta^2 - D(x)^2)|/\mathrm{den}(x)^2 \le |w|/\mathrm{den}(x)$. If $|b| \le c$ on $[X, Y]$, integrating $\int_X^Y A F'\,dx$ by parts gives
+\[
+  |I_\rho| \le 5\sqrt{X}\,c
+    + 2\sqrt{X}\int_X^Y \frac{|w|}{\mathrm{den}(x)}\,dx
+    + \frac{1}{\sqrt{X}}\int_X^Y \frac{\delta^2}{\mathrm{den}(x)}\,dx.
+\]
+If $4X|w| \le G$, then $|D(x)| \ge G - 2X|w| \ge G/2$ on $[X, Y]$; taking $\delta = 0$, $c = 2/G$ gives $\int_X^Y |w|/D^2 \le 4X|w|/G^2 \le 1/G$ and $|I_\rho| \le 12\sqrt{X}/G \le 24\sqrt{X}/|\rho|$. If $4X|w| > G$, take $\delta = \sqrt{G}$ and $c = 1/\delta$; substituting $u = D(x)/\delta$ bounds $\int_X^Y |w|/\mathrm{den}(x)\,dx \le \pi/\delta$, and $\delta^2 = G < 4X|w|$ bounds the last term by $4\pi\sqrt{X}/\delta$, so $|I_\rho| \ll \sqrt{X}/\delta = \sqrt{X}\delta/G \ll \sqrt{X}\sqrt{1 + X|\beta|}/|\rho|$ as $\delta < \sqrt{8\pi X|\beta|}$ (\texttt{Goldbach.\allowbreak majorArc\_\allowbreak zero\_\allowbreak integral\_\allowbreak le}).
+
+Now let $\chi_1 \bmod q_1$ be primitive, $2 \le X \le Y \le 2X$ integers, $|\beta| \le 1/2$, $c_{\chi_1}(n) := \Lambda(n)\chi_1(n) - \mathbf{1}_{q_1 = 1}$ ($n \ge 1$), $c_{\chi_1}(0) := -\mathbf{1}_{q_1 = 1}$, $P(u) := \sum_{0 \le n \le u} c_{\chi_1}(n)$, $Z(u) := \sum_{|\operatorname{Im}\rho| \le X} u^\rho / \rho$, and $R := P + Z$. By Lemma~\ref{lem:explicit}(ii) at $T = X$, $|R(u)| \ll \log^2(2 q_1 X)$ on $[X, Y]$. Here the change from half to full endpoint weight costs at most $\frac12\log u$, and replacing the real principal main term by the principal count costs at most $1$. Summing $P$ by parts and integrating $Z'$ by parts against $e(u\beta)$ gives
+\begin{align*}
+  \sum_{X < n \le Y} c_{\chi_1}(n)e(n\beta)
+  &= \bigl[e(u\beta)R(u)\bigr]_X^Y
+    - 2\pi i\beta \int_X^Y e(u\beta)R(u)\,du \\
+  &\quad - \sum_{|\operatorname{Im}\rho| \le X} \int_X^Y u^{\rho - 1} e(u\beta)\,du.
+\end{align*}
+Since $|\beta| \le 1/2$ and $X \ge 2$ imply $1 + X|\beta| \le X$, we have $1 + X|\beta| \le \sqrt{X}\sqrt{1 + X|\beta|}$; together with~\eqref{eq:recip-zero-sum} at $u = X$, this bounds the block sum by $\ll \sqrt{X}\sqrt{1 + X|\beta|}\log^2(2 q_1 X)$ (\texttt{Goldbach.\allowbreak major\allowbreak Arc\_\allowbreak primitive\_\allowbreak block}). Dyadic induction via $M = \lfloor (N + 1)/2 \rfloor$ ($\sqrt{M} \le \frac{9}{10}\sqrt{N}$ for $N \ge 3$, with $N = 2$ direct) and restoring $p^k \mid q^\infty$ ($O(\log^2(2qN))$) give
+\[
+  \left|\sum_{n=1}^N \Lambda(n)\chi(n)e(n\beta) - \mathbf{1}_{\chi = \chi_0} D_N(\beta)\right|
+  \ll \sqrt{N}\sqrt{1 + N|\beta|}\log^2(2qN)
+\]
+for every $\chi \bmod q$. Finally, for $\gcd(a, q) = 1$, expanding
+\[
+  e(an/q)\mathbf{1}_{\gcd(n, q) = 1}
+  = \frac{1}{\varphi(q)}\sum_{\chi \bmod q} \tau(\bar\chi)\chi(an),
+  \qquad
+  \tau(\bar\chi) := \sum_{r \bmod q} \bar\chi(r)e(r/q),
+\]
+gives $\tau(\chi_0) = c_q(1) = \mu(q)$, while Parseval on the multiplicative unit group $(\Z / q\Z)^\times$ gives $\sum_{\chi \bmod q} |\tau(\bar\chi)|^2 = \varphi(q)\sum_{\gcd(r, q) = 1} |e(r/q)|^2 = \varphi(q)^2$, whence $\frac{1}{\varphi(q)}\sum_\chi |\tau(\bar\chi)| \le \sqrt{\varphi(q)} \le \sqrt{q}$ by Cauchy--Schwarz. Restoring $\gcd(n, q) > 1$ prime powers proves~(iii) (\texttt{Goldbach.\allowbreak major\allowbreak Arc\allowbreak Sqrt\allowbreak Bound\_\allowbreak log\_\allowbreak sq} in~\cite{GoldbachFrontier}).
+\end{proof}
+
+\begin{proposition}[Moving-window character variance]
+\label{prop:moving-window}
+There exists an absolute constant $C_{\mathrm{mw}} > 0$ such that for all integers $X \ge 3$, $1 \le m \le 4X^2$, $1 \le h \le X$, and every Dirichlet character $\chi \bmod m$,
+\[
+  \sum_{\lfloor X/8 \rfloor \le s \le 3X}
+    \left|\sum_{s < n \le s + h} \Lambda(n)\chi(n) - \mathbf{1}_{\chi = \chi_0} h\right|^2
+  \le C_{\mathrm{mw}} X h \log^4(2X).
+\]
+\end{proposition}
+
+\begin{proof}
+We pass to the inducing primitive character, integrate over unit intervals $(s, s + 1)$ to apply Lemma~\ref{lem:explicit}(ii) at fixed height $T = \lfloor X/8 \rfloor$, split the critical-line zeros~\cite{Alpoge2026,GRHLean2026} at $Y = X/h$, and bound the smoothed continuous Gram matrix via Schur's test.
+
+For $X < 32$ the bound is immediate from $\Lambda(n) \le \log(4X)$ and $h^2 \le 32 h$, so assume $X \ge 32$ and set $T := \lfloor X/8 \rfloor \ge 4$. Let $\chi_1 \bmod q_1$ ($q_1 \mid m \le 4X^2$) induce $\chi$; prime powers dividing $m^\infty$ in $(s, s+h] \subseteq (0, 4X]$ contribute $\le (\log_2(4X))\log m \ll \log^2(2X)$ per $s$, hence $\ll X\log^4(2X)$ in total. For integers $s, h$ and non-integer $u \in (s, s + 1)$, neither $u$ nor $u + h$ is an integer, so $\psi_0(u + h, \chi_1) - \psi_0(u, \chi_1) = \sum_{s < n \le s + h} \Lambda(n)\chi_1(n)$ identically on $(s, s + 1)$. Integrate over $u\in(s,s+1)$ and apply Lemma~\ref{lem:explicit}(ii) at $u$ and $u+h$, using $T\le s<u<u+h\le4X+1$ and $\log(10q_1 X)\ll\log(2X)$. The explicit-formula error is $O(\log^2(2X))$ per window, contributing $O(X\log^4(2X))$ in mean square. By Cauchy--Schwarz it therefore suffices to prove
+\begin{equation}
+\label{eq:mw-integral}
+  \int_T^{3X+1} \left|\sum_{|\gamma| \le T} w_\rho(u)\right|^2 du
+  \ll X h \log^4(2X),
+  \qquad
+  w_\rho(u) := \frac{(u+h)^\rho - u^\rho}{\rho}.
+\end{equation}
+
+By~\cite{Alpoge2026,GRHLean2026}, every zero in~\eqref{eq:mw-integral} has the form $\rho = \frac{1}{2} + i\gamma$ ($\gamma \in \R$). Put $Y := X / h \ge 1$ and split $|\gamma| \le T$ into $\mathcal{Z}_{\mathrm{low}} := \{|\gamma| \le \min(T, Y)\}$ and $\mathcal{Z}_{\mathrm{high}} := \{Y < |\gamma| \le T\}$, separating $\sum_{\rho \in \mathcal{Z}_{\mathrm{high}}} (u + h)^\rho/\rho$ and $\sum_{\rho \in \mathcal{Z}_{\mathrm{high}}} u^\rho/\rho$ via $|A + B - C|^2 \le 3(|A|^2 + |B|^2 + |C|^2)$. Fix a nonnegative $\phi \in C_c^\infty(\R)$ equal to $1$ on $[1/16, 4]$ and supported in $[1/32, 5]$, and put $\Phi_X(u) := \phi(u/X) \ge \mathbf{1}_{[T, 3X+1]}(u)$ (as $T \ge X/16$ for $X \ge 32$). For $u \in [X/32, 5X]$: on $\mathcal{Z}_{\mathrm{low}}$, write $w_\rho(u) = u^{i\gamma} g_\rho(u)$ with $g_\rho(u) := \int_0^h (u + t)^{-1/2}(1 + t/u)^{i\gamma}\,dt$; since $0 \le t \le h \le X$ and $|\gamma| \le X/h$, the first two $u$-derivatives of $\gamma\log(1 + t/u)$ are $-\frac{\gamma t}{u(u+t)} = O(X^{-1})$ and $\frac{\gamma t(2u+t)}{u^2(u+t)^2} = O(X^{-2})$, giving $|g_\rho^{(j)}(u)| \ll h X^{-1/2 - j}$ ($j \le 2$). On $\mathcal{Z}_{\mathrm{high}}$, each endpoint term is $(u + c)^{i\gamma} a_{\rho, c}(u)$ ($c \in \{0, h\}$) with $a_{\rho, c}(u) := (u + c)^{1/2}/\rho$ satisfying $|a_{\rho, c}^{(j)}(u)| \ll |\rho|^{-1} X^{1/2 - j}$ ($j \le 2$). Integrating $\int_{\R} \Phi_X a_\rho \overline{a_{\rho'}} (u + c)^{i(\gamma - \gamma')}\,du$ by parts twice when $|\gamma - \gamma'| \ge 1$ (and trivially when $|\gamma - \gamma'| < 1$) bounds each cross-term by $\ll \frac{X M_\rho M_{\rho'}}{1 + |\gamma - \gamma'|}$ with $M_\rho := h X^{-1/2}$ on $\mathcal{Z}_{\mathrm{low}}$ and $|\rho|^{-1} X^{1/2}$ on $\mathcal{Z}_{\mathrm{high}}$. Since $\sum_{|\gamma'| \le T}(1 + |\gamma - \gamma'|)^{-1} \ll \log^2(2X)$ by Lemma~\ref{lem:explicit}(i), Schur's test ($2 M_\rho M_{\rho'} \le M_\rho^2 + M_{\rho'}^2$) bounds the $\mathcal{Z}_{\mathrm{low}}$ and $\mathcal{Z}_{\mathrm{high}}$ integrals by
+\begin{align*}
+  X \log^2(2X) \sum_{\rho \in \mathcal{Z}_{\mathrm{low}}} (h X^{-1/2})^2
+  &\ll h^2 \log^2(2X) \cdot Y \log(2X) = X h \log^3(2X), \\
+  X \log^2(2X) \sum_{\rho \in \mathcal{Z}_{\mathrm{high}}} \frac{X}{\frac{1}{4} + \gamma^2}
+  &\ll X^2 \log^2(2X) \cdot \frac{\log(2X)}{Y} = X h \log^3(2X),
+\end{align*}
+proving~\eqref{eq:mw-integral} (\texttt{Goldbach.\allowbreak movingWindowBound\_\allowbreak log\_\allowbreak four} in~\cite{GoldbachFrontier}).
+\end{proof}
+
+\subsection{Step-progression variance and the Ramanujan model}
+\label{subsec:model-variance}
+
+For $d \ge 1$, put $u_d(n) := \frac{d}{\varphi(d)}\mathbf{1}_{\gcd(n, d) = 1}$, let $\mathcal{E}_{X, d}(\alpha) := \sum_{n=1}^{2X} (\Lambda(n) - u_d(n))e(n\alpha)$, and set $\mathcal{B}_Z(\beta) := \sum_{j=0}^{Z-1} e(j\beta)$ ($Z \ge 1$), writing $\|x\|_{\R/\Z} := \min_{k \in \Z} |x - k|$.
+
+\begin{proposition}[Step-progression variance and level-set $L^2$ bound]
+\label{prop:step-var}
+There exists an absolute constant $C_{\mathrm{sv}} > 0$ such that for all integers $X \ge 3$ and $1 \le d \le X$:
+\begin{enumerate}
+  \item[\textup{(i)}] For every integer $H \ge 1$ with $dH \le X$, we have $\int_{\T} |\mathcal{E}_{X, d}(\alpha)\,\allowbreak\mathcal{B}_H(-d\alpha)|^2\,\allowbreak d\alpha \le C_{\mathrm{sv}} X H \log^4(2X)$.
+  \item[\textup{(ii)}] Let $S \subseteq \T$ be measurable with $|F(\alpha)| \le 2|\mathcal{E}_{X, d}(\alpha)|$ on $S$ for continuous $F : \T \to \C$. For every integer $Z \ge 1$ with $Zd \le X$,
+  \[
+    \int_S |F(\alpha)|^2\,\bigl|\mathcal{B}_Z(d\alpha)\bigr|\,d\alpha
+    \le 1024\,C_{\mathrm{sv}} X \bigl(1 + \log(2X)\bigr)^5.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), we extend Proposition~\ref{prop:moving-window} down to $s = 0$ by dyadic induction, pass to residue classes modulo $d$, and divide by $d$ via the $d$-fold multiplicity of clipped step progressions; for~(ii), we decompose $|\mathcal{B}_Z(d\alpha)|$ dyadically and lower-bound $|\mathcal{B}_{H_k}(-d\alpha)|$ by midpoint rotation.
+
+Put $L := 1 + \log(2X)$ and $h := dH \le X$. For each character $\chi\bmod d$, by strong induction on $1 \le M \le 2X$, $\sum_{s=0}^{M-1} |\sum_{s < n \le s+h} \Lambda(n)\chi(n) - \mathbf{1}_{\chi = \chi_0} h|^2 \le B_0 M h L^4$ for a large absolute $B_0$: if $M \ge 3$ and $h \le M$, splitting at $\lfloor M/2 \rfloor$ bounds $[\lfloor M/2 \rfloor, M) \subseteq [\lfloor M/8 \rfloor, 3M]$ by $C_{\mathrm{mw}} M h L^4$ (Proposition~\ref{prop:moving-window}) and $[0, \lfloor M/2 \rfloor)$ by $\frac{1}{2}B_0 M h L^4$; otherwise $M \le 2h$, and Proposition~\ref{prop:char-major}(i) bounds each of the $M$ terms by $\ll h L^4$. The prefix with endpoint $0$ is zero.
+
+Let $W_s := (\min(2X, \max(0, s - h)), \min(2X, s)] \subseteq (0, 2X]$ for $0 \le s < 2X + h$. Full windows $h \le s \le 2X$ sum to $\ll XhL^4$ ($M = 2X$), and the $2h$ boundary indices $s < h$ or $s > 2X$ contribute $\ll X L^4$ each by Proposition~\ref{prop:char-major}(i). Averaging over $\chi \bmod d$ via Parseval on $(\Z / d\Z)^\times$ gives $\sum_{s=0}^{2X+h-1}\sum_{\gcd(z, d)=1} |\sum_{n \in W_s,\, n \equiv z} \Lambda(n) - |W_s|/\varphi(d)|^2 \ll XhL^4$. On unit classes, $\#\{n \in W_s : n \equiv z\}$ differs from $|W_s|/d$ by $\le 1$, so replacing $|W_s|/\varphi(d)$ by $\sum_{n \in W_s,\, n \equiv z} u_d(n)$ changes each term by $\le d/\varphi(d) \ll L$ (costing $\ll (2X + h)dL^2 \ll XhL^4$ as $d \le h$), while non-unit classes have $u_d = 0$ and prime powers $p^k \mid d^\infty$ total $\ll L^2$ per $s$. Thus
+\[
+  \sum_{s=0}^{2X+h-1} \sum_{z \in \Z / d\Z}
+    \left|\sum_{\substack{n \in W_s \\ n \equiv z}} \bigl(\Lambda(n) - u_d(n)\bigr)\right|^2
+  \ll X h L^4 = d X H L^4.
+\]
+By Parseval on $\T$, $\int_{\T} |\mathcal{E}_{X, d}(\alpha)\mathcal{B}_H(-d\alpha)|^2\,d\alpha$ equals $\sum_m |\sum_{j=0}^{H-1} \tilde c_{m + jd}|^2$ with $\tilde c_n := (\Lambda(n) - u_d(n))\mathbf{1}_{1 \le n \le 2X}$. For each $m$ whose progression meets $[1, 2X]$ and each $0 \le u < d$, setting $s := m + (H - 1)d + u \in [0, 2X + h)$ gives $\{n \in W_s : n \equiv m \pmod d\} = \{m + jd : 0 \le j < H\} \cap [1, 2X]$. Moreover, $(m, u) \mapsto (s, m \bmod d)$ is injective: given $(s, r)$ with $r = m \bmod d \in [0, d)$, Euclidean division of $s - r = (q_m + H - 1)d + u$ uniquely recovers $u = (s - r) \bmod d$ and hence $m$. Dividing by $d$ yields~(i) (\texttt{Goldbach.\allowbreak lk\_\allowbreak step\_\allowbreak variance\_\allowbreak of}).
+
+For~(ii), $|\mathcal{B}_Z(d\alpha)| \le \sum_{k=0}^{\lfloor \log_2 Z \rfloor} 2 \cdot 2^k \mathbf{1}_{\|d\alpha\|_{\R/\Z} \le 2^{-k}}$. Since $2^k \le Z \le X/d$, the cap $\lfloor X/d \rfloor$ in $H_k := \min(\lfloor X/d \rfloor, \max(1, \lfloor 2^{k-2} \rfloor))$ is inactive, giving $H_k = \max(1, \lfloor 2^{k-2} \rfloor) \in [2^k / 4, X/d]$. When $\|d\alpha\|_{\R/\Z} \le 2^{-k}$, put $\delta := d\alpha - \operatorname{round}(d\alpha)$ ($|\delta| \le 2^{-k}$) and rotate $\mathcal{B}_{H_k}(-d\alpha)$ by its midpoint phase $e\bigl(\frac{H_k - 1}{2}\delta\bigr)$: if $H_k > 1$, every rotated term has phase of modulus $\le \frac{H_k - 1}{2}2^{-k} \le \frac{1}{8}$ (argument in $[-\pi/4, \pi/4]$), hence real part $\ge \cos(\pi/4) > 1/2$, while $|\mathcal{B}_1| = 1 > 1/2$. Thus $|\mathcal{B}_{H_k}(-d\alpha)| \ge H_k / 2$, and $|F| \le 2|\mathcal{E}_{X, d}|$ on $S$ with~(i) bounds level $k$ by $2 \cdot 2^k \cdot \frac{16 C_{\mathrm{sv}} X L^4}{H_k} \le 128 C_{\mathrm{sv}} X L^4$. As $Z \le X$ and $\log 2 > 1/2$, there are $\lfloor \log_2 Z \rfloor + 1 < 2L$ levels, giving $\le 256 C_{\mathrm{sv}} X L^5 \le 1024 C_{\mathrm{sv}} X L^5$ (\texttt{Linnik4\allowbreak Mass.\allowbreak set\_\allowbreak dir\allowbreak Block\_\allowbreak bound}).
+\end{proof}
+
+Let $c_q(n) := \sum_{d \mid \gcd(q, n)} d\,\mu(q/d)$. For $R \in \N$, put $G(R) := \sum_{q=1}^R \frac{\mu^2(q)}{\varphi(q)}$ and ($g_0 = \Sing_0 = T_0 := 0$):
+\begin{gather*}
+  g_R(n) := \sum_{q=1}^R \frac{\mu(q)}{\varphi(q)} c_q(n)
+    = \sum_{\substack{d \mid n \\ 1 \le d \le R}} w_d(R),
+  \quad
+  w_d(R) := d \sum_{\substack{1 \le r \le R \\ d \mid r}} \frac{\mu(r)\mu(r/d)}{\varphi(r)}, \\
+  \Sing_R(n) := \sum_{q=1}^R \frac{\mu^2(q) c_q(n)}{\varphi(q)^2}
+  \quad (\Sing_R(0) = G(R)),
+  \quad
+  T_R(a) := \sum_{\substack{1 \le q \le R \\ 3 \nmid q}} \frac{\mu^2(q) c_q(a)}{\varphi(q)^2}.
+\end{gather*}
+
+\begin{lemma}[Divisor bounds and modulo-$3$ correlations of $g_R$]
+\label{lem:model-identities}
+Let $R \ge 1$ be an integer and put $W_1(R) := \sum_{d=1}^R |w_d(R)|$.
+\begin{enumerate}
+  \item[\textup{(i)}] For $1 \le q \le R$, $\sum_{1 \le d \le R,\, q \mid d} \frac{w_d(R)}{d} = \frac{\mu(q)}{\varphi(q)}$; moreover $|w_d(R)| \le 3(1 + \log R)^2$ for all $d \ge 1$ and $W_1(R) \le 3 R(1 + \log R)^2$.
+  \item[\textup{(ii)}] For every $a \in \N$, we have $\Sing_R(3a) = T_R(a) + \frac{1}{2} T_{\lfloor R/3 \rfloor}(a)$, the coprime sum $\sum_{\gcd(d, a) = 1,\, d \le R} \frac{w_d(R)}{\varphi(d)}$ equals $\Sing_R(a)$, and
+  \[
+    \sum_{\substack{1 \le d_1, d_2 \le R \\ 3 \nmid d_1 d_2}}
+      w_{d_1}(R) w_{d_2}(R) \frac{\mathbf{1}_{\gcd(d_1, d_2) \mid a}}{\lcm(d_1, d_2)}
+    = S_3(R, a) := T_R(a) + \frac{5}{4} T_{\lfloor R/3 \rfloor}(a).
+  \]
+  \item[\textup{(iii)}] Let $X \ge 3$, $N = 2X$, $L := 1 + \log(2X)$, $1 \le R \le X/3$, and $f_R := \Lambda - g_R$. For $0 \le c \le N$ put $\mathcal{C}_{N-c}(t) := \{1 \le k \le N - c : k \equiv t \pmod 3\}$ (ambient length $N - c$), and for $1 \le n \le 2N$ put $\mathcal{I}_{N, n} := (\max(0, n - (N + 1)), \min(N, n - 1)] \cap \N$ of ambient length $L_{N, n} := \min(N, n - 1) - \max(0, n - (N + 1)) \ge 0$, with $\mathcal{I}_{N, n}(t) := \{k \in \mathcal{I}_{N, n} : k \equiv t \pmod 3\}$. Whenever $t \in \{1, 2\}$ satisfies $3 \nmid (t + c)$ (respectively $3 \nmid (n - t)$), each correlation in Table~\ref{tab:class-corr} equals $(\text{ambient length}) \times (\text{density})$ up to the stated uniform error.
+\end{enumerate}
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{Modulo-$3$ correlation densities per unit ambient length ($W_1 := W_1(R)$, $S_3(a) := S_3(R, a)$).}
+\label{tab:class-corr}
+\smallskip
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lllll}
+\hline
+Pair & Diag.\ ($N$) & Shift ($N - c$) & Add.\ ($L_{N,n}$) & Uniform error \\
+\hline
+$\Lambda$--$g_R$ & $\frac{1}{2} G(R)$ & $\frac{1}{2}\Sing_R(3c)$ & $\frac{1}{2}\Sing_R(3n)$ & $O(W_1\sqrt{X}L^2)$ \\
+$g_R$--$g_R$ & $\frac{1}{3} S_3(0)$ & $\frac{1}{3} S_3(c)$ & $\frac{1}{3} S_3(n)$ & $\le W_1^2$ \\
+$f_R$--$g_R$ & $\frac{1}{2} G(R) - \frac{1}{3} S_3(0)$ & $\frac{1}{2}\Sing_R(3c) - \frac{1}{3} S_3(c)$ & $\frac{1}{2}\Sing_R(3n) - \frac{1}{3} S_3(n)$ & $O(W_1\sqrt{X}L^2 + W_1^2)$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{proof}
+For~(i), M\"obius inversion gives
+\[
+  \sum_{1 \le d \le R,\; q \mid d} \frac{w_d(R)}{d}
+  = \sum_{1 \le r \le R,\; q \mid r} \frac{\mu(r)}{\varphi(r)} \sum_{q \mid d \mid r} \mu(r/d)
+  = \frac{\mu(q)}{\varphi(q)}.
+\]
+For $r \ge 1$, $\frac{1}{1 - p^{-1}} = \frac{1 + p^{-1}}{1 - p^{-2}}$ yields
+\[
+  \frac{r}{\varphi(r)}
+  \le \zeta(2) \prod_{p \mid r} \left(1 + \frac{1}{p}\right)
+  = \zeta(2) \sum_{a \mid r} \frac{\mu^2(a)}{a}
+  \le \frac{\pi^2}{6}(1 + \log r)
+  \le 3(1 + \log r),
+\]
+so for $1 \le d \le R$, writing $r = dm$ gives $|w_d(R)| \le 3(1 + \log R)\sum_{m \le R/d} \frac{1}{m} \le 3(1 + \log R)^2$ ($w_d(R) = 0$ for $d > R$), whence $W_1(R) \le 3R(1 + \log R)^2$ (\texttt{Goldbach.\allowbreak ps\_\allowbreak model\_\allowbreak weights\_\allowbreak of}).
+
+For~(ii), $c_q(3a) = c_q(a)$ and $c_{3q}(3a) = 2c_q(a)$ when $3 \nmid q$ ($\mu(3q) = 0$ when $3 \mid q$) give $\Sing_R(3a) = T_R(a) + \frac{2}{4}T_{\lfloor R/3 \rfloor}(a)$. Using $\sum_{q \mid m} c_q(a) = m\mathbf{1}_{m \mid a}$ at $m = \gcd(d_1, d_2)$ and $\frac{1}{\gcd(d_1, d_2)\lcm(d_1, d_2)} = \frac{1}{d_1 d_2}$ rewrites the $d_1, d_2$ sum as $\sum_{q=1}^R c_q(a)\bigl(\sum_{q \mid d \le R,\, 3 \nmid d} \frac{w_d(R)}{d}\bigr)^2$; the inner sum vanishes if $3 \mid q$ and equals $\frac{\mu(q)}{\varphi(q)}\bigl(1 + \frac{1}{2}\mathbf{1}_{q \le \lfloor R/3 \rfloor}\bigr)$ if $3 \nmid q$ by~(i), whose square has coefficient $1 + \frac{5}{4}\mathbf{1}_{q \le \lfloor R/3 \rfloor}$. Similarly, $\sum_{q \mid d} \frac{\mu(q)c_q(a)}{\varphi(q)} = \prod_{p \mid d}(1 - \frac{c_p(a)}{p - 1}) = \frac{d}{\varphi(d)}\mathbf{1}_{\gcd(d, a) = 1}$ (including $a = 0$), and summing against $w_d(R)/d$ via~(i) gives $\Sing_R(a)$.
+
+For~(iii), let $I = (\mathrm{lo}, \mathrm{hi}] \cap \N \subseteq [1, N]$ have length $|I| = \mathrm{hi} - \mathrm{lo} \ge 0$ with integer endpoints (if $|I| = 0$ all entries vanish, so assume $\mathrm{hi} \ge 1$), and let $k' = \varepsilon k + a$ ($\varepsilon \in \{\pm 1\}$, $3 \nmid (t + \varepsilon a)$). \emph{Row $g_R$--$g_R$:} expanding over $1 \le d_1, d_2 \le R$, pairs with $3 \mid d_1 d_2$ vanish, while for $3 \nmid d_1 d_2$ the congruences $k \equiv t \pmod 3$, $d_1 \mid k$, $d_2 \mid k'$ are solvable iff $\gcd(d_1, d_2) \mid a$, defining one class mod $3\lcm(d_1, d_2)$ with $\frac{|I|}{3\lcm(d_1, d_2)} + O_{\le 1}(1)$ points in $I$ and summing via~(ii) to $\frac{|I|}{3}S_3(R, a) + O_{\le 1}(W_1^2)$. \emph{Row $\Lambda$--$g_R$:} expanding $g_R(k')$, terms with $3 \mid d$ vanish, and for $3 \nmid d$ the conditions $k \equiv t \pmod 3$, $\varepsilon k \equiv -a \pmod d$ give a class $r_d \bmod 3d$ ($3d \le X$). If $\gcd(d, a) = 1$, $\gcd(r_d, 3d) = 1$ and $\varphi(3d) = 2\varphi(d)$, so Proposition~\ref{prop:char-major}(ii) gives $\frac{|I|}{2\varphi(d)} + O(\sqrt{X}L^2)$ (including $\mathrm{hi} = 1$); if $\gcd(d, a) > 1$, then $g := \gcd(r_d, 3d) > 1$ divides any $p^m \equiv r_d \pmod{3d}$, contributing $\le \log(2X) < L$ from at most one prime. Summing against $w_d(R)$ via~(ii) at $3a$ (at $3|a|$ for $a<0$, since $c_q(-a)=c_q(a)$) gives $\frac{|I|}{2}\Sing_R(3a) + O(W_1\sqrt{X}L^2)$ (substituting $m = k + c \in (c, N]$ for $g_R(k)\Lambda(k + c)$), and subtraction gives $f_R$--$g_R$.
+\end{proof}
+
+\section{Transfer-operator polytope and outside \texorpdfstring{$L^2$}{L2} mass}
+\label{sec:region}
+
+Split $\{1, \dots, \ell\}$ into $\mathcal{E}_{\mathrm{even}}(\ell) := \{\nu \in [1, \ell] : 2 \mid \nu\}$ and $\mathcal{E}_{\mathrm{odd}}(\ell) := \{\nu \in [1, \ell] : 2 \nmid \nu\}$, and put $(u(\alpha), v(\alpha)) := (G_{\mathrm{even}}(\alpha)/\ell, G_{\mathrm{odd}}(\alpha)/\ell)$, where
+\[
+  G_{\mathrm{even}}(\alpha) := \sum_{\nu \in \mathcal{E}_{\mathrm{even}}(\ell)} e(2^\nu \alpha),
+  \qquad
+  G_{\mathrm{odd}}(\alpha) := \sum_{\nu \in \mathcal{E}_{\mathrm{odd}}(\ell)} e(2^\nu \alpha).
+\]
+We construct a compact polytope $\mathcal{R} \subset \C^2$ whose facets admit Collatz--Wielandt certificates at rate $a := \frac{67}{200} = 0.335 > \frac{1}{3}$, build cyclic-window Fej\'er majorants for the complement of $\mathcal{R}' := (1 + 10^{-4})\mathcal{R}$, and prove that $F_W$ has $L^2$ mass $o(N)$ outside $\mathcal{R}'$.
+
+\subsection{Collatz--Wielandt certificates and alternating-block deviation}
+\label{subsec:cw-region}
+
+A half-space $h = (a_1, a_2, a_3, a_4, b) \in \R^5$ acts on $p = (u, v) \in \C^2$ by $h(p) := a_1\operatorname{Re} u + a_2\operatorname{Im} u + a_3\operatorname{Re} v + a_4\operatorname{Im} v$. For a finite list $F$ of half-spaces and $c > 0$, put $\operatorname{region}_2(F, c) := \{p \in \C^2 : h(p) \le c\,b_h \text{ for all } h \in F\}$. For $\tau = (\tau_1, \tau_2) \in \R^2$, define the tilted doubling transfer operator on $1$-periodic $f : \R \to \R$ by
+\[
+  (L_\tau f)(y) := \frac{1}{2}\Bigl(
+    e^{\tau_1\cos(\pi y) + \tau_2\sin(\pi y)} f\!\left(\frac{y}{2}\right)
+    + e^{-\tau_1\cos(\pi y) - \tau_2\sin(\pi y)} f\!\left(\frac{y + 1}{2}\right)
+  \Bigr).
+\]
+
+\begin{definition}
+\label{def:cwcert}
+Let $h = (a_1, a_2, a_3, a_4, b) \in \R^5$. We say $h$ admits a \emph{Collatz--Wielandt certificate} (\texttt{Linnik4.\allowbreak CWCert}) if continuous $1$-periodic functions $f_1, f_2 : \R \to (0, \infty)$ and $\mu_1, \mu_2 > 0$ satisfy
+\[
+  (L_{(a_1, a_2)} f_2)(y) \le \mu_1 f_1(y), \quad
+  (L_{(a_3, a_4)} f_1)(y) \le \mu_2 f_2(y) \quad (\forall y \in \R),
+\]
+together with $\frac{1}{2}\log(\mu_1 \mu_2) + a\log 2 \le b$.
+\end{definition}
+
+For $\mathrm{par}, n \in \N$ and $y \in \R$, define
+\[
+  \mathrm{block}_2(\mathrm{par}, n, y) :=
+  \left(\sum_{\substack{0 \le k < n \\ k + \mathrm{par} \text{ even}}} e(2^k y),\;
+        \sum_{\substack{0 \le k < n \\ k + \mathrm{par} \text{ odd}}} e(2^k y)\right) \in \C^2,
+\]
+and for $i + j \ge 1$ define $\mathrm{blocks}_2(i, j, \mathrm{par})(y_1, y_2)$ on $\T^2$ as $\frac{1}{i + j}\bigl(\mathrm{block}_2(1, i, y_1) + \mathrm{block}_2(\mathrm{par}, j, y_2)\bigr)$. Observe that $(u(\alpha), v(\alpha)) = \frac{1}{\ell}\mathrm{block}_2(1, \ell, 2\alpha)$.
+
+\begin{lemma}[Certified polytope facets]
+\label{lem:cw-facets}
+There exists an explicit list $\mathtt{facets}$ of $6{,}456$ list entries ($6{,}452$ distinct half-spaces) with $b_h > 0$, closed under conjugation $(a_1, a_2, a_3, a_4, b) \mapsto (a_1, -a_2, a_3, -a_4, b)$ and under parity swap $(a_1, a_2, a_3, a_4, b) \mapsto (a_3, a_4, a_1, a_2, b)$, such that every $h \in \mathtt{facets}$ admits a Collatz--Wielandt certificate.
+\end{lemma}
+
+\begin{proof}
+In~\cite{GoldbachFrontier} (\texttt{Linnik4\allowbreak Facet\allowbreak Data.lean}), $1{,}614$ base half-spaces ($a_r \in 2^{-10}\Z$, $b \in 10^{-15}\N \setminus \{0\}$) generate the $6{,}456$ list entries of $\mathtt{facets}$ as their four symmetry images with multiplicity (two degenerate orbits appear twice). For each base half-space, positive $1$-periodic certificate functions $f_i(x) = d_i + |H_i(z)|^2$ ($z := e(x)$, $\deg H_i \le 8$) and scalars $\mu_1, \mu_2 \in 2^{-40}\N \setminus \{0\}$ are checked in natural-number arithmetic by \texttt{Linnik4\allowbreak CW\allowbreak Core.lean} across $8$ shards (soundness theorem \texttt{Goldbach.\allowbreak Linnik4.\allowbreak CW.\allowbreak lk4\_\allowbreak cw\_\allowbreak of}): writing $p := (\tau_1 - i\tau_2)/2$, it bounds $\exp(2\operatorname{Re}(pz))$ by the squared modulus of the degree-$20$ Taylor polynomial for $\exp(pz)$, with the error allowance of Appendix~\ref{app:certs}, verifies positivity of $\mu_i f_i - L_{\tau_i} f_j$, and checks that $\mu_1\mu_2 2^{2a}$ is at most $\sum_{r=0}^{31} (2b)^r / r! \le e^{2b}$ (Appendix~\ref{app:certs}). Conjugation ($f(x) \mapsto f(-x)$) and parity swap ($(f_1, f_2, \mu_1, \mu_2) \leftrightarrow (f_2, f_1, \mu_2, \mu_1)$) transport each certificate to its four symmetry images.
+\end{proof}
+
+Write $\mathcal R:=\operatorname{region}_2(\mathtt{facets},1)$ and $\mathcal R':=\operatorname{region}_2(\mathtt{facets},1+\mathrm{dil})$, where $\mathrm{dil}:=10^{-4}$.
+
+\begin{proposition}[Alternating-block and circle deviation bounds]
+\label{prop:block-dev}
+Let $F$ be any finite list of half-spaces admitting Collatz--Wielandt certificates.
+\begin{enumerate}
+  \item[\textup{(i)}] There exists $C_F > 0$ such that for all $i, j, \mathrm{par} \in \N$ with $i + j \ge 1$,
+  \begin{align*}
+    &\meas_{\T^2}\bigl\{(y_1, y_2) \in \T^2 :
+      \mathrm{blocks}_2(i, j, \mathrm{par})(y_1, y_2) \notin \operatorname{region}_2(F, 1)\bigr\} \\
+    &\quad \le C_F\, 2^{-a(i + j)}.
+  \end{align*}
+  \item[\textup{(ii)}] For every $\theta \in \R$ and $\varepsilon > 0$, for all sufficiently large $X \in \N$,
+  \[
+    \meas_{\T}\bigl\{\alpha \in \T : (u, v)(\alpha + \theta) \notin \operatorname{region}_2(F, 1) \text{ at } N = 2X\bigr\}
+    \le X^{-a + \varepsilon}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We peel one dyadic frequency at a time via the adjointness of $L_0$ to $y \mapsto 2y \bmod 1$, iterate Definition~\ref{def:cwcert}, and apply Markov's inequality.
+
+Fix $h = (a_1, a_2, a_3, a_4, b) \in F$, put $\tau_s := (a_1, a_2)$ ($s$ even) or $(a_3, a_4)$ ($s$ odd), and set $D_{h, s, n}(y) := \exp\bigl(h(\mathrm{block}_2(s, n, y))\bigr)$ on $\T$. Then $D_{h, s, 0} \equiv 1$, $D_{h, s, n+1}(y) = e^{\tau_{s, 1}\cos 2\pi y + \tau_{s, 2}\sin 2\pi y} D_{h, s+1, n}(2y)$, and splitting $[0, 1) = [0, 1/2) \cup [1/2, 1)$ gives $\int_0^1 g(y) D_{h, s, n+1}(y)\,dy = \int_0^1 (L_{\tau_s} g)(u) D_{h, s+1, n}(u)\,du$ for continuous $1$-periodic $g$. With $(f_1, f_2, \mu_1, \mu_2)$ certifying $h$, put $\delta_h := \min_{\T} \min(f_1, f_2) > 0$ and $g_0 := f_2$ ($s$ even) or $f_1$ ($s$ odd); $n$ steps of Definition~\ref{def:cwcert} bound $\int_0^1 D_{h, s, n}\,dy \le \delta_h^{-1}\int_0^1 g_0 D_{h, s, n}\,dy$ by $K_h (\mu_1 \mu_2)^{n/2} \le K_h e^{(b - a\log 2)n}$, where $K_h := \delta_h^{-1}\max(1, \sqrt{\mu_1/\mu_2}, \sqrt{\mu_2/\mu_1})\max(\int_0^1 f_1, \int_0^1 f_2)$. For~(i), with $m := i + j \ge 1$, independence of $y_1, y_2$ on $\T^2$ bounds the expectation of $\exp(m\, h(\mathrm{blocks}_2))$ by $K_h^2 e^{(b - a\log 2)m}$, so Markov's inequality on $\{h > b\}$ gives $K_h^2 2^{-am}$, and summing over $h \in F$ proves~(i). For~(ii), the map $\alpha \mapsto 2(\alpha + \theta) \bmod 1$ preserves $d\alpha$, so $s = 1$, $n = \ell(2X)$ gives $\bigl(\sum_{h \in F} K_h\bigr) 2^{-a\ell(2X)} = X^{-a + o(1)}$ (see \texttt{Goldbach.\allowbreak lk4\_\allowbreak block\_\allowbreak deviation\_\allowbreak of} and \texttt{lk4\_\allowbreak bad\_\allowbreak measure\_\allowbreak of}).
+\end{proof}
+
+\subsection{Cyclic-window Fej\'er majorants}
+\label{subsec:windows}
+
+Put $\mathrm{bad}_2(F, c, N, \theta) := \{\alpha \in \T : (u, v)(\alpha + \theta) \notin \operatorname{region}_2(F, c)\}$, and fix:
+\begin{gather*}
+  \mathrm{slack} := 10^{-5}, \qquad \mathrm{loss} := 10^{-9}, \qquad \mathrm{saving} := \frac{1}{400000}, \\
+  \mathrm{shortMax} := \frac{333}{1000}, \qquad \mathrm{shortMin} := \frac{333}{2000}, \qquad \mathrm{typeI} := \frac{33253}{100000}.
+\end{gather*}
+Write $\mathrm{side}(X, Z)$ when $X^{\mathrm{shortMin}} \le Z \le 256\,X^{\mathrm{shortMax}}$.
+
+\begin{proposition}[Cyclic-window trigonometric row majorants]
+\label{prop:row-maj}
+Let $F$ be a finite list of half-spaces with $b_h > 0$ admitting Collatz--Wielandt certificates. There exists $C_W > 0$ such that for every $\theta \in \R$, all sufficiently large $X \in \N$, and every integer $Z$ satisfying $\mathrm{side}(X, Z)$, with $\ell := \ell(2X)$ there exists a finitely supported $\rho : \Z \to \C$ whose polynomial $P_\rho(\alpha) := \sum_{k \in \Z} \rho(k)e(k\alpha)$ is real-valued ($\rho(0) \in \R$) and satisfies:
+\begin{enumerate}
+  \item[\textup{(i)}] $P_\rho(\alpha) \ge 0$ on $\T$, and $P_\rho(\alpha) \ge 1$ on $\mathrm{bad}_2(F, 1 + \mathrm{dil}, 2X, \theta)$;
+  \item[\textup{(ii)}] $\rho(k) = 0$ whenever $|k| > 4 \cdot 2^\ell$;
+  \item[\textup{(iii)}] $Z\,\rho(0) \le C_W \ell\, Z^{-(3a - 1)}$ and $\frac{1}{Z}\sum_{k \in \Z} |\rho(k)| \le C_W \ell\, Z^{-(3a - 1)/2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We decompose $(u, v)$ into $\ell$ cyclic windows of length $m = \lfloor \log_2(Z^3) \rfloor$, smooth each two-block failure set on $\T^2$ by a product Fej\'er kernel, and lift back to $\T$.
+
+Since $Z \le 256\,X^{333/1000}$ gives $Z^3 \le 2^{24}X^{999/1000} < \frac{2X}{32\log^2(2X)} \le 2^\ell$ for large $X$, we have $1 \le m \le \ell$ and $\frac{1}{2}Z^3 < 2^m \le Z^3$. For $0 \le s < \ell$, the $m$ cyclic exponents split into $\{s+1, \dots, s+j\}$ of length $j := \min(m, \ell - s)$ and $\{1, \dots, i\}$ of length $i := m - j$; notice $i = 0 \le s$ if $m \le \ell - s$ and $i = m - (\ell - s) \le s$ if $m > \ell - s$ since $m \le \ell$. Averaging over $s$ gives $(u, v)(\alpha + \theta) = \frac{1}{\ell}\sum_{s=0}^{\ell - 1} \mathrm{blocks}_2(i, j, s+1)(2(\alpha + \theta), 2^{s+1}(\alpha + \theta))$. By convexity of $\operatorname{region}_2(F, 1 + \mathrm{dil})$, if $\alpha \in \mathrm{bad}_2(F, 1 + \mathrm{dil}, 2X, \theta)$, then the block mean $\mathrm{blocks}_2(i, j, s+1)(2(\alpha + \theta), 2^{s+1}(\alpha + \theta))$ evaluated at the pair of phases lies outside $\operatorname{region}_2(F, 1 + \mathrm{dil})$ for at least one $s$.
+
+Let $B_s := \{(y_1, y_2) \in \T^2 : \mathrm{blocks}_2(i, j, s+1)(y_1, y_2) \notin \operatorname{region}_2(F, 1)\}$, $K_M(t) := \sum_{|r| < M}(1 - |r|/M)e(rt) \ge 0$, and $\Psi_s := (\frac{\pi^2}{4})^2 (\mathbf{1}_{B_s} * (K_{2^i} \otimes K_{2^j})) \ge 0$ on $\T^2$. On $|t_1| \le 2^{-i-1}$, $|t_2| \le 2^{-j-1}$, $\int_{|t_1| \le 2^{-i-1}} K_{2^i}(t_1)\,dt_1 \ge \frac{4}{\pi^2}$, while $|e(2^k(y_1 - t_1)) - e(2^k y_1)| \le \pi 2^{k - i}$ sums over $0 \le k < i$ to $\pi(1 - 2^{-i}) < \pi$ ($0$ if $i = 0$), and similarly $< \pi$ on the $j$-block. Both blocks together move by $< 2\pi$, so $\mathrm{blocks}_2(i, j, s+1)$ moves by $< \frac{2\pi}{m}$ in each coordinate, changing each $h \in F$ by $< \mathrm{dil}\cdot b_h$ for large $X$ ($m \to \infty$, $b_h > 0$). If $\mathrm{blocks}_2(i,j,s+1)(y_1,y_2)\notin\operatorname{region}_2(F,1+\mathrm{dil})$, all translates $(y_1-t_1,y_2-t_2)$ from the central rectangle lie in $B_s$. Since $K_M(t)\ge4M/\pi^2$ for $|t|\le1/(2M)$ by the sine formula, the normalization gives $\Psi_s(y_1,y_2)\ge1$. Summing the lifts of the nonnegative $\Psi_s$ over $s$ now gives~(i).
+
+By Proposition~\ref{prop:block-dev}(i), $\widehat\Psi_s(0, 0) = (\frac{\pi^2}{4})^2 \meas_{\T^2}(B_s) \ll 2^{-am}$, and $0 \le \Psi_s \le (\frac{\pi^2}{4})^2$ with Cauchy--Schwarz and Parseval over the $(2^{i+1} - 1)(2^{j+1} - 1) \le 4\cdot 2^m$ modes gives $\sum_{|k_1| < 2^i,\, |k_2| < 2^j} |\widehat\Psi_s(k_1, k_2)| \le 2\cdot 2^{m/2}(\int_{\T^2} \Psi_s^2)^{1/2} \ll 2^{(1 - a)m/2}$. Setting $(y_1, y_2) = (2(\alpha + \theta), 2^{s+1}(\alpha + \theta))$ maps $(k_1, k_2)$ to $k = 2k_1 + 2^{s+1}k_2$ with $|k| \le 2\cdot 2^i + 2^{s+1}2^j \le 4\cdot 2^\ell$ ($i \le s < \ell$, $s + j \le \ell$). Because $i \le s$, $|k_1| < 2^i \le 2^s$, so $2k_1 + 2^{s+1}k_2 = 0$ ($2^s \mid k_1$) forces $k_1 = k_2 = 0$ even at $s = 0$ (\texttt{Linnik4.\allowbreak Win.\allowbreak lift\_\allowbreak poly}). Summing over $0 \le s < \ell$ gives $\rho(0) = \int_{\T} P_\rho \in \R$ with $\rho(0) \ll \ell 2^{-am} \asymp \ell Z^{-3a}$ and $\sum_k |\rho(k)| \ll \ell 2^{(1-a)m/2} \asymp \ell Z^{3(1-a)/2}$; scaling by $Z$ and $Z^{-1}$ proves~(iii) (\texttt{Goldbach.\allowbreak lk4\_\allowbreak row\_\allowbreak majorant\_\allowbreak of}).
+\end{proof}
+
+\subsection{Arc approximations, Heath-Brown rectangles, and outside mass}
+\label{subsec:outside-mass}
+
+For $X \ge 3$, put $N = 2X$, $L := 1 + \log(2X)$, and define the cube-root model and arc parameters:
+\begin{gather*}
+  R_1(X) := \lfloor X^{1/3} \rfloor, \qquad
+  Q := \lfloor X^{1/2} \rfloor, \qquad
+  B(q, \beta) := q(1 + X|\beta|), \\
+  B_{\min} := X^{a - \mathrm{slack}}, \qquad
+  \mathrm{level} := X^{(1 + a)/2 - \mathrm{slack}}, \\
+  F_1(\alpha) := S_{2X}(\alpha) - \sum_{n=1}^{2X}g_{R_1(X)}(n)e(n\alpha).
+\end{gather*}
+Call $(b, q, \beta) \in \Z \times \N \times \R$ a \emph{$Q$-arc} for $\alpha \in \R$ if $1 \le q \le Q$, $\gcd(b, q) = 1$, $\alpha = b/q + \beta$, and $|\beta| \le \frac{1}{q(Q + 1)}$.
+
+\begin{lemma}[First-arc prime and model bounds]
+\label{lem:first-arc}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(i)}] Let $R, q, M \ge 1$ be integers, $\gcd(b, q) = 1$, and $|\beta| \le (2qR)^{-1}$. Setting $S_{g_R}(\alpha) := \sum_{n=1}^M g_R(n)e(n\alpha)$,
+  \begin{align*}
+    &\left|S_{g_R}\!\left(\frac{b}{q} + \beta\right) - \mathbf{1}_{q \le R}\frac{\mu(q)}{\varphi(q)} D_M(\beta)\right| \\
+    &\quad \le 3(\pi + 1)(1 + \log R)^2 \left(\frac{R}{q} + (R + q)(1 + \log q)\right).
+  \end{align*}
+  \item[\textup{(ii)}] For all sufficiently large $X \in \N$ and every $Q$-arc $(b, q, \beta)$ for $\alpha \in \R$, $1 \le B(q, \beta) \le 2\sqrt{X}$, $|F_1(\alpha)| \le X^{\mathrm{loss}}\sqrt{X B(q, \beta)}$, and $|S_{g_{R_1(X)}}(\alpha)| \le X^{\mathrm{loss}} \max\bigl(\sqrt{X}, X / B(q, \beta)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), write $S_{g_R}(b/q + \beta) = \sum_{d=1}^R w_d(R)\sum_{k=1}^{\lfloor M/d \rfloor} e(dk(b/q + \beta))$ and expand the main term via Lemma~\ref{lem:model-identities}(i) as $\sum_{q \mid d \le R} \frac{w_d(R)}{d} D_M(\beta)$, with $|w_d(R)| \le W_m := 3(1 + \log R)^2$ and $|d\beta| \le \frac{1}{2q} \le \frac{1}{2}$. \emph{Case $q \mid d$:} $e(dkb/q) = 1$; factoring $D_{dK}(\beta) = \bigl(\sum_{j=0}^{d-1} e((j + 1 - d)\beta)\bigr)\sum_{k=1}^K e(dk\beta)$ at $K = \lfloor M/d \rfloor$, $|d - \sum_{j=0}^{d-1} e((j+1-d)\beta)| \le 2\pi d^2|\beta|$ and $|e(d\beta) - 1| \ge 4 d|\beta|$ give $|\sum_{k=1}^K e(dk\beta)|\cdot d|\beta| \le \frac{1}{2}$ and $|\sum_{k=1}^K e(dk\beta) - \frac{1}{d}D_M(\beta)| \le \pi + 1$, summing over $\lfloor R/q \rfloor$ multiples of $q$ to $\le (\pi + 1)W_m R / q$. For $\beta=0$ the multiple-block comparison follows by counting the terms directly. \emph{Case $q \nmid d$:} let $r := db \bmod q \in \{1, \dots, q - 1\}$ and $x := r/q + d\beta \in [\frac{r}{2q}, 1 - \frac{q - r}{2q}]$; $\sin(\pi x) \ge 2x(1 - x)$ gives $|\sum_{k=1}^{\lfloor M/d \rfloor} e(kx)| \le \frac{1}{2x} + \frac{1}{2(1 - x)} \le \frac{q}{r} + \frac{q}{q - r}$, and since $d \mapsto db \bmod q$ permutes $\Z / q\Z$ on blocks of length $q$, $1 \le d \le R$ meets $\le \frac{R + q}{q}$ blocks and contributes $\le 2 W_m (R + q)(1 + \log q)$ (\texttt{Goldbach.\allowbreak model\allowbreak Major\allowbreak Arc\allowbreak Bound\allowbreak Sharp}).
+
+For~(ii), $q|\beta| \le \frac{1}{Q + 1} < X^{-1/2}$ gives $1 \le B(q, \beta) \le 2\sqrt{X}$, $|\beta| \le 1/2$, and $|\beta| \le \frac{1}{2q R_1(X)}$ once $2 X^{1/3} \le \sqrt{X}$. Write $M_* := \frac{\mu(q)}{\varphi(q)} D_{2X}(\beta)$, and set $M_0 := M_*$ if $q \le R_1(X)$ and $0$ otherwise. Proposition~\ref{prop:char-major}(iii) (via~\cite{Alpoge2026,GRHLean2026}) gives $|S_{2X}(\alpha) - M_*| \ll L^2\sqrt{X B(q, \beta)}$, and~(i) at $R_1 \le \sqrt{X}$ gives $|S_{g_{R_1}}(\alpha) - M_0| \ll L^3\sqrt{X} \le L^3\sqrt{X B(q, \beta)}$. Since $|D_{2X}(\beta)| \le \frac{4X}{1 + X|\beta|}$ and $\frac{1}{\varphi(q)} \le \frac{3L}{q}$ (Lemma~\ref{lem:model-identities}(i)), $|M_0| \le |M_*| \le 12 L \frac{X}{B(q, \beta)}$, proving the $S_{g_{R_1}}$ bound. When $q > R_1(X)$, $B(q, \beta) \ge q > X^{1/3}$ gives $X < B(q, \beta)^3$ and $\frac{X}{B(q, \beta)} < \sqrt{X B(q, \beta)}$, so $|M_* - M_0| \ll L\sqrt{X B(q, \beta)}$, proving $|F_1(\alpha)| \le X^{\mathrm{loss}}\sqrt{X B(q, \beta)}$ (\texttt{Power\allowbreak Saving\allowbreak Shell.\allowbreak arc\_\allowbreak bounds}).
+\end{proof}
+
+For measurable $V_X \subseteq \T$, put $\operatorname{geomMaj}_D(y) := \min(D, (2\|y\|_{\R/\Z})^{-1})$ ($D \ge 1$) with value $D$ for $y\in\Z$ and define the shell
+\[
+  S_X := \bigl\{\alpha \in V_X : |F_1(\alpha)| \ge 2\,\mathrm{level},\;
+    \text{some } Q\text{-arc has } B(q, \beta) \ge B_{\min}\bigr\}.
+\]
+
+\begin{lemma}[Second Dirichlet arc and multiplier blocks]
+\label{lem:second-arc}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(i)}] If $\meas_{\T}(V_X) \le X^{-a + \varepsilon}$ eventually for every $\varepsilon > 0$, then we have $\int_{V_X \setminus S_X} |F_1(\alpha)|^2\,d\alpha \le X^{1 - \mathrm{slack}/2}$ eventually.
+  \item[\textup{(ii)}] Let $H_0 := \lceil 4X / B_{\min} \rceil$. For $X \ge 3$ and any $\alpha \in \R$ having a $Q$-arc with $B(q, \beta) \ge B_{\min}$, there exist $\gcd(b', q') = 1$ with $\frac{3}{4}B_{\min} \le q' \le \frac{5X}{B_{\min}}$ and $|\alpha - b'/q'| \le \frac{1}{q'(H_0 + 1)} \le (q')^{-2}$. For large $X$, every $\alpha \in S_X$ satisfies $|S_{g_{R_1(X)}}(\alpha)| \le X^{1 - a + \mathrm{slack} + \mathrm{loss}}$ and $|F_1(\alpha)| \le 2|\mathcal{E}_{X, d}(\alpha)|$ for all $1 \le d \le X$.
+  \item[\textup{(iii)}] There exists $C_{\mathrm{mb}} > 0$ such that for $q' \ge 2$, $D, K \ge 1$, $\gcd(b', q') = 1$, and $|\alpha - b'/q'| \le (q')^{-2}$,
+  \[
+    \sum_{k=1}^K \operatorname{geomMaj}_D(k\alpha)
+    \le C_{\mathrm{mb}}\left((q' + K)(1 + \log q') + \frac{KD}{q'}\right).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), on $V_X \setminus S_X$ either $|F_1| < 2\,\mathrm{level}$ or Dirichlet's theorem gives a $Q$-arc with $B(q, \beta) < B_{\min}$, so $|F_1|^2 \le 4 X^{1 + a - \mathrm{slack} + 2\,\mathrm{loss}}$ by Lemma~\ref{lem:first-arc}(ii); multiplying by $\meas_{\T}(V_X) \le X^{-a + \mathrm{slack}/8}$ yields $\le X^{1 - \mathrm{slack}/2}$.
+
+For~(ii), Dirichlet's theorem at height $H_0$ gives $\alpha = b'/q' + \beta'$ with $1 \le q' \le H_0 < \frac{4X}{B_{\min}} + 1 \le \frac{5X}{B_{\min}}$, $\gcd(b', q') = 1$, and $|\beta'| \le \frac{1}{q'(H_0 + 1)} \le (q')^{-2}$. If $b'/q' = b/q$, then $B_{\min} \le q' + Xq'|\beta'| \le q' + \frac{X}{H_0 + 1} \le q' + \frac{1}{4}B_{\min}$, so $q' \ge \frac{3}{4}B_{\min}$; if $b'/q' \ne b/q$, then $1 \le qq'|b/q - b'/q'| \le \frac{q'}{Q + 1} + \frac{q}{H_0 + 1}$, and $\frac{q}{H_0 + 1} \le \frac{\sqrt{X}B_{\min}}{4X} \le \frac{1}{4}$ gives $q' \ge \frac{3}{4}(Q + 1) \ge \frac{3}{4}B_{\min}$ (\texttt{TypeI.\allowbreak second\_\allowbreak arc}). On $S_X$, Lemma~\ref{lem:first-arc}(ii) bounds $|S_{g_{R_1}}| \le X^{1 - a + \mathrm{slack} + \mathrm{loss}}$. Expanding $u_d(n) = \frac{d}{\varphi(d)}\sum_{l \mid \gcd(n, d)} \mu(l)$ bounds $|\sum_{n=1}^{2X} u_d(n)e(n\alpha)| \le \frac{d}{\varphi(d)}\sum_{l \mid d}\bigl|\sum_{j=1}^{\lfloor 2X/l \rfloor} e(jl\alpha)\bigr|$: if $l < q'/2$, $q' \nmid lb'$ gives $\|l\alpha\|_{\R/\Z} \ge \frac{1}{q'} - l|\beta'| \ge \frac{1}{2q'}$ and $j$-sum $\le q'$, whereas if $l \ge q'/2$ the $j$-sum has length $\le \frac{4X}{q'}$, totaling $\ll L\tau(d)\max(q', 4X/q') \le X^{1 - a + \mathrm{slack} + 2\,\mathrm{loss}} = o(\mathrm{level})$ and giving $|F_1| \le 2|\mathcal{E}_{X, d}|$ on $S_X$ (\texttt{Linnik4Mass.\allowbreak shell\_\allowbreak gen\_\allowbreak of}).
+
+For~(iii), partition $\{1, \dots, K\}$ into blocks of length $M := \lfloor q'/2 \rfloor \ge 1$. For $1 \le h \le M$, $q' \nmid hb'$ gives $\|h\alpha\|_{\R/\Z} \ge \frac{1}{q'} - h(q')^{-2} \ge \frac{1}{2q'}$, separating the phases in each block by $\ge \frac{1}{2q'}$. On the initial block every $k \le M$ also stays $\ge \frac{1}{2q'}$ from $0$, paying $\ll q'(1 + \log q')$; each of the $\lfloor K/M \rfloor \le 3K/q'$ later blocks has at most two phases within $\frac{1}{2q'}$ of $0$ (paying $\le 2D$) plus $\ll q'(1 + \log q')$ (\texttt{TypeI.\allowbreak multiplier\_\allowbreak blocks}).
+\end{proof}
+
+\begin{lemma}[Heath-Brown rectangle decomposition on the shell]
+\label{lem:hb-boxes}
+Let $V_X$ be measurable and suppose $\meas_{\T}(V_X)\le X^{-a+\varepsilon}$ eventually for every $\varepsilon>0$. Then for all large $X \in \N$, with $w_{Z, h} := \frac{2}{1 + \min(h, 2Z + 1 - h)}$, there exist $N_{\mathrm{rect}} \le X^{\mathrm{loss}}$ pieces
+\[
+  T_i(\alpha) = \sum_{h=0}^{2Z_i} w_{Z_i, h} \sum_{k=M_i}^{2M_i - 1} a_{i, h, k} \sum_{n=Z_i}^{2Z_i - 1} b_{i, h, n} e(kn\alpha)
+\]
+satisfying $M_i \ge 2$, $M_i Z_i \le 2X$, $\mathrm{side}(X, Z_i)$, $|a_{i, h, k}| \le X^{\mathrm{loss}}$, $|b_{i, h, n}| \le X^{\mathrm{loss}}$, and $\sum_{h=0}^{2Z_i} w_{Z_i, h} \le X^{\mathrm{loss}}$, such that $R_X := F_1 - \sum_{i=1}^{N_{\mathrm{rect}}} T_i$ satisfies $\int_{S_X} |R_X(\alpha)|^2\,d\alpha \le X^{1 - \mathrm{slack}}$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta_1(n) := \mathbf{1}_{n = 1}$, $\mathbf{1}(n) := 1$ ($n \ge 1$), $z := \lfloor (2X)^{1/4} \rfloor$, and $\mu_{\le z}(n) := \mu(n)\mathbf{1}_{n \le z}$. Each nonzero factor of $\delta_1-\mu_{\le z}*\mathbf{1}$ is supported on integers at least $z+1$, and $(z+1)^4>2X$. Thus its fourth convolution power vanishes on $[1,2X]$, and convolving $\delta_1 = \sum_{j=1}^4 (-1)^{j-1}\binom{4}{j}(\mu_{\le z} * \mathbf{1})^{*j}$ with $\Lambda$ and using $\mathbf{1} * \Lambda = \log$ gives $\Lambda(m) = \sum_{j=1}^4 (-1)^{j-1} \binom{4}{j} (\mu_{\le z}^{*j} * \mathbf{1}^{*(j-1)} * \log)(m)$ for $1 \le m \le 2X$~\cite{HeathBrown1982} (\texttt{Goldbach.\allowbreak heath\allowbreak Brown\_\allowbreak identity}). Splitting the $2j \le 8$ variables into dyadic ranges $[D_r, 2D_r)$ ($D_r = 2^{e_r}$) decomposes $S_{2X}(\alpha)$ into $\le 4(1 + \lfloor \log_2(2X) \rfloor)^8$ boxes $B$ with $U_B := \prod_r D_r \le 2X$. On $S_X$: if $U_B \le X^{\mathrm{shortMax}}$, $|B(\alpha)| \le 16 L^8 U_B \le X^{1 - \mathrm{typeI} + \mathrm{loss}}$; if a smooth slot ($\mathbf{1}$ or $\log$, summing by parts for $\log$) has $D_r \ge X^{\mathrm{typeI}}$, its cofactor $k \le K := \lfloor 2X/D_r \rfloor \le 2 X^{1 - \mathrm{typeI}}$ has $\le X^{\mathrm{loss}/2}$ factorizations, and Lemma~\ref{lem:second-arc}(ii)--(iii) ($\frac{3}{4}B_{\min} \le q' \le \frac{5X}{B_{\min}} \le 5 X^{1 - \mathrm{typeI}}$) gives $\sum_{k=1}^K \operatorname{geomMaj}_{D_r}(k\alpha) \ll L X^{1 - \mathrm{typeI}}$ and $|B(\alpha)| \le X^{1 - \mathrm{typeI} + \mathrm{loss}}$; any $\mu_{\le z}$ slot has $D_r \le z < X^{\mathrm{typeI}}$. Putting discarded boxes and $-S_{g_{R_1}}$ into $R_X$ gives $|R_X| \le 2 X^{1 - \mathrm{typeI} + 2\,\mathrm{loss}}$ on $S_X$; since $2(1 - 0.33253) - 0.335 = 1 - 6\,\mathrm{slack}$, $\meas_{\T}(S_X) \le X^{-a + \mathrm{slack}/8}$ yields $\int_{S_X} |R_X|^2 \le X^{1 - \mathrm{slack}}$.
+
+Each retained box has $U_B > X^{\mathrm{shortMax}}$ and all $D_r \le X^{\mathrm{typeI}} < X^{\mathrm{shortMax}}$. If some $D_r \ge X^{\mathrm{shortMin}}$, choose $I = \{r\}$; otherwise every $D_r < X^{\mathrm{shortMin}} = X^{\mathrm{shortMax}/2}$, so multiplying factors until first reaching $X^{\mathrm{shortMin}}$ lands in $[X^{\mathrm{shortMin}}, X^{\mathrm{shortMax}}]$ with $\prod_{r \notin I} D_r \ge 2$. Group the variables in $I$ into $n$ and the other variables into $k$.
+The two grouped products range from their respective products of the dyadic lower endpoints to less than $2^{|I|}$ and $2^{2j-|I|}$ times those endpoints. Subdivide these ranges into dyadic intervals $[Z,2Z)$ and $[M,2M)$, giving at most $64$ rectangles. Since $U_B>X^{\mathrm{shortMax}}$, the complementary product has lower endpoint at least $2$, even when $I$ is a singleton. The intervals for $n$ satisfy $\mathrm{side}(X,Z)$. Discard rectangles with $MZ>2X$, which give no contribution. Each grouped coefficient counts weighted ordered factorizations with at most eight factors. The fixed-order divisor bound $O_\delta((2X)^\delta)$ for every $\delta>0$ absorbs this multiplicity, the single logarithmic weight and the binomial coefficient in $X^{\mathrm{loss}}$ for large $X$. Lemma~\ref{lem:cutoff-modes} (Appendix~\ref{app:decoupling}) expands $\mathbf{1}_{kn \le 2X} = \sum_{h=0}^{2Z} \hat\iota_k(h) e\bigl(\frac{hn}{2Z + 1}\bigr)$ on $n \in [Z, 2Z)$ with $|\hat\iota_k(h)| \le w_{Z, h}$ and $\sum_{h=0}^{2Z} w_{Z, h} \le 6(1 + \log(2Z + 1)) \le X^{\mathrm{loss}}$; absorbing the ratio $\hat\iota_k(h)/w_{Z, h}$ into $a_{i, h, k}$ and $e(\frac{hn}{2Z + 1})$ into $b_{i, h, n}$ completes the proof (\texttt{Linnik4\allowbreak Mass.\allowbreak boxes\_\allowbreak gen\_\allowbreak of}).
+\end{proof}
+
+\begin{proposition}[General power-saving $L^2$ mass]
+\label{prop:mass-gen}
+Let $\{V_X\}_{X \ge 1}$ be measurable subsets of $\T$ that satisfy $\meas_{\T}(V_X) \le X^{-a + \varepsilon}$ eventually for all $\varepsilon > 0$ and that admit row majorants as in Proposition~\ref{prop:row-maj}. There exists $C_M > 0$ such that $\int_{V_X} |F_1(\alpha)|^2\,d\alpha \le C_M X^{1 - \mathrm{saving}}$ for all sufficiently large $X \in \N$.
+\end{proposition}
+
+\begin{proof}
+For each piece $(M, Z)$ of Lemma~\ref{lem:hb-boxes}, we split $S_X$ at a Fej\'er-row threshold $W_*$, bounding the high-row set by integrated step variance (Proposition~\ref{prop:step-var}(ii)) and the low-row complement by a majorant-weighted Schur test.
+
+Fix $(M, Z)$ with $MZ \le 2X$ and $\mathrm{side}(X, Z)$, let $\rho$ be the row majorant for $V_X$, and set $\mathcal{K}_{M, Z}(\alpha, \gamma) := \sum_{n, n'=Z}^{2Z-1} K_{2M}(n\alpha - n'\gamma) \ge 0$ and $\operatorname{row}_{M, Z, \rho}(\alpha) := \int_{\T} \mathcal{K}_{M, Z}(\alpha, \gamma) P_\rho(\gamma)\,d\gamma$. Expanding $K_{2M}$ and $P_\rho$ in Fourier modes forces $jn' = D$; for $D \ne 0$, $|D| \le 4\cdot 2^\ell \le X$ gives $d := |D|/n' \le X/Z$ with $\tau(|D|) \le X^{\mathrm{loss}/2}$ divisors $n' \in [Z, 2Z)$. Proposition~\ref{prop:step-var}(ii) and Lemma~\ref{lem:second-arc}(ii) give
+\begin{equation}
+\label{eq:row-split}
+\begin{aligned}
+  \bigl|\operatorname{row}_{M, Z, \rho}(\alpha) - Z^2\rho(0)\bigr|
+    &\le \sum_{D \ne 0} |\rho(D)| \sum_{\substack{Z \le n' < 2Z \\ n' \mid |D|}} \bigl|\mathcal{B}_Z\bigl((|D|/n')\alpha\bigr)\bigr|, \\
+  \int_{S_X} |F_1|^2\, \bigl|\operatorname{row}_{M, Z, \rho} - Z^2\rho(0)\bigr|\,d\alpha
+    &\le X^{1 + \mathrm{loss}} \sum_{D \in \Z} |\rho(D)|, \\
+  W_* &:= Z^2\rho(0) + Z^{1 - (3a - 1)/4}
+\end{aligned}
+\end{equation}
+(see \texttt{Linnik4\allowbreak Mass.\allowbreak inte\allowbreak grated\_\allowbreak row\_\allowbreak gen\_\allowbreak of}). On $E_{\mathrm{high}} := \{\alpha \in S_X : \operatorname{row}_{M, Z, \rho}(\alpha) > W_*\}$, Markov's inequality,~\eqref{eq:row-split}, and Proposition~\ref{prop:row-maj}(iii) give
+\[
+  \int_{E_{\mathrm{high}}} |F_1(\alpha)|^2\,d\alpha
+  \le X^{1 + \mathrm{loss}} C_W \ell\, Z^{-(3a - 1)/4}
+  \le X^{1 + 2\,\mathrm{loss} - \mathrm{shortMin}(3a - 1)/4},
+\]
+so $\bigcup_{i=1}^{N_{\mathrm{rect}}} E_{\mathrm{high}, i}$ has $L^2$ mass at most $X^{1 + 3\,\mathrm{loss} - \mathrm{shortMin}(3a - 1)/4} \le X^{1 - 2\,\mathrm{saving}}$.
+
+On $E := S_X \setminus \bigcup_i E_{\mathrm{high}, i}$, every piece has $\operatorname{row}_{M, Z, \rho}(\alpha) \le W_*$, and $\mathbf{1}_E(\gamma) \le P_\rho(\gamma)$ holds on the whole circle $\T$ ($P_\rho \ge 1$ on $E \subseteq V_X$, $P_\rho \ge 0$ on $\T$). For $T_0(\alpha) = \sum_{k=M}^{2M-1} a_k \sum_{n=Z}^{2Z-1} b_n e(kn\alpha)$ ($|a_k| \le A_{\max}$, $|b_n| \le B_{\max}$), set $c_n(\alpha) := \overline{T_0(\alpha)}\,b_n e(Mn\alpha)$. Using $1 \le 4(1 - \frac{|k - M|}{2M})$ for $k \in [M, 2M)$ and Cauchy--Schwarz,
+\[
+  \left(\int_E |T_0|^2\right)^2
+  \le 4 M A_{\max}^2 \iint_{E \times E} \sum_{n, n'=Z}^{2Z-1} c_n(\alpha)\overline{c_{n'}(\gamma)}\, K_{2M}(n\alpha - n'\gamma)\,d\alpha\,d\gamma.
+\]
+Since $K_{2M} \ge 0$, $|c_n(\alpha)\overline{c_{n'}(\gamma)}| \le \frac{1}{2}B_{\max}^2(|T_0(\alpha)|^2 + |T_0(\gamma)|^2)$, $\mathcal{K}_{M, Z}$ is symmetric, and $\mathbf{1}_E \le P_\rho$ on $\T$, this is $\le 4 M A_{\max}^2 B_{\max}^2 W_* \int_E |T_0|^2\,d\alpha$, whence $\int_E |T_0|^2 \le 4 M A_{\max}^2 B_{\max}^2 W_*$ (\texttt{Goldbach.\allowbreak lk\_\allowbreak schur\_\allowbreak of}). Table~\ref{tab:loss-budget} totals the $X^{\mathrm{loss}}$ factors; since $\mathrm{shortMin}(3a - 1)/4 = \frac{333}{1600000} > 9\,\mathrm{loss} + 2\,\mathrm{saving}$, combining $E$, $R_X$, $\bigcup_i E_{\mathrm{high}, i}$, and $V_X \setminus S_X$ proves Proposition~\ref{prop:mass-gen} (\texttt{Goldbach.\allowbreak lk4\_\allowbreak mass\_\allowbreak gen\_\allowbreak of}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exponent budget on the low-row set $E$ ($\kappa_0 := \mathrm{shortMin}(3a - 1)/4 = \frac{333}{1600000}$).}
+\label{tab:loss-budget}
+\smallskip
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ll}
+\hline
+Step on $E$ & Factor / bound \\
+\hline
+Row scale $4 M W_* \le 8X(C_W\ell Z^{-(3a - 1)} + Z^{-(3a - 1)/4})$ & $\ll X^{1 - \kappa_0 + \mathrm{loss}}$ \\
+Coefficient suprema $A_{\max}^2 B_{\max}^2$ per mode $h$ & $\times X^{4\,\mathrm{loss}}$ \\
+Cauchy--Schwarz across modes $0 \le h \le 2Z$ ($\bigl(\sum_h w_{Z, h}\bigr)^2$) & $\times X^{2\,\mathrm{loss}}$ \\
+Cauchy--Schwarz across $N_{\mathrm{rect}} \le X^{\mathrm{loss}}$ pieces & $\times X^{2\,\mathrm{loss}}$ \\
+Total piece sum $\int_E \bigl|\sum_i T_i\bigr|^2\,d\alpha$ & $\ll X^{1 - \kappa_0 + 9\,\mathrm{loss}} \le X^{1 - 2\,\mathrm{saving}}$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+\subsection{Model-cutoff transfer and residue-weighted outside mass}
+\label{subsec:cutoff-transfer}
+
+Put $\beta_4 := \frac{4999}{10000}$, $R_2(X) := \lfloor X^{\beta_4} \rfloor$, $g_2 := g_{R_2(X)}$, $f_2 := \Lambda - g_2$, $g_W := W_\kappa g_2$, $f_W := W_\kappa f_2$, and $F_W(\alpha) := \sum_{n=1}^{2X} f_W(n)e(n\alpha)$.
+
+\begin{lemma}[Supremum gap between the two prime models]
+\label{lem:model-gap}
+For every $\varepsilon > 0$, all sufficiently large $X \in \N$, and all $\alpha \in \R$, $|S_{g_2}(\alpha) - S_{g_1}(\alpha)| \le X^{2/3 + \varepsilon}$, where $S_{g_i}(\alpha) := \sum_{n=1}^{2X} g_{R_i(X)}(n)e(n\alpha)$.
+\end{lemma}
+
+\begin{proof}
+By Kluyver's identity $c_q(n) = \sum_{b\bmod q,\,\gcd(b, q) = 1} e(-bn/q)$, the difference $S_{g_2}(\alpha) - S_{g_1}(\alpha)$ equals $\sum_{R_1 < q \le R_2} \frac{\mu(q)}{\varphi(q)}\sum_{b\bmod q,\,\gcd(b, q)=1} D_{2X}(\alpha - b/q)$. Since $q \le 2^{\omega(q)}\varphi(q) \le \tau(q)\varphi(q)$, choosing $k \ge 2$ with $\frac{1}{3k} < \frac{\varepsilon}{2}$ ($\frac{1}{k} - 1 < 0$, $\tau(q) \ll_k q^{1/k}$) gives $\frac{1}{\varphi(q)} \ll_k q^{1/k - 1} \ll_k X^{-1/3 + \varepsilon/2}$ for $q > R_1(X)$. Distinct reduced fractions $b/q$ ($q \le R_2$) are $R_2^{-2}$-separated on $\T$, so $\sum_{q \le R_2,\, b\bmod q,\, \gcd(b,q)=1} \min(2X, \|\alpha - b/q\|_{\R/\Z}^{-1}) \ll 2X + R_2^2\log(2R_2^2) \ll X\log(2X)$ as $R_2^2 \le X^{9998/10000} < X$, proving the bound (\texttt{Goldbach.\allowbreak lk4\_\allowbreak model\_\allowbreak gap\_\allowbreak of}).
+\end{proof}
+
+\begin{corollary}[Weighted $L^2$ mass outside the dilated polytope]
+\label{cor:outside-mass}
+Let $F$ be a finite list of half-spaces with $b_h > 0$ admitting Collatz--Wielandt certificates. For every $\kappa \in \R$ and $\varepsilon > 0$, $\int_{\mathrm{bad}_2(F, 1 + \mathrm{dil}, 2X, 0)} |F_W(\alpha)|^2\,d\alpha \le \varepsilon X$ for all sufficiently large $X \in \N$.
+\end{corollary}
+
+\begin{proof}
+Expanding $W_\kappa(n) = \sum_{j=0}^2 c_j e(jn/3)$ ($|c_j| \le \frac{1}{3}(|1 + \kappa| + |1 - \kappa|)$) writes $F_W(\alpha) = \sum_{j=0}^2 c_j F_2(\alpha + j/3)$ with $F_2 := F_1 - (S_{g_2} - S_{g_1})$. Substituting $\beta = \alpha + j/3$ gives
+\begin{align*}
+  \int_{\mathrm{bad}_2(F, 1 + \mathrm{dil}, 2X, 0)} |F_W|^2
+  &\ll_\kappa \sum_{j=0}^2 \int_{\mathrm{bad}_2(F, 1 + \mathrm{dil}, 2X, -j/3)} |F_1(\beta)|^2\,d\beta \\
+  &\quad + \|S_{g_2} - S_{g_1}\|_\infty^2\, \meas_{\T}\bigl(\mathrm{bad}_2(F, 1 + \mathrm{dil}, 2X, 0)\bigr).
+\end{align*}
+Since $b_h > 0$, $\mathrm{bad}_2(F, 1 + \mathrm{dil}, 2X, \theta) \subseteq \mathrm{bad}_2(F, 1, 2X, \theta)$. Propositions~\ref{prop:block-dev}(ii), \ref{prop:row-maj}, and~\ref{prop:mass-gen} bound each $F_1$ integral by $O(X^{1 - \mathrm{saving}})$, and at $\eta = \frac{1}{3600}$ Lemma~\ref{lem:model-gap} and Proposition~\ref{prop:block-dev}(ii) bound the gap term by $X^{2(2/3 + \eta) - a + \eta} = X^{1199/1200} = o(X)$ (\texttt{Goldbach.\allowbreak lk4\_\allowbreak outside\_\allowbreak mass\_\allowbreak of}). Taking the larger threshold over $\kappa \in \{\pm \frac{1}{5}\}$ makes the bound uniform across both weights in Section~\ref{sec:design}.
+\end{proof}
+
+\section{The class-restricted Selberg \texorpdfstring{$\Lambda^2$}{Lambda2} sieve}
+\label{sec:selberg}
+
+For every integer $h \ge 1$, put $\mathrm{shiftFactor}_3(h) := \prod_{p \mid h,\, p > 3} \frac{p - 1}{p - 2} = \sum_{d \mid h,\, 3 \nmid d} h(d)$ (as $h(2k) = 0$). For $m, z \ge 1$, set $\mathcal{D}_m(z) := \{1 \le d \le z : 2 \nmid d,\; \mu^2(d) = 1,\; \gcd(d, m) = 1\}$ and $H_m(z) := \sum_{d \in \mathcal{D}_m(z)} h(d)$.
+
+\begin{lemma}[Optimal \texorpdfstring{$\Lambda^2$}{Lambda2} weights and sieve mass]
+\label{lem:selberg-weights}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(i)}] For all $m, z \ge 1$, every real sequence $\tilde\xi$ supported on $\mathcal{D}_m(z)$ with $\tilde\xi_1 = 1$ makes $\sum_{d_1, d_2 \in \mathcal{D}_m(z)} \tilde\xi_{d_1}\tilde\xi_{d_2}/\varphi(\lcm(d_1, d_2))$ at least $1 / H_m(z)$, with equality attained by a sequence $\xi$ on $\mathcal{D}_m(z)$ satisfying $\xi_1 = 1$ and $|\xi_d| \le 1$.
+  \item[\textup{(ii)}] As $t \to \infty$, $\sum_{d=1}^t h(d) = \bigl(\frac{1}{2C_2} + o(1)\bigr)\log t$; in particular there exists $C_h > 0$ with $\sum_{d=1}^t h(d) \le C_h(1 + \log t)$ for all $t \ge 1$, and $\sum_{d=1}^z h(d) \le \bigl(\sum_{d_0 \mid m} h(d_0)\bigr) H_m(z)$ for all $m, z \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), put $x_d := \tilde\xi_d/\varphi(d)$ and set $y_\ell := \sum_{d \in \mathcal{D}_m(z),\, \ell \mid d} x_d$. Writing $\varphi(\lcm(d_1, d_2))^{-1}$ as $\varphi(\gcd(d_1, d_2))/(\varphi(d_1)\varphi(d_2))$ and $\varphi(g) = \sum_{\ell \mid g} h(\ell)^{-1}$ on $\mathcal{D}_m(z)$ diagonalizes the form as $\sum_{\ell \in \mathcal{D}_m(z)} y_\ell^2 / h(\ell)$. Since $1 = x_1 = \sum_{\ell \in \mathcal{D}_m(z)} \mu(\ell)y_\ell$, Cauchy--Schwarz gives $1 \le H_m(z)\sum_\ell y_\ell^2 / h(\ell)$; equality holds at $\xi_d := \varphi(d)\mu(d)T(d)/H_m(z)$ with $T(d) := \sum_{n \in \mathcal{D}_m(z),\, d \mid n} h(n)$ (summing over multiples and using $\sum_{\ell\mid d\mid n}\allowbreak\mu(d)=\allowbreak\mu(\ell)\mathbf1_{n=\ell}$ gives $y_\ell=\allowbreak\mu(\ell)h(\ell)/\allowbreak H_m(z)$). Because $\varphi(d)h(n) = \sum_{a \mid d} h(a(n/d))$ and $(n, a) \mapsto a(n/d)$ injects into $\mathcal{D}_m(z)$ ($a = \gcd(a(n/d), d)$), we have $\varphi(d)T(d) \le H_m(z)$ and $|\xi_d| \le 1$ (\texttt{Goldbach.\allowbreak lk5\_\allowbreak selberg\_\allowbreak weights\_\allowbreak of}).
+
+For~(ii), write $h = b * \mathrm{harm}$ ($\mathrm{harm}(k) = 1/k$): $b(2) = -\frac{1}{2}$, $b(2^k) = 0$ ($k \ge 2$), and for $p > 2$, $b(p) = \frac{2}{p(p - 2)}$, $b(p^2) = -\frac{1}{p(p - 2)}$, $b(p^k) = 0$ ($k \ge 3$). Hence $\sum_{d=1}^\infty |b(d)| < \infty$ and $\sum_{d=1}^\infty b(d) = \frac{1}{2}\prod_{p > 2}(1 + \frac{1}{p(p - 2)}) = \frac{1}{2C_2}$; dominated convergence on $\sum_{n=1}^t h(n) = \sum_{d=1}^t b(d)\sum_{k=1}^{\lfloor t/d \rfloor} \frac{1}{k}$ yields $\bigl(\frac{1}{2C_2} + o(1)\bigr)\log t$ and $C_h(1 + \log t)$. Factoring odd squarefree $d \le z$ as $d_0 d_1$ with $d_0 = \gcd(d, m)$ and $d_1 \in \mathcal{D}_m(z)$ gives $h(d) = h(d_0)h(d_1)$ and the splitting bound (\texttt{Goldbach.lk5\_mass\_lower\_of}, \texttt{Goldbach.lk5\_mass\_split\_of}).
+\end{proof}
+
+\begin{proposition}[Class-restricted prime-pair upper bound]
+\label{prop:selberg3}
+For every $\varepsilon > 0$, there exists $N_0 \in \N$ such that for all $N \ge N_0$, even $0 < h < N$, and $r \in \{1, 2\}$,
+\begin{align*}
+  &\#\bigl\{1 \le p \le N - h : p \equiv r \pmod 3,\; p \text{ and } p + h \text{ prime}\bigr\} \\
+  &\quad \le (8 + \varepsilon) C_2 \frac{N}{\log^2 N}\,\mathrm{shiftFactor}_3(h).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+We apply Lemma~\ref{lem:selberg-weights} at $m = 3h$ and $z := \lfloor N^{1/4} / \log^3 N \rfloor$, evaluate progressions mod $3\lcm(d_1, d_2)$ via Proposition~\ref{prop:char-major}(ii)~\cite{Alpoge2026,GRHLean2026}, and split into small and large primes.
+
+If $N - h = 1$ the count is $0$; assume $N - h \ge 2$ and $z \ge 2$, and let $\xi$ be the weights of Lemma~\ref{lem:selberg-weights}(i) on $\mathcal{D}_{3h}(z)$. When $k + h > z$ is prime, $\sum_{d \mid k+h} \xi_d = 1$; with $M := \lcm(d_1, d_2) \le z^2$, $\gcd(M, 3h) = 1$ and $r \in \{1, 2\}$ merge $k \equiv r \pmod 3$ and $k \equiv -h \pmod M$ into a unit class mod $3M$ ($\varphi(3M) = 2\varphi(M)$). By nonnegativity, the weighted sum on the left below is at most the sum of $\Lambda(k)(\sum_{d\mid k+h}\xi_d)^2$ over $1\le k\le N-h$ with $k\equiv r\pmod3$. Expanding that square gives the progressions just described. Fix $\delta \in (0, 1/4)$. Proposition~\ref{prop:char-major}(ii) ($z^2\sqrt{N}\log^2 N \le N/\log^4 N$) and Lemma~\ref{lem:selberg-weights} ($\sum_{d_0 \mid 3h} h(d_0) = 2\,\mathrm{shiftFactor}_3(h)$) give, for $N \ge N_1(\delta)$,
+\begin{align*}
+  \sum_{\substack{1 \le k \le N - h,\; k \equiv r \pmod 3 \\ k + h > z \text{ prime}}} \Lambda(k)
+  &\le \frac{N - h}{2 H_{3h}(z)} + O\!\left(\frac{N}{\log^4 N}\right) \\
+  &\le \frac{2 C_2 N\,\mathrm{shiftFactor}_3(h)}{(1 - \delta)\log z}
+    + O\!\left(\frac{N}{\log^4 N}\right).
+\end{align*}
+Primes $p > N^{1 - \delta}$ satisfy $p + h > z$ and $\log p \ge (1 - \delta)\log N$, while $p \le N^{1 - \delta}$ contributes $\le N^{1 - \delta}$ pairs. Dividing by $(1 - \delta)\log N$ ($\log z = (\frac{1}{4} - o(1))\log N$, $\mathrm{shiftFactor}_3(h) \ge 1$) gives coefficient $\frac{8}{(1 - \delta)^2 + o(1)}$, and taking $\delta$ small proves Proposition~\ref{prop:selberg3} (\texttt{Goldbach.\allowbreak lk4\_\allowbreak pair\_\allowbreak bound3\_\allowbreak closed}).
+\end{proof}
+
+\section{Euler products, order sums, and pair energies}
+\label{sec:pairs}
+
+\begin{lemma}[Constants and singular-series tails]
+\label{lem:constants}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(i)}] We have $C_2 > \frac{6601}{10000}$ and $\frac{19}{28} < \frac{69}{100} < \log 2 < \frac{694}{1000}$.
+  \item[\textup{(ii)}] For every positive even $n$, $\Sing(n) := \sum_{q=1}^\infty \frac{\mu^2(q) c_q(n)}{\varphi(q)^2}$ converges absolutely to $2 C_2 \sum_{d \mid n} h(d)$. Moreover, there exists $M_0 > 0$ such that for all positive even $n, c$ and all $Q \in \N$,
+  \begin{gather*}
+    |\Sing_Q(n) - \Sing(n)| \le M_0 \tau(n) (Q + 1)^{-1/4}, \\
+    \bigl|T_Q(c) - \tfrac{2}{3}\Sing(3c)\bigr| \le M_0 \tau(3c) (Q + 1)^{-1/4}.
+  \end{gather*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), downward-rounded $10^9$-grid multiplication over the $4{,}096$ odd integers $< 8{,}193$ gives $\prod_{2 < p < 8193}(1 - (p - 1)^{-2}) \ge \frac{660169406}{10^9}$, and $\frac{1}{(2j)^2} \le \frac{1}{4(j - 1)} - \frac{1}{4j}$ ($j \ge 4096$) gives tail $\ge 1 - \frac{1}{16380}$, whose product exceeds $\frac{6601}{10000}$ (\texttt{Goldbach.\allowbreak lk\_\allowbreak twin\_\allowbreak of}). Expanding $\log 2 = 2\sum_{j=0}^\infty \frac{1}{(2j + 1)3^{2j + 1}}$ past $j = 2$ with a geometric tail gives $\frac{19}{28} < \frac{69}{100} < \frac{842}{1215} < \log 2 < \frac{694}{1000}$ (\texttt{Linnik.\allowbreak log\_\allowbreak two\_\allowbreak lower}, \texttt{log\_\allowbreak two\_\allowbreak upper}).
+
+For~(ii), let $n > 0$ be even. Each squarefree $q \ge 1$ writes uniquely as $q = dr$ with $d = \gcd(q, n) \mid n$ and $\gcd(r, n) = 1$, giving $\frac{\mu^2(q)c_q(n)}{\varphi(q)^2} = \frac{1}{\varphi(d)}\frac{\mu(r)}{\varphi(r)^2}$. Since $\frac{p^{1/4}}{p - 1} \le 1$ ($p \ge 3$), $\frac{d^{1/4}}{\varphi(d)} \le 2^{1/4}$; meanwhile $\frac{p^{1/4}}{(p - 1)^2} = O(p^{-7/4})$ makes $C_* := \prod_p \bigl(1 + \frac{p^{1/4}}{(p - 1)^2}\bigr) < \infty$, so $\sum_{q=1}^\infty \frac{\mu^2(q)|c_q(n)|}{\varphi(q)^2} q^{1/4} \le 2^{1/4} C_* \tau(n) < \infty$. Since $q^{1/4} \ge 1$, $\Sing(n)$ converges absolutely with $|\Sing(n)| \le C_1\tau(n)$ ($C_1 := 2^{1/4}C_*$), justifying Euler factorization:
+\[
+  \Sing(n) = \prod_{p \mid n}\left(1 + \frac{1}{p - 1}\right)\prod_{p \nmid n}\left(1 - \frac{1}{(p - 1)^2}\right)
+  = 2 C_2 \prod_{\substack{p \mid n \\ p > 2}} \frac{p - 1}{p - 2}
+  = 2 C_2 \sum_{d \mid n} h(d).
+\]
+For $Q \in \N$ ($\Sing_0(n) = 0$), $q > Q$ obeys $(q/(Q + 1))^{1/4} \ge 1$, giving $|\Sing_Q(n) - \Sing(n)| \le C_1\tau(n)(Q + 1)^{-1/4}$. For even $c > 0$, $\Sing_Q(3c) = T_Q(c) + \frac{1}{2}T_{\lfloor Q/3 \rfloor}(c)$ ($Q \ge 0$, $\Sing_0 = T_0 = 0$) gives $T_\infty(c) = \frac{2}{3}\Sing(3c)$ and $\Delta(Q) := T_Q(c) - \frac{2}{3}\Sing(3c) = (\Sing_Q(3c) - \Sing(3c)) - \frac{1}{2}\Delta(\lfloor Q/3 \rfloor)$. At $Q = 0$, $|\Delta(0)| = \frac{2}{3}\Sing(3c) \le C_1\tau(3c)$; for $Q \ge 1$, $(Q + 1)^{1/4} \le 3^{1/4}(\lfloor Q/3 \rfloor + 1)^{1/4} < \frac{3}{2}(\lfloor Q/3 \rfloor + 1)^{1/4}$, closing induction on $Q$ with $M_0 := 4 C_1$ (\texttt{Goldbach.\allowbreak lk\_\allowbreak arithmetic\_\allowbreak of}, \texttt{Linnik4Pairs.\allowbreak T3\_\allowbreak approx}).
+\end{proof}
+
+\begin{lemma}[Multiplicative-order sums $\sigma$ and $\sigma_{\mathrm{odd}}$]
+\label{lem:order-sums}
+\begin{enumerate}
+  \item[\textup{(i)}] For every integer $t \ge 2^{14}$, $\sum_{d \ge 1,\, 2 \nmid d,\, o_d \le t} h(d) \le 12\log t$.
+  \item[\textup{(ii)}] The series $\sigma = \sum_{2 \nmid d} h(d)/o_d$ converges and satisfies $\sigma < \frac{1952}{1000}$.
+  \item[\textup{(iii)}] $\sigma_{\mathrm{odd}} \ge \frac{27}{50}$, and $\sigma = 2\sigma_{\mathrm{lcm}} + \sigma_{\mathrm{odd}}$ where $\sigma_{\mathrm{lcm}} := \sum_{\gcd(d, 6) = 1} \frac{h(d)}{\lcm(2, o_d)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We bound the $o_d \le t$ prefix via the odd prime divisors of $\prod_{k=1}^t(2^k - 1)$ after removing the $2$-factor of $\zeta(1 + \eta)$, combine that tail with $10^9$-grid moments up to $2^{14}$ for $\sigma$, and sum six odd-order moduli for $\sigma_{\mathrm{odd}}$.
+
+For~(i), let $t \ge 2^{14}$, $M_t := \prod_{k=1}^t (2^k - 1)$, and $w := t^2$. By Lemma~\ref{lem:constants}(i), $\log w = 2\log t \ge 28\log 2 > 19$ and $\log M_t \le \sum_{k=1}^t k\log 2 \le w$. Odd squarefree $d$ with $o_d \le t$ divide $M_t$, so $\sum_{2 \nmid d,\, o_d \le t} h(d) \le \prod_{p \mid M_t,\, p > 2}(1 + \frac{1}{p - 2})$. At most $\frac{\log M_t}{\log w} \le \frac{w}{\log w}$ primes $p > w$ divide $M_t$, contributing $\le \exp(\frac{2}{\log w})$. For $3 \le p \le w$, $1 + \frac{1}{p - 2} = (1 - \frac{1}{p})^{-1}(1 + \frac{1}{p(p - 2)})$, with $\prod_{3 \le p \le w}(1 + \frac{1}{p(p - 2)}) \le e^{1/2}$ by telescoping $\frac{1}{(2j+1)(2j-1)}$. Put $\eta := \frac{1}{2\log w} \in (0, \frac{1}{38})$. Since $\frac{1 - p^{-1-\eta}}{1 - p^{-1}} = 1 + \frac{1 - e^{-\eta\log p}}{p - 1} \le \exp(\frac{\eta\log p}{p - 1})$ and $(1 - 2^{-1-\eta})^{-1}\prod_{3 \le p \le w}(1 - p^{-1-\eta})^{-1} \le \zeta(1 + \eta) \le 1 + \frac{1}{\eta} = 1 + 2\log w$, while $2^{-1-\eta} \ge \frac{1}{2}(1 - \eta\log 2) > \frac{49}{100}$ gives $1 - 2^{-1-\eta} < \frac{51}{100}$, we obtain $\prod_{3 \le p \le w}(1 - p^{-1-\eta})^{-1} \le \frac{51}{100}(1 + 2\log w)$. Next, $\frac{\log p}{p - 1} = \frac{\log p}{p} + \frac{\log p}{p(p - 1)}$: $\nu_p(w!) \ge \frac{w}{2p}$ gives $\sum_{p \le w} \frac{\log p}{p} \le \frac{2\log(w!)}{w} \le 2\log w$, and $g(j) := \frac{2 + \log j}{j}$ obeys $g(j) - g(j + 1) \ge \frac{\log(j + 1)}{j(j + 1)}$, telescoping over $j = p - 1$ to $\sum_{p \le w} \frac{\log p}{p(p - 1)} \le g(1) = 2$. Thus $\eta\sum_{3 \le p \le w}\frac{\log p}{p - 1} \le 1 + \frac{1}{\log w}$, bounding the prefix by $\frac{51}{100}(1 + 2\log w)\exp(\frac{3}{2} + \frac{3}{\log w}) < \frac{51}{100}\cdot\frac{11}{2}(1 + 2\log w) < 6\log w = 12\log t$ since $\frac{3}{2} + \frac{3}{19} < \frac{5}{3}$ and $e^{5/3} < \frac{11}{2}$ (\texttt{Goldbach.\allowbreak lk\_\allowbreak order\_\allowbreak growth\_\allowbreak of}).
+
+For~(ii), let $T := 2^{14} = 16{,}384$ and $A(u) := \sum_{2 \nmid d,\, o_d \le u} h(d)$. From $\frac{1}{o_d} \le \frac{\lfloor T/o_d \rfloor}{T} + \frac{1}{\max(T, o_d)}$,~(i) bounds the tail by $\int_T^\infty A(u)u^{-2}\,du \le \frac{12(1 + \log T)}{T}$. In the main term, $o_d \mid k \iff d \mid (2^k - 1)$ ($1 \le k \le T$); with $P := 2^{17} = 131{,}072$, at most $\frac{k}{17}$ primes $p > P$ divide $2^k - 1$, so the full divisor-weight sum is at most $U(k):=\prod_{3\le p\le P,\,o_p\mid k}(1+1/(p-2))$ times a factor bounded by $\exp(\frac{k}{17(P - 2)}) \le 1 + \frac{k}{2228190 - 16384}$. Upward-rounded $10^9$-grid evaluation across $64$ tiles (\texttt{Linnik\allowbreak Constants\allowbreak Aux\allowbreak Order\allowbreak Moments0}--\texttt{3.lean}) certifies
+\begin{gather*}
+  10^9\sum_{k=1}^{16384} U(k) \le 31{,}726{,}406{,}582{,}170, \\
+  10^9\sum_{k=1}^{16384} k\,U(k) \le 259{,}964{,}609{,}693{,}760{,}739,
+\end{gather*}
+which with $\log 2 < \frac{694}{1000}$ yield $\sigma < \frac{1952}{1000}$ (\texttt{Goldbach.\allowbreak lk\_\allowbreak order\_\allowbreak sum\_\allowbreak of}).
+
+For~(iii), $d \in \{1, 7, 23, 31, 47, 127\}$ (orders $1, 3, 11, 5, 23, 7$) contributes $\frac{1}{2} + \frac{1}{30} + \frac{1}{462} + \frac{1}{290} + \frac{1}{2070} + \frac{1}{1750} = \frac{31200629}{57778875} > \frac{27}{50}$ to $\sigma_{\mathrm{odd}}$ (\texttt{Goldbach.\allowbreak lk4\_\allowbreak sigma\_\allowbreak odd\_\allowbreak of}), and pairing $\gcd(d, 6) = 1$ with $3d$ ($h(3d) = h(d)$, $o_{3d} = \lcm(2, o_d)$) gives $\sigma = 2\sigma_{\mathrm{lcm}} + \sigma_{\mathrm{odd}}$.
+\end{proof}
+
+Define the same- and mixed-parity pair energies and constants:
+\begin{align*}
+  \mathcal{E}_{\mathrm{same}}(\kappa, X) &:= \int_{\T} |F_W(\alpha)|^2 \bigl(|u(\alpha)|^2 + |v(\alpha)|^2\bigr)\,d\alpha, \\
+  \mathcal{E}_{\mathrm{mix}}(\kappa, X) &:= \int_{\T} |F_W(\alpha)|^2 \cdot 2\operatorname{Re}\bigl(u(\alpha)\overline{v(\alpha)}\bigr)\,d\alpha, \\
+  \mathrm{sameConstant}(\kappa) &:= (1 + \kappa^2)\bigl((1 - \beta_4)\log 2 + 6 C_2(\sigma - \sigma_{\mathrm{odd}})\bigr), \\
+  \mathrm{mixConstant}(\kappa) &:= (1 - \kappa^2) \cdot 6 C_2 \sigma_{\mathrm{odd}}.
+\end{align*}
+
+\begin{proposition}[Parity-split pair-energy bounds]
+\label{prop:pair-energy}
+For every $\kappa \in [-1, 1]$ and $\varepsilon > 0$, for all sufficiently large $X \in \N$ ($N = 2X$), $\mathcal{E}_{\mathrm{same}}(\kappa, X) \le \bigl(\mathrm{sameConstant}(\kappa) + \varepsilon\bigr) N$ and $\mathcal{E}_{\mathrm{mix}}(\kappa, X) \le \bigl(\mathrm{mixConstant}(\kappa) + \varepsilon\bigr) N$.
+\end{proposition}
+
+\begin{proof}
+We expand both integrals into shifted correlations at $c = 2^{\nu_1} - 2^{\nu_2}$, apply Proposition~\ref{prop:selberg3}, Table~\ref{tab:class-corr}, and Lemma~\ref{lem:constants}(ii) modulo $3$, and sum the finite pair-count upper bounds via Lemma~\ref{lem:order-sums}(iii).
+
+Put $L := 1 + \log(2X)$, let $R_{f_W}(c) := \sum_{k=1}^{N - c} f_W(k)f_W(k + c)$, and set $R_3(X, c, t) := \sum_{k \in \mathcal{C}_{N - c}(t)} f_2(k)f_2(k + c)$, so $R_{f_W}(c) = \sum_{t=1}^2 W_\kappa(t)W_\kappa(t + c) R_3(X, c, t)$ ($\mathcal{E}_{\mathrm{mix}}$ is real of either sign; we bound it above). At $\ell = \ell(N)$,
+\begin{align*}
+  \mathcal{E}_{\mathrm{same}}(\kappa, X) &= \frac{1}{\ell} R_{f_W}(0)
+    + \frac{2}{\ell^2} \sum_{1 \le \nu_2 < \nu_1 \le \ell,\; 2 \mid (\nu_1 - \nu_2)} R_{f_W}(2^{\nu_1} - 2^{\nu_2}), \\
+  \mathcal{E}_{\mathrm{mix}}(\kappa, X) &= \frac{2}{\ell^2} \sum_{1 \le \nu_2 < \nu_1 \le \ell,\; 2 \nmid (\nu_1 - \nu_2)} R_{f_W}(2^{\nu_1} - 2^{\nu_2}).
+\end{align*}
+
+At $c = 0$ and $t \in \{1, 2\}$, proper prime powers contribute $O(\sqrt{N}\log^2 N)$, and partial summation of $\vartheta_t(u) := \sum_{p \le u,\, p \equiv t \pmod 3} \log p$, which equals $\frac{u}{2} + O(\sqrt{u}\log^2(6u))$ by Proposition~\ref{prop:char-major}(ii)~\cite{Alpoge2026,GRHLean2026}, gives $\sum_{k \in \mathcal{C}_N(t)} \Lambda(k)^2 = (\frac{1}{2} + o(1))N\log N$. Since $W_1(R_2) \ll X^{\beta_4}L^2$ and $2\beta_4 < \beta_4 + \frac{1}{2} = \frac{9999}{10000}$, Table~\ref{tab:class-corr} gives $-2\sum \Lambda g_2 + \sum g_2^2 = -N G(R_2) + \frac{N}{3}S_3(R_2, 0) + o(N) \le -\frac{N}{2}G(R_2) + o(N)$ (as $T_{\lfloor R_2/3 \rfloor}(0) \le T_{R_2}(0)$ and $\frac{1}{3}(1 + \frac{5}{4}\theta) \le \frac{1}{2}(1 + \frac{1}{2}\theta)$ for $\theta \in [0, 1]$). Writing $\frac{\mu^2(q)}{\varphi(q)} = (\tilde b * \mathrm{harm})(q)$ gives $\tilde b(1) = 1$, $\tilde b(p) = \frac{1}{p(p - 1)}$, $\tilde b(p^2) = -\frac{1}{p(p - 1)}$, and $\tilde b(p^k) = 0$ ($k \ge 3$), so $\sum_{k=0}^\infty \tilde b(p^k) = 1$ for every prime $p$, $\sum_d |\tilde b(d)| < \infty$, and $\sum_{d=1}^\infty \tilde b(d) = 1$; as in Lemma~\ref{lem:selberg-weights}(ii), $G(R_2) = (\beta_4 + o(1))\log N$ (\texttt{Linnik\allowbreak Pairs.\allowbreak selbergG\_\allowbreak div\_\allowbreak log}), giving $\frac{1}{\ell}R_{f_W}(0) \le (1 + \kappa^2)(1 - \beta_4 + o(1))(\log 2)N$.
+
+Fix $\eta > 0$. For even $0 < c \le 2^\ell \le \frac{N}{16\log^2 N}$ and $t \in \{1, 2\}$ with $3 \nmid (t + c)$, Proposition~\ref{prop:selberg3} plus proper prime powers bounds $\sum_{\mathcal{C}_{N - c}(t)} \Lambda(k)\Lambda(k + c)$ by $(4 + \frac{\eta}{2})N \cdot 2 C_2\,\mathrm{shiftFactor}_3(c) + o(N)$. By Table~\ref{tab:class-corr} and Lemma~\ref{lem:constants}(ii) ($\Sing(3c) = 4 C_2\,\mathrm{shiftFactor}_3(c)$, $\tau(3c)(R_2 + 1)^{-1/4} \ll X^{1/24 - \beta_4/4} = o(1)$), the terms $-\Lambda(k)g_2(k+c)-g_2(k)\Lambda(k+c)+g_2(k)g_2(k+c)$ contribute $-(N - c)(1 - \frac{1}{3}\cdot\frac{9}{4}\cdot\frac{2}{3})\Sing(3c) + o(N)$, equal to $-(N - c)\cdot 2 C_2\,\mathrm{shiftFactor}_3(c) + o(N)$. By Lemma~\ref{lem:selberg-weights}(ii), $\mathrm{shiftFactor}_3(c)$ is at most $\sum_{d=1}^N h(d) = O(\log N)$, so replacing $N - c$ by $N$ costs $O(c\log N) = O(N/\log N) = o(N)$ uniformly in $c$; thus for large $X$,
+\[
+  R_3(X, c, t) \le (3 + \eta) N \cdot 2 C_2 \sum_{d \mid c,\; 3 \nmid d} h(d) + \eta N.
+\]
+\emph{Same parity ($2 \mid (\nu_1 - \nu_2)$):} $3 \mid c$, $W_\kappa(1)^2 + W_\kappa(2)^2 = 2(1 + \kappa^2)$, and for $\gcd(d, 6) = 1$, $d \mid c$ requires $\lcm(2, o_d) \mid (\nu_1 - \nu_2)$, holding for $\le \frac{\ell^2}{2\,\lcm(2, o_d)}$ pairs; summing with $2\sigma_{\mathrm{lcm}} = \sigma - \sigma_{\mathrm{odd}}$ gives $\le (1 + \kappa^2)\bigl(2(3 + \eta) C_2(\sigma - \sigma_{\mathrm{odd}}) + 2\eta\bigr)N$. \emph{Mixed parity ($2 \nmid (\nu_1 - \nu_2)$):} $3 \nmid c$, the unique admissible $t$ has $W_\kappa(t)W_\kappa(t + c) = 1 - \kappa^2$, and $d \mid c$ requires $o_d$ odd and $\nu_1 - \nu_2 = (2j + 1)o_d$, holding for at most $\ell^2/(4o_d)$ pairs since $4o_d\sum_{j=0}^{J-1}(\ell-(2j+1)o_d)=\ell^2-(\ell-2Jo_d)^2\le\ell^2$, where $J$ counts the admissible positive odd multiples of $o_d$; summing gives $\le (1 - \kappa^2)\bigl(2(3 + \eta)C_2\sigma_{\mathrm{odd}} + \eta\bigr)N$. Letting $\eta \to 0$ proves both bounds (\texttt{Goldbach.\allowbreak lk4\_\allowbreak pair\_\allowbreak energy\_\allowbreak of}).
+\end{proof}
+
+\section{The signed parity design and proof of the main theorems}
+\label{sec:design}
+
+Signed linear combinations of representation counts were used in the Linnik--Goldbach problem by Li and Liu~\cite[Section~2]{LiLiu2026linnik}. Here we introduce a parity-split $15$-monomial design adapted to $\mathcal{R}'$ and modulo-$3$ prime weights, state its majorant and singular-series bounds, and prove Theorems~\ref{thm:quant} and~\ref{thm:main}.
+
+\subsection{The \texorpdfstring{$15$}{15}-monomial design and quadratic majorant}
+\label{subsec:design-majorant}
+
+A monomial $m = (a_m, b_m, c_m, d_m) \in \N^4$ of degree $\deg m := a_m + b_m + c_m + d_m \le 4$ acts on $(u, v) \in \C^2$ by $m(u, v) := u^{a_m} v^{b_m} \bar u^{c_m} \bar v^{d_m}$, with $m^{\mathrm{swap}} := (b_m, a_m, d_m, c_m)$. Fix the rational design $\mathcal{D}_4$ (\texttt{Goldbach.\allowbreak Linnik4.\allowbreak designK4}):
+\begin{align*}
+  \psi_{\mathcal{D}_4}(u, v) :={}&
+    v^4 + \frac{529031}{250000} u v^3 + \frac{219937}{50000} u^2 v^2
+    + \frac{191671}{50000} u^3 v + \frac{140199}{200000} u^4 \\
+  &- \frac{152351}{1000000} u^3 - \frac{41547}{100000} u^2 v
+    - \frac{5529}{12500} u v^2 - \frac{144383}{1000000} v^3 \\
+  &- \frac{27197}{1000000} u^2 - \frac{30407}{1000000} u v - \frac{6171}{1000000} v^2 \\
+  &- \frac{1571}{500000} |u|^2 - \frac{5017}{1000000} u \bar v - \frac{103}{50000} |v|^2,
+\end{align*}
+let $\mathcal{D}_4^{\mathrm{mirror}}$ replace each $m$ by $m^{\mathrm{swap}}$ ($\psi_{\mathcal{D}_4^{\mathrm{mirror}}}(u, v) = \psi_{\mathcal{D}_4}(v, u)$), and set $\mathcal{D}(N) := \mathcal{D}_4^{\mathrm{mirror}}$ if $N \equiv 1 \pmod 3$ and $\mathcal{D}_4$ otherwise.
+
+For $\Phi : \N \to \R$ and $m = (a_m, b_m, c_m, d_m)$ with $\deg m \le 4$, write $\Sigma(\mathbf{t}) := \sum_i 2^{t_i}$ and put
+\begin{align*}
+  \mathrm{patCount}(N, m, \Phi) :={}&
+  \sum_{(\mathbf{p}_e, \mathbf{p}_o) \in \mathcal{E}_{\mathrm{even}}(\ell)^{a_m} \times \mathcal{E}_{\mathrm{odd}}(\ell)^{b_m}}
+  \;\sum_{(\mathbf{q}_e, \mathbf{q}_o) \in \mathcal{E}_{\mathrm{even}}(\ell)^{c_m} \times \mathcal{E}_{\mathrm{odd}}(\ell)^{d_m}} \\
+  &\Phi\bigl(N + \Sigma(\mathbf{q}_e) + \Sigma(\mathbf{q}_o) - \Sigma(\mathbf{p}_e) - \Sigma(\mathbf{p}_o)\bigr).
+\end{align*}
+When $\ell(N) \ge 1$ and $\deg m \le 4$, the total number of addends and subtrahends is at most four, so both $\Sigma(\mathbf{p}_e) + \Sigma(\mathbf{p}_o)$ and $\Sigma(\mathbf{q}_e) + \Sigma(\mathbf{q}_o)$ are $\le 4\cdot 2^{\ell(N)} < N$; the target is therefore an integer in $[1, 2N)$ (even when $N$ is even). With $(v_1 *_N v_2)(n) := \sum_{1 \le k_1, k_2 \le N,\, k_1 + k_2 = n} v_1(k_1)v_2(k_2)$, $A := \frac{389}{2500}$, $B := \frac{5703}{40000}$, and $P(u, v) := A(|u|^2 + |v|^2) + 2B\operatorname{Re}(u\bar v)$, define at $\Lambda_W = W_{\kappa(N)}\Lambda$:
+\begin{equation}
+\label{eq:TW-def}
+  T_W(N) := \sum_{(m, \gamma_m) \in \mathcal{D}(N)} \gamma_m\, \ell(N)^{4 - \deg m}\,
+    \mathrm{patCount}\bigl(N, m, \Lambda_W *_N \Lambda_W\bigr).
+\end{equation}
+
+\begin{lemma}[Domination by \texorpdfstring{$R_4(N)$}{R4(N)} and polytope majorant]
+\label{lem:majorant}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(i)}] For every $N \in \N$ with $\ell(N) \ge 1$, we have $T_W(N) \le \frac{36}{25} R_4(N)$.
+  \item[\textup{(ii)}] For every $(u, v) \in \operatorname{region}_2(\mathtt{facets}, 1 + 10^{-4})$ and $D \in \{\mathcal{D}_4, \mathcal{D}_4^{\mathrm{mirror}}\}$, $|\psi_D(u, v)| \le (1 - 10^{-5})\, P(u, v)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), $\Lambda_W *_N \Lambda_W \ge 0$ allows dropping the ten negative terms of $\mathcal{D}(N)$. The five positive terms have $c_m = d_m = 0$, $a_m + b_m = 4$, and coefficients $1 \le \binom{4}{0}$, $\frac{529031}{250000} \le 4 = \binom{4}{1}$, $\frac{219937}{50000} \le 6 = \binom{4}{2}$, $\frac{191671}{50000} \le 4 = \binom{4}{3}$, and $\frac{140199}{200000} \le 1 = \binom{4}{4}$ (and symmetrically for $\mathcal{D}_4^{\mathrm{mirror}}$). Partitioning $\{1, \dots, \ell\}^4$ by the subset of even indices bounds their sum by $\sum_{\nu_1, \dots, \nu_4 = 1}^\ell (\Lambda_W *_N \Lambda_W)(N - \sum_i 2^{\nu_i})$, and $0 \le W_{\pm 1/5} \le \frac{6}{5}$ gives $\Lambda_W *_N \Lambda_W \le \frac{36}{25}(\Lambda *_N \Lambda)$ (\texttt{Goldbach.\allowbreak lk4\_\allowbreak count\_\allowbreak le\_\allowbreak of}).
+
+For~(ii), parity-swap invariance of $\mathtt{facets}$ and $P$ reduces $D = \mathcal{D}_4^{\mathrm{mirror}}$ to $\mathcal{D}_4$. At $(u, v) = (0, 0)$, $\psi_{\mathcal{D}_4}(0, 0) = P(0, 0) = 0$. For $(u, v) \ne (0, 0)$, put $x' := (\operatorname{Re}(u + v), \operatorname{Im}(u + v), \operatorname{Re}(u - v), \operatorname{Im}(u - v)) = s \cdot y$ with $s := \|x'\|_\infty > 0$ and $\|y\|_\infty = 1$; conjugation invariance reduces to $\operatorname{Im}(u + v) \ge 0$ ($7$ unit-cube faces). In~\cite{GoldbachFrontier}, \texttt{Linnik4MajorantCore.lean} (\texttt{check\_\allowbreak sound}) checks $18$ shards containing terminal leaves and internal clips, while $7$ skeleton trees in \texttt{Linnik4Majorant.lean} add $140$ further clips and join the shards by references (Appendix~\ref{app:certs}). On the seven faces and $0<s\le1$, every non-excluded leaf certifies $s_{\mathrm{hi}}<1$ and $|\psi_{\mathcal D_4}(u,v)|\le(1-10^{-5})P(u,v)$ at the inverse chart point $(u,v)$ described in Appendix~\ref{app:certs}. Since $\operatorname{region}_2(\mathtt{facets}, 1 + 10^{-4})$ is convex and contains $0$ ($b_h > 0$), any point in the region with $s > 1$ scales by $1/s \in (0, 1)$ along the ray toward $0$ to a region point at $s = 1$, contradicting $s_{\mathrm{hi}} < 1$ (\texttt{Goldbach.\allowbreak Linnik4.\allowbreak lk4\_\allowbreak majorant\_\allowbreak of}).
+\end{proof}
+
+\subsection{The weighted singular-series floor}
+\label{subsec:signed-series}
+
+Define $\lambda_3(\kappa, n) := \sum_{t \in \{1, 2\},\, 3 \nmid (n - t)} W_\kappa(t)W_\kappa(n - t)$, equal to $2(1 - \kappa^2)$ if $3 \mid n$, $(1 - \kappa)^2$ if $n \equiv 1 \pmod 3$, and $(1 + \kappa)^2$ if $n \equiv 2 \pmod 3$. Put $\mathrm{series}_W(\kappa, n) := \lambda_3(\kappa, n)\sum_{d \mid n,\, 3 \nmid d} h(d)$ and
+\[
+  \mathrm{signedMean}_4(\kappa, D, N) :=
+  \sum_{(m, \gamma_m) \in D} \gamma_m\, \frac{\mathrm{patCount}(N, m, \mathrm{series}_W(\kappa, \cdot))}{\ell(N)^{\deg m}}.
+\]
+Since $2^\nu \equiv (-1)^\nu \pmod 3$, every target of $m$ falls in $r_m(N) := N + c_m - d_m - a_m + b_m \pmod 3$ with constant weight $\lambda_m(N) := \lambda_3(\kappa(N), r_m(N))$. For odd squarefree $d$ with $\gcd(d, 6) = 1$, $2^\nu \bmod d$ has period $o'_d := \ord_d(4) = o_d / \gcd(2, o_d)$ on each parity class; let $P_{d, m}(r)$ ($r \in \Z / d\Z$) be the exact probability under independent uniform draws of $a_m, c_m$ elements from $\langle 4 \rangle \subset (\Z / d\Z)^\times$ and $b_m, d_m$ from $2\langle 4 \rangle$ that $r + \Sigma_{\mathrm{add}} - \Sigma_{\mathrm{sub}} \equiv 0 \pmod d$, and set $F_{N, d}(r) := \sum_{(m, \gamma_m) \in \mathcal{D}(N)} \gamma_m \lambda_m(N) 2^{-\deg m} P_{d, m}(r)$ (depending only on $N \bmod 3$). Let $\mathcal{M}_{\mathrm{joint}}$ be the $16$ divisors of $5{,}005 = 5 \cdot 7 \cdot 11 \cdot 13$, $\mathcal{M}_{\mathrm{extra}}$ the $594$ odd squarefree $d \le 2{,}001$ with $3 \nmid d$ and $d \notin \mathcal{M}_{\mathrm{joint}}$, and $\mathcal{M} := \mathcal{M}_{\mathrm{joint}} \cup \mathcal{M}_{\mathrm{extra}}$. Define ($t \in \{0, 2\}$):
+\begin{gather*}
+  \mathrm{certMain}(0) := \frac{241300793487}{250000000000}, \qquad
+  \mathrm{certMain}(2) := \frac{121262154483}{125000000000}, \\
+  \mathrm{tailCoef}(0) := \frac{2671851}{12500000}, \qquad
+  \mathrm{tailCoef}(2) := \frac{693987}{3125000}, \\
+  \mathrm{retained}_4 := \frac{964728963181}{500000000000}, \\
+  \mathrm{mainFloor}_4(t) := \mathrm{certMain}(t) - \mathrm{tailCoef}(t)\,(\sigma - \mathrm{retained}_4).
+\end{gather*}
+
+\begin{proposition}[Weighted singular-series lower bound]
+\label{prop:signed-series}
+For every $\varepsilon > 0$, $\mathrm{mainFloor}_4(\operatorname{cls}(N)) - \varepsilon \le \mathrm{signedMean}_4(\kappa(N), \mathcal{D}(N), N)$ for all sufficiently large even $N \in \N$.
+\end{proposition}
+
+\begin{proof}
+We pass to $P_{d, m}$ on $\mathcal{M}$, evaluate the coupled modulo-$5005$ minimum plus extra minima via the Lean cyclic-convolution certificate, and bound the unretained tail on subtracted terms by choosing $j$, then $K_1$, then $N$.
+
+Put $\bar K(o) := \frac{3}{2}$ ($o$ odd) or $2$ ($o$ even). For the $16$ monomial patterns occurring across the two designs ($15$ per design), the certificate in~\cite{GoldbachFrontier} (\texttt{Linnik4SeriesCheck01}--\texttt{02.lean}; Appendix~\ref{app:certs}) verifies for all $N \in \N$:
+\begin{equation}
+\label{eq:joint-vs-extra}
+\begin{aligned}
+  \min_{r \in \Z / 5005\Z} \sum_{d \in \mathcal{M}_{\mathrm{joint}}} h(d)\, F_{N, d}(r \bmod d)
+    + \sum_{d \in \mathcal{M}_{\mathrm{extra}}} h(d) \min_{r_d \in \Z / d\Z} F_{N, d}(r_d) \\
+  \ge \mathrm{certMain}\bigl(\operatorname{cls}(N)\bigr),
+\end{aligned}
+\end{equation}
+along with $\sum_{d \in \mathcal{M}} \bar K(o_d)h(d)/o_d \ge \mathrm{retained}_4$, $\sum_{\gamma_m < 0} |\gamma_m|\lambda_m(N) 2^{-\deg m} = \mathrm{tailCoef}(\operatorname{cls}(N))$, and $\sum_{(m, \gamma_m) \in \mathcal{D}(N)} |\gamma_m|\lambda_m(N) \le 20$. For $d \in \mathcal{M}$ and $1 \le k := \deg m \le 4$ ($\ell \ge 2$), parity-count and mod-$o'_d$ equidistribution bound $|\ell^{-k}\mathrm{patCount}(N, m, \mathbf{1}_{d \mid \cdot}) - 2^{-k}P_{d, m}(N \bmod d)|$ by $\frac{16 o'_d + 4}{\ell}$ (\texttt{Lk4T.\allowbreak main\_\allowbreak err\_\allowbreak row}).
+
+On positive terms ($\gamma_m > 0$), drop $d \notin \mathcal{M}$ by $h(d) \ge 0$. On subtracted terms ($\gamma_m < 0$, $1 \le k := \deg m \le 3$), with $C_h$ from Lemma~\ref{lem:selberg-weights}(ii), fix $j \ge 1$ so that $\frac{11 C_h \log 2}{j} < \frac{\varepsilon}{160}$, then fix $K_1 \ge 1$ so that $\frac{4^{4^j + 1}}{K_1} < \frac{\varepsilon}{80}$, and set $B := K_1 (2N)^{1/j}$. \emph{Moderate moduli ($d \notin \mathcal{M}$, $\gcd(d, 6) = 1$, $d \le B$):} each of the first $k - 1 \le 2$ indices has $\le \frac{\ell}{2} + 1$ choices, and the last congruence $2^{\nu_k} \equiv c_* \pmod d$ on its parity class has $\le \frac{\lfloor \ell/2 \rfloor + 1}{o'_d} + 1 \le \ell\frac{\gcd(2, o_d)}{2 o_d} + 2$ solutions; since $\frac{\gcd(2, o_d)}{2 o_d} \le \min(1, \frac{\bar K(o_d)}{2 o_d})$ and $k \le 3$, the normalized hit count is at most $(\frac{1}{2} + \frac{1}{\ell})^{k - 1}(\frac{\gcd(2, o_d)}{2 o_d} + \frac{2}{\ell}) \le 2^{-k}\frac{\bar K(o_d)}{o_d} + \frac{11}{\ell}$. Pairing $d$ with $3d$ ($\frac{h(d)}{o_d} + \frac{h(3d)}{o_{3d}} = \frac{\bar K(o_d)h(d)}{o_d}$, summing to $\sigma$ by Lemma~\ref{lem:order-sums}(iii)) bounds the $d \le B$ tail by $2^{-k}(\sigma - \mathrm{retained}_4) + \frac{11}{\ell}\sum_{d \le B} h(d)$, with $\frac{11}{\ell}\sum_{d \le B} h(d) \le \frac{11 C_h(1 + \log K_1)}{\ell} + \frac{11 C_h \log(2N)}{j\,\ell}$. \emph{Large moduli ($d > B$):} for $1 \le n < 2N$, splitting prime factors of $n$ at $4^j$ gives $4^{\omega(n)} \le 4^{4^j + 1}(2N)^{1/j}$, so $\sum_{d \mid n,\, 3 \nmid d,\, d > B} h(d) \le \frac{1}{B}\prod_{p \mid n,\, p > 2}(1 + \frac{p}{p - 2}) \le \frac{4^{\omega(n)}}{B} \le \frac{4^{4^j + 1}}{K_1} < \frac{\varepsilon}{80}$ (\texttt{LkG.\allowbreak rankin\_\allowbreak tail}). Since $\frac{\log(2N)}{\ell(N)} \to \log 2$, for large $N$ both $d \le B$ error terms are $< \frac{\varepsilon}{160}$ and the retained error $\frac{1}{\ell}\sum_{d \in \mathcal{M}} h(d)(16 o'_d + 4)$ is $< \frac{\varepsilon}{40}$; multiplying $< \frac{\varepsilon}{20}$ by $\sum |\gamma_m|\lambda_m(N) \le 20$ and applying~\eqref{eq:joint-vs-extra} proves Proposition~\ref{prop:signed-series} (\texttt{Goldbach.\allowbreak lk4\_\allowbreak signed\_\allowbreak series\_\allowbreak of}).
+\end{proof}
+
+\subsection{Assembly and proof of Theorems~\ref{thm:quant} and~\ref{thm:main}}
+\label{subsec:assembly}
+
+Define the combined pair cost and class margins ($t \in \{0, 2\}$):
+\begin{equation}
+\label{eq:margin4-def}
+\begin{aligned}
+  \mathrm{pairCost}_4 &:= A\,\mathrm{sameConstant}\!\left(\tfrac{1}{5}\right)
+    + B\,\mathrm{mixConstant}\!\left(\tfrac{1}{5}\right), \\
+  \operatorname{margin}_4(t) &:= 2 C_2\,\mathrm{mainFloor}_4(t) - \mathrm{pairCost}_4.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Positivity of the certified class margins]
+\label{lem:margin}
+Both class margins satisfy $\operatorname{margin}_4(0) > \frac{1}{100}$ and $\operatorname{margin}_4(2) > \frac{1}{100}$.
+\end{lemma}
+
+\begin{proof}
+Write $\operatorname{margin}_4(t) = 2 C_2\,\mathcal{B}(t) - A(1 + \frac{1}{25})(1 - \beta_4)\log 2$, where $3A(1 + \frac{1}{25}) = \frac{15171}{31250}$ and $3\bigl(A(1 + \frac{1}{25}) - B(1 - \frac{1}{25})\bigr) = \frac{9357}{125000}$ give $\mathcal{B}(t) = \mathrm{certMain}(t) - \mathrm{tailCoef}(t)(\sigma - \mathrm{retained}_4) - \frac{15171}{31250}\sigma + \frac{9357}{125000}\sigma_{\mathrm{odd}}$. Since $\mathcal{B}(t)$ decreases in $\sigma$ and increases in $\sigma_{\mathrm{odd}}$, substituting $\sigma < \frac{1952}{1000}$ and $\sigma_{\mathrm{odd}} \ge \frac{27}{50}$ (Lemma~\ref{lem:order-sums}) gives $\mathcal{B}(0) > 0.053165 > 0$ and $\mathcal{B}(2) > 0.057872 > 0$; substituting $C_2 > \frac{6601}{10000}$ and $\log 2 < \frac{694}{1000}$ (Lemma~\ref{lem:constants}(i)) yields $\operatorname{margin}_4(0) > 0.014025 > \frac{1}{100}$ and $\operatorname{margin}_4(2) > 0.020238 > \frac{1}{100}$ (\texttt{Goldbach.\allowbreak lk4\_\allowbreak margin\_\allowbreak of}).
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:quant} and~\ref{thm:main}]
+{\emergencystretch=1.5em We expand $\Lambda_W = g_W + f_W$ inside $T_W(N)$, evaluate the model and mixed terms via Table~\ref{tab:class-corr}, Lemma~\ref{lem:constants}(ii), and Lemma~\ref{lem:selberg-weights}(ii), split the centered integral at $\operatorname{region}_2(\mathtt{facets},\allowbreak 1 + 10^{-4})$, and remove proper prime powers at a fixed tolerance.\par}
+
+Let $N = 2X \in \N$ be even with $\ell = \ell(N) \ge 1$, $\kappa := \kappa(N)$ ($\kappa^2 = \frac{1}{25}$), and $D := \mathcal{D}(N)$.
+
+\emph{Step 1: Bilinear expansion.} Substituting $\Lambda_W *_N \Lambda_W = g_W *_N g_W + 2 f_W *_N g_W + f_W *_N f_W$ and Fourier orthogonality $\mathrm{patCount}(N, m, f_W *_N f_W) = \ell^{\deg m}\int_{\T} F_W^2\, m(u, v)e(-N\alpha)\,d\alpha \in \R$ gives
+\[
+  T_W(N) = S_{gg}(N) + 2 S_{fg}(N)
+    + \ell^4 \operatorname{Re}\int_{\T} F_W(\alpha)^2 \psi_D\bigl(u(\alpha), v(\alpha)\bigr) e(-N\alpha)\,d\alpha,
+\]
+where $S_{vw}(N) := \sum_{(m, \gamma_m) \in D} \gamma_m \ell^{4 - \deg m}\,\mathrm{patCount}(N, m, v *_N w)$ (\texttt{Goldbach.\allowbreak lk4\_\allowbreak expansion\_\allowbreak of}).
+
+\emph{Step 2: Model and mixed terms.} Every target $n$ of $D$ is an even integer in $[1, 2N)$ with $|n - N| \le 4\cdot 2^\ell \le \frac{N}{4\log^2 N}$. Its convolution interval $\mathcal{I}_{N, n}$ has exact length $L_{N, n} = N - |n - (N + 1)|$, so $|L_{N, n} - N| \le \frac{N}{4\log^2 N} + 1$. Summing the additive column of Table~\ref{tab:class-corr} at $R_2(X)$ against $W_\kappa(t)W_\kappa(n - t)$ and applying Lemma~\ref{lem:constants}(ii) (Proposition~\ref{prop:char-major}(ii) via~\cite{Alpoge2026,GRHLean2026} enters $\Lambda$--$g_2$, while $\tau(3n)(R_2 + 1)^{-1/4} \ll X^{1/24 - \beta_4/4} = o(1)$) gives $(g_W *_N g_W)(n) = L_{N, n}\cdot 2 C_2\,\mathrm{series}_W(\kappa, n) + o(N)$ and $(f_W *_N g_W)(n) = o(N)$ uniformly over all targets of $D$, since $\frac{1}{3}(1 + \frac{5}{4})\cdot\frac{2}{3}\Sing(3n) = \frac{1}{2}\Sing(3n) = 2 C_2\sum_{d \mid n,\, 3 \nmid d} h(d)$. By Lemma~\ref{lem:selberg-weights}(ii), $\mathrm{series}_W(\kappa, n) \ll \sum_{d=1}^{2N} h(d) = O(\log(2N))$, so replacing $L_{N, n}$ by $N$ costs $O(N/\log N) = o(N)$ uniformly, yielding $S_{gg}(N) = N\ell^4 \cdot 2 C_2\,\mathrm{signedMean}_4(\kappa, D, N) + o(N\ell^4)$ and $S_{fg}(N) = o(N\ell^4)$ (\texttt{Goldbach.\allowbreak lk4\_\allowbreak model\_\allowbreak main\_\allowbreak of}, \texttt{lk4\_\allowbreak mixed\_\allowbreak of}).
+
+{\emergencystretch=1.5em\emph{Step 3: Centered integral.} Split $\T$ into $\Omega := \{\alpha\in\T:\allowbreak(u(\alpha),\allowbreak v(\alpha))\in\allowbreak\operatorname{region}_2(\mathtt{facets},\allowbreak 1+10^{-4})\}$ and $\mathrm{bad}_2(\mathtt{facets},\allowbreak 1 + 10^{-4},\allowbreak N, 0)$. On $\Omega$, Lemma~\ref{lem:majorant}(ii) gives $|\psi_D| \le P$, and $A > B > 0$ implies $P \ge 0$ everywhere on $\C^2$, so $\int_\Omega |F_W|^2 P \le A\,\mathcal{E}_{\mathrm{same}}(\kappa, X) + B\,\mathcal{E}_{\mathrm{mix}}(\kappa, X)$. On $\mathrm{bad}_2$, the bound $|u|+|v|\le1$ gives $|\psi_D(u,v)| \le \sum |\gamma_m| = \frac{13277797}{10^6} < 14$, so Lemma~\ref{lem:cw-facets} and Corollary~\ref{cor:outside-mass} give $\int_{\mathrm{bad}_2} |F_W|^2|\psi_D| = o(N)$ (\texttt{Goldbach.\allowbreak lk4\_\allowbreak cen\allowbreak tered\_\allowbreak cost\_\allowbreak of}). Proposition~\ref{prop:pair-energy} therefore bounds the centered term by $\bigl(\mathrm{pairCost}_4 + o(1)\bigr)N\ell^4$, and Proposition~\ref{prop:signed-series} proves Theorem~\ref{thm:quant}(i).\par}
+
+\emph{Step 4: Fixed tolerance and proper prime powers.} Fix the $N$-independent tolerance $\varepsilon_0 := \frac{1}{2}\min_{t \in \{0, 2\}}(\operatorname{margin}_4(t) - \frac{1}{100}) > 0$ (Lemma~\ref{lem:margin}). Applying Theorem~\ref{thm:quant}(i) at $\varepsilon = \varepsilon_0$ and Lemma~\ref{lem:majorant}(i) gives $R_4(N) \ge \frac{25}{36}T_W(N) \ge \frac{1}{144}N\ell^4$ eventually. For each $(\nu_1, \dots, \nu_4) \in \{1, \dots, \ell\}^4$ with $M = N - \sum_{i=1}^4 2^{\nu_i} \le N$, if $m_1 = p^k$ ($k \ge 2$) in $m_1 + m_2 = M$, then $p \le \sqrt{N}$, $m_2 = M - p^k$ is determined ($\Lambda(m_2) \le \log N$), and $\sum_{k \ge 2,\, p^k \le N} \Lambda(p^k) \le \log N$; doubling for the choice of slot bounds proper prime powers by $2\sqrt{N}\log^2 N \le 4\sqrt{N}\log^2 N$ per quadruple (\texttt{Goldbach.\allowbreak lk\_\allowbreak prime\_\allowbreak powers\_\allowbreak of}), so $R_4(N) - r_4(N) = o(N\ell^4)$. Since $\frac{1}{144} > \frac{5}{1000}$, $r_4(N) \ge \frac{5}{1000}N\ell^4$ eventually (\texttt{Goldbach.\allowbreak lk4\_\allowbreak quantitative\_\allowbreak of}, \texttt{lk4\_\allowbreak target\_\allowbreak of}), proving Theorems~\ref{thm:quant}(ii) and~\ref{thm:main}.
+\end{proof}
+
+\section{Formalization in Lean~4}
+\label{sec:lean}
+
+{\emergencystretch=3em
+The formalization in~\cite{GoldbachFrontier} (version~0.1.0) uses Lean~\texttt{v4.33.1}, Mathlib commit \texttt{0df444a3\allowbreak 60eaa60a\allowbreak b8c11dca\allowbreak 51a86af6\allowbreak 92955474}, and the vendored compact library~\cite{GRHLean2026} (commit \texttt{72fead10\allowbreak 2f663d5c\allowbreak 7a407964\allowbreak a13dc0cf\allowbreak 9d977207}), whose entry theorem \texttt{LFunction\_\allowbreak eq\_\allowbreak zero\_\allowbreak re} (\texttt{lean/\allowbreak vendor/\allowbreak grh-\allowbreak compact/\allowbreak src/\allowbreak Main.lean}) proves the predicate \texttt{Dirichlet\allowbreak LZeros\allowbreak OnLine} (\texttt{Statements.lean}): for every $N \in \N \setminus \{0\}$, $\chi \bmod N$, and $s \in \C$ with $0 < \operatorname{Re} s < 1$ and $L(s, \chi) = 0$, $\operatorname{Re} s = 1/2$.
+
+The two unconditional Lean declarations below, \texttt{linnik\_\allowbreak four\_\allowbreak pow\allowbreak ers\_\allowbreak grh\_\allowbreak uncon\allowbreak ditional} and \texttt{linnik\_\allowbreak four\_\allowbreak pow\allowbreak ers\_\allowbreak grh\_\allowbreak weighted\_\allowbreak uncon\allowbreak ditional} in namespace \texttt{Goldbach.\allowbreak Uncon\allowbreak ditional} (\texttt{lean/\allowbreak Goldbach/\allowbreak Uncon\allowbreak ditional/\allowbreak Com\allowbreak panions.lean}, re-exported by \texttt{lean/\allowbreak Goldbach/\allowbreak Uncon\allowbreak ditional.lean} and listed in \texttt{scripts/\allowbreak axioms.lean}), apply Alp\"oge's Dirichlet zero theorem \texttt{LFunction\_\allowbreak eq\_\allowbreak zero\_\allowbreak re}~\cite{Alpoge2026,GRHLean2026} to the general deduction in \texttt{lean/\allowbreak Goldbach/\allowbreak Linnik4.\allowbreak lean} (\texttt{Goldbach.\allowbreak linnik\_\allowbreak four\_\allowbreak pow\allowbreak ers\_\allowbreak grh} and \texttt{Goldbach.\allowbreak linnik\_\allowbreak four\_\allowbreak pow\allowbreak ers\_\allowbreak grh\_\allowbreak weighted}). The challenge file \texttt{lean/\allowbreak Goldbach/\allowbreak Challenge.lean} also records their statements as propositions. Table~\ref{tab:lean-defs} summarizes the Lean declarations and project conventions; they correspond mathematically to Theorems~\ref{thm:main} and~\ref{thm:quant} and equations~\eqref{eq:ell-scale}--\eqref{eq:r4-def}, \eqref{eq:TW-def}, and~\eqref{eq:margin4-def}.\par}
+The default build of the public repository~\cite{GoldbachFrontier} (version~0.1.0) completed with Lean~\texttt{v4.33.1} on 29~November 2026. All 6{,}675 modules in that build, including the certificate modules used here, compiled with no failures or blocked modules. On the rebuilt environment both declarations were reported to depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. On the development tree the same theorems were checked in the cumulative kernel-checking streams described in \texttt{VERIFY.md}, and the component certificates were replayed in a fresh kernel. A fresh-kernel replay of the two four-powers declarations on the public tree was started on 29~November 2026 and stopped at a time limit before it finished; no completed replay of them is recorded for the public tree.
+
+\begin{table}[ht]
+\centering
+\caption{Main Lean~4 declarations and conventions in~\cite{GoldbachFrontier} (\texttt{lean/Goldbach/*}).}
+\label{tab:lean-defs}
+\smallskip
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.2cm}p{4.7cm}p{4.7cm}}
+\hline
+\raggedright Paper item & \raggedright Lean~4 declaration (module) & \raggedright Convention notes \tabularnewline
+\hline
+\raggedright Theorem~\ref{thm:main} & \raggedright \texttt{Uncon\allowbreak ditional.\allowbreak linnik\_\allowbreak four\_\allowbreak powers\_\allowbreak grh\_\allowbreak uncon\allowbreak ditional} (\texttt{Uncon\allowbreak ditional/\allowbreak Com\allowbreak panions.lean}) & \raggedright Quantifies $N_0, N, p, q, \nu_i : \N$ with $\nu_i \ge 1$ and exact $\N$-addition \tabularnewline
+\raggedright Theorem~\ref{thm:quant} & \raggedright \texttt{Uncon\allowbreak ditional.\allowbreak linnik\_\allowbreak four\_\allowbreak powers\_\allowbreak grh\_\allowbreak weighted\_\allowbreak uncon\allowbreak ditional} (\texttt{Com\allowbreak panions.lean}) & \raggedright Conjunction of \texttt{Filter.atTop} margin bound and $N_0 : \N$ count \tabularnewline
+\raggedright $\ell(N)$, $\operatorname{scale}(N)$ & \raggedright \texttt{Linnik.ell}, \texttt{Linnik.scale} (\texttt{LinnikDefs.lean}) & \raggedright $\N$-floor $\lfloor \cdot \rfloor_+$; equals $0$ for $N < 3$ \tabularnewline
+\raggedright $r_4(N)$ & \raggedright \texttt{Linnik.primeCount N 4} (\texttt{LinnikDefs.lean}) & \raggedright \texttt{Fin 4 -> Fin (ell N)} shifted $+1$; $\N$-subtraction exact for $\ell \ge 1$ \tabularnewline
+\raggedright $T_W(N)$, $\operatorname{cls}$, $\operatorname{margin}_4(t)$ & \raggedright \texttt{Linnik4.TW}, \texttt{Linnik4.cls}, \texttt{Linnik4.margin4} (\texttt{Linnik4Defs.lean}) & \raggedright Uses \texttt{kapOf N}, \texttt{designOf N}; $\operatorname{cls}(N) = 0$ if $3 \mid N$, else $2$ \tabularnewline
+\hline
+\end{tabular}}
+\end{table}
+
+\appendix
+
+\section{Hyperbolic-cut Fourier decoupling}
+\label{app:decoupling}
+
+\begin{lemma}[Discrete Fourier expansion of the hyperbolic cutoff]
+\label{lem:cutoff-modes}
+Let $B \ge 0$ and $Z \ge 1$ be integers, and put $U := 2Z + 1$ and $w_{Z, h} := \frac{2}{1 + \min(h, U - h)}$ ($0 \le h < U$). For every integer $k\ge1$, there exist $\hat\iota_k(h) \in \C$ ($0 \le h < U$) such that $\mathbf{1}_{kn \le B} = \sum_{h=0}^{2Z} \hat\iota_k(h)\, e\!\left(\frac{hn}{2Z + 1}\right)$ for all integers $n\in[Z,2Z)$, $|\hat\iota_k(h)| \le w_{Z, h}$ for all $0 \le h < U$, and $\sum_{h=0}^{2Z} w_{Z, h} \le 6\bigl(1 + \log(2Z + 1)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Put $v := \min(2Z, \lfloor B/k \rfloor) \in [0, 2Z]$ (so $v < U$), and define $\hat\iota_k(h) := \frac{1}{U} \sum_{l=0}^v e(-lh/U)$ for $0 \le h < U$. For $n \in [Z, 2Z)$ and $0 \le l \le v$, $|n - l| < U$, so $\sum_{h=0}^{U - 1} e\bigl(\frac{(n - l)h}{U}\bigr) = U\,\mathbf{1}_{l = n}$ gives $\sum_{h=0}^{U - 1} \hat\iota_k(h)e(hn/U) = \mathbf{1}_{n \le v} = \mathbf{1}_{kn \le B}$ (since $n < 2Z$). Next, $|\hat\iota_k(0)| = \frac{v + 1}{U} \le 1 < w_{Z, 0}$; for $1 \le h < U$, with $d := \min(h, U - h) \ge 1$, $|e(-h/U) - 1| = 2\sin(\pi d/U) \ge 4d/U$ gives $|\hat\iota_k(h)| \le \frac{1}{U}\cdot\frac{U}{2d} = \frac{1}{2d} \le \frac{2}{1 + d} = w_{Z, h}$ ($1 + d \le 4d$). Finally, $w_{Z, h} \le \frac{2}{h + 1} + \frac{2}{U - h}$ for $0 \le h < U$, summing to $\le 4\sum_{j=1}^U \frac{1}{j} \le 4(1 + \log U) \le 6(1 + \log U)$ (\texttt{Goldbach.\allowbreak Boxes.\allowbreak cutoff\_\allowbreak modes}).
+\end{proof}
+
+\section{Finite certificates and Lean~4 index}
+\label{app:certs}
+
+We distinguish the finite certificates checked by exact natural-number or rational kernel evaluation (\texttt{decide +kernel}, without floating-point hardware trust or \texttt{native\_\allowbreak decide}) from the analytic proofs in Sections~\ref{sec:primes}--\ref{sec:design} that invoke them. All certificate checkers and data files reside under \texttt{lean/Goldbach/} in~\cite{GoldbachFrontier} (version~0.1.0) and are indexed in Table~\ref{tab:certs}.
+
+\begin{table}[ht]
+\centering
+\caption{Kernel-checked finite certificates in~\cite{GoldbachFrontier} (\texttt{lean/Goldbach/*}).}
+\label{tab:certs}
+\smallskip
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.0cm}p{4.6cm}p{4.0cm}}
+\hline
+\raggedright Certified bound & \raggedright Checker and data modules & \raggedright Soundness theorem \tabularnewline
+\hline
+\raggedright $C_2 > \frac{6601}{10000}$ & \raggedright \texttt{LinnikConstants\allowbreak AuxCompute}, \texttt{LinnikConstants\allowbreak AuxTwin} & \raggedright \texttt{Goldbach.\allowbreak lk\_\allowbreak twin\_\allowbreak of} \tabularnewline
+\raggedright $\frac{69}{100} < \log 2 < \frac{694}{1000}$ & \raggedright \texttt{LinnikConstants\allowbreak AuxEstimates} & \raggedright \texttt{Linnik.\allowbreak log\_\allowbreak two\_\allowbreak lower}, \texttt{Linnik.\allowbreak log\_\allowbreak two\_\allowbreak upper} \tabularnewline
+\raggedright $\sigma < \frac{1952}{1000}$ & \raggedright \texttt{LinnikConstants\allowbreak AuxSampleCore}, \texttt{...OrderMoments0}--\texttt{3} ($64$ tiles) & \raggedright \texttt{Goldbach.\allowbreak lk\_\allowbreak order\_\allowbreak sum\_\allowbreak of} \tabularnewline
+\raggedright $\sigma_{\mathrm{odd}} \ge \frac{27}{50}$ & \raggedright \texttt{Linnik4PairsAuxOrder} ($6$ moduli) & \raggedright \texttt{Goldbach.\allowbreak lk4\_\allowbreak sigma\_\allowbreak odd\_\allowbreak of} \tabularnewline
+\raggedright \texttt{CWCert} on $6{,}456$ entries & \raggedright \texttt{Linnik4CWCore}, \texttt{Linnik4FacetData}, \texttt{Linnik4CWCheck01}--\texttt{08} ($8$ shards) & \raggedright \texttt{Linnik4.\allowbreak CW.\allowbreak lk4\_\allowbreak cw\_\allowbreak of} \tabularnewline
+\raggedright $|\psi_D| \le (1 - 10^{-5})P$ on $\mathcal{R}'$ & \raggedright \texttt{Linnik4MajorantCore}, \texttt{Linnik4Majorant}, \texttt{...Check01}--\texttt{18} ($18$ shards) & \raggedright \texttt{Linnik4.\allowbreak lk4\_\allowbreak majorant\_\allowbreak of} \tabularnewline
+\raggedright $\mathrm{certMain}(t)$, $\mathrm{retained}_4$, $\mathrm{tailCoef}(t)$ & \raggedright \texttt{Linnik4SeriesAuxPack}, \texttt{...AuxCert}, \texttt{Linnik4SeriesCheck01}--\texttt{02} ($26$ chunks) & \raggedright \texttt{Goldbach.\allowbreak lk4\_\allowbreak signed\_\allowbreak series\_\allowbreak of} \tabularnewline
+\raggedright $\operatorname{margin}_4(0)$ and $\operatorname{margin}_4(2) > \frac{1}{100}$ & \raggedright \texttt{Linnik4Assembly\allowbreak AuxCentered} & \raggedright \texttt{Goldbach.\allowbreak lk4\_\allowbreak margin\_\allowbreak of} \tabularnewline
+\hline
+\end{tabular}}
+\end{table}
+
+The three large certificates use the following exact encodings:
+\begin{enumerate}
+  \item {\emergencystretch=1.5em\emph{Collatz--Wielandt certificate}, in modules \texttt{Linnik4\allowbreak CWCore.lean} and \texttt{Linnik4\allowbreak CW.lean}. Signed and Gaussian integers are represented as $\N$-difference pairs \texttt{Z2} and \texttt{G4}. For each of the $1{,}614$ base half-spaces ($\tau_1 = (a_1, a_2)$ and $\tau_2 = (a_3, a_4)$ in $2^{-10}\Z^2$ with $|\tau_i| \le 4$, $b = b_{\mathrm{num}}/10^{15}$), the data supply positive test-function pairs $f_i(x) = d_i + |H_i(z)|^2$ ($z = e(x)$, $d_i \in \N \setminus \{0\}$, $\deg H_i \le 8$) and $\mu_i = m_i / 2^{40}$. With $D := 2^{220}\cdot 20!$ and $p := (\tau_{i,1} - i\tau_{i,2})/2$, Taylor bounds for the exponential and rate comparison give $\exp(2\operatorname{Re}(pz)) = |e^{pz}|^2 \le E^+_{\tau_i}(z) := |S_{20}(pz)|^2 + 2^{-39}$ (where $S_{20}(w):=\sum_{r=0}^{20}w^r/r!$ and the error in the squared modulus is at most $2^{-39}$ for $|w|\le2$) and check $(m_1 m_2)^{100} 2^{67} L_{\mathrm{den}}^{100} \le L_{\mathrm{num}}^{100} 2^{8000}$ where $L_{\mathrm{num}}/L_{\mathrm{den}} = \sum_{r=0}^{31} (2b)^r / r! \le e^{2b}$. Positivity of $m_1 D^2 f_1 - 2^{40} L_0(D^2 E^+_{\tau_1} f_2) = 2^e(d + |H(z)|^2) + R(z)$ (and symmetrically for $f_2$) is verified via $d \ge 1$ and $2\sum_k |\widehat R_k|_1 \le 2^e d$.\par}
+  \item \emph{Polytope majorant certificate}, in modules \texttt{Linnik4\allowbreak Majorant\allowbreak Core.lean} and \texttt{Linnik4\allowbreak Majorant.lean}. On $x' = s\cdot y$ ($s = \|x'\|_\infty$, $\operatorname{Im}(u+v) \ge 0$), each chart facet has integer normal $1024(a_1 + a_3, a_2 + a_4, a_1 - a_3, a_2 - a_4)$ and upward-rounded offset $\lceil b(1 + 10^{-4})2^{40} \rceil$ (\texttt{Linnik4\allowbreak Facet\allowbreak Data.lean}, lines 1731--1759). Write $y=(\operatorname{Re}W,\operatorname{Im}W,\operatorname{Re}V,\operatorname{Im}V)$ and $(u,v)=(s(W+V)/2,s(W-V)/2)$. For $s>0$ the checker polynomials \texttt{qval} and \texttt{pval}, evaluated at the chart coordinates scaled by $U=2^{25}$, equal $s^{-2}\psi_{\mathcal D_4}(u,v)$ and $(1-10^{-5})s^{-2}P(u,v)$, respectively, each multiplied by $1600000000000\,U^6$. Across $7$ cube faces, the $18$ shard files check $597$ subtrees in $351$ chunks and the $7$ skeleton trees add $140$ clips, totaling $85{,}417$ clips and $142{,}734$ leaves: $1{,}095$ \texttt{out} leaves (violating a facet), $31{,}374$ \texttt{leafA} leaves ($s_{\mathrm{hi}} < 1$ and Taylor-model $\sup|\mathtt{qval}| \le \inf\mathtt{pval}$), and $110{,}265$ \texttt{leafB} leaves ($s_{\mathrm{hi}}<1$ and a nonnegative lower bound for $\mathtt{pval}^2-|\mathtt{qval}|^2$ using the tangent plane, the Taylor upper bound and subtraction of nonnegative multiples of facet slacks).
+  \item \emph{Weighted singular-series certificate}, in \texttt{Linnik4\allowbreak Series\allowbreak Aux\allowbreak Pack.lean} and \texttt{Linnik4\allowbreak Series\allowbreak Aux\allowbreak Cert.lean}. For each $d\in\mathcal M$, \texttt{modOK} verifies that $d$ is the product of the listed distinct primes greater than $3$ and that the supplied integer period $p_d>0$ satisfies $2^{p_d}\equiv1\pmod d$. This gives $h(d)=\prod_{p\mid d}(p-2)^{-1}$ and $\ord_d(2)\mid p_d$. Packed bit-lane cyclic convolutions modulo $2^{Wd}-1$ with $W=96$ evaluate all coset convolutions over $\Z / d\Z$; on grid $10^{18}$ (rounded down to $10^{-12}$), $26$ chunks verify the retained-mass lower bound $\mathrm{retained}_4 = \frac{1929457926362}{10^{12}}$ and evaluate the modulo-$5{,}005$ joint minimum using contributions from its $16$ divisors across all $5{,}005$ residues plus the $594$ individual minima over $\Z / d\Z$, certifying the class lower bounds $\mathrm{certMain}(0) = \frac{965203173948}{10^{12}}$ and $\mathrm{certMain}(2) = \frac{970097235864}{10^{12}}$.
+\end{enumerate}
+
+\subsection*{Routes that failed}
+The repository contains a ledger~\cite{GoldbachLedger} of the routes we tried that did not work: estimates that
+turned out to be false, each with its counterexample; methods with a proved limitation; and steps that remain
+unproved. Each entry has a stable identifier, gives the reason for the failure, and says where the route might be
+reopened. The entries have not been refereed to the standard of this paper. The ledger will be extended in place.
+
+\section*{Acknowledgments}
+
+The contributions of the AI systems Claude (Anthropic), Gemini (Google) and GPT (OpenAI) are described in the
+statement that follows the abstract.
+
+This work rests on the Lean~4 proof assistant and its kernel, and on Mathlib, the library of formalized mathematics
+maintained by the Lean community; every line of our formal development depends on the work of its contributors.
+It rests equally on the formal proof of the Riemann hypothesis for Dirichlet $L$-functions
+\cite{Alpoge2026,GRHLean2026}, which we use as a theorem and import as Lean code, and on the formalization of the
+prime number theorem in arithmetic progressions in \cite{PrimeNumberTheoremAnd}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alpoge2026}
+Levent Alp\"oge, \emph{{L}ean development of the {R}iemann {H}ypothesis and of {GRH} for {D}irichlet {$L$}-functions, with {C}laude}, Note at \url{https://alpo.ge/remark.pdf}; source mirrored unchanged at \url{https://github.com/leanprover-community/riemann-hypothesis}, commit \texttt{40e56bab}, 2026. Mirror commit dated 20 November 2026.
+
+\bibitem{Davenport2000}
+Harold Davenport, \emph{Multiplicative number theory}, Third edition, Graduate Texts in Mathematics 74, Springer, New York, 2000. Revised and with a preface by Hugh L. Montgomery. Zbl 1002.11001.
+
+\bibitem{GoldbachFrontier}
+Andrew D. Droll, Claude, Gemini, and GPT, \emph{goldbach-frontier: {L}ean 4 proofs of bounds for the exceptional set in the binary {G}oldbach problem}, \url{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier}, 2026. Version 0.1.0, archived on Zenodo. \href{https://doi.org/10.5281/zenodo.24657047}{doi:10.5281/zenodo.24657047}.
+
+\bibitem{GoldbachLedger}
+Andrew D. Droll, Claude, Gemini, and GPT, \emph{Ledger of failed, blocked and unproved routes in the binary {G}oldbach problem}, \url{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/ledger/LEDGER-FAILED-ROUTES.md}, 2026. Part of \cite{GoldbachFrontier}. Extended in place; entry identifiers are stable.
+
+\bibitem{Gallagher1975}
+P. X. Gallagher, \emph{Primes and powers of 2}, Invent. Math. \textbf{29} (1975), no.~2, 125--142. \href{https://doi.org/10.1007/BF01390190}{doi:10.1007/BF01390190}.
+
+\bibitem{GRHLean2026}
+\emph{{GRH} for {D}irichlet {$L$}-functions, in {L}ean 4: readable and compact editions}, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead10}, 2026. A shorter version of the preceding development; Apache License 2.0, Copyright 2026 Anthropic, PBC.
+
+\bibitem{HeathBrown1982}
+D. R. Heath-Brown, \emph{Prime numbers in short intervals and a generalized {V}aughan identity}, Canad. J. Math. \textbf{34} (1982), no.~6, 1365--1377. \href{https://doi.org/10.4153/CJM-1982-095-9}{doi:10.4153/CJM-1982-095-9}.
+
+\bibitem{HeathBrownPuchta2002}
+D. R. Heath-Brown and J.-C. Puchta, \emph{Integers represented as a sum of primes and powers of two}, Asian J. Math. \textbf{6} (2002), no.~3, 535--566. \href{https://doi.org/10.4310/AJM.2002.v6.n3.a7}{doi:10.4310/AJM.2002.v6.n3.a7}.
+
+\bibitem{JohnstonTrudgian2026}
+Daniel R. Johnston and Tim Trudgian, \emph{An update on the {L}innik--{G}oldbach problem}, arXiv:2605.17825, 2026.
+
+\bibitem{Li2000linnik}
+Hongze Li, \emph{The number of powers of 2 in a representation of large even integers by sums of such powers and of two primes}, Acta Arith. \textbf{92} (2000), no.~3, 229--237. Zbl 0952.11022.
+
+\bibitem{Li2001linnik}
+Hongze Li, \emph{The number of powers of 2 in a representation of large even integers by sums of such powers and of two primes. {II}}, Acta Arith. \textbf{96} (2001), no.~4, 369--379. Zbl 0973.11088.
+
+\bibitem{LiLiu2026linnik}
+Huixi Li and Zhixin Liu, \emph{$6$ powers of $2$ in the {L}innik--{G}oldbach problem}, arXiv:2610.15784, 2026.
+
+\bibitem{Linnik1951}
+Yu. V. Linnik, \emph{Prime numbers and powers of two}, Trudy Mat. Inst. Steklov. \textbf{38} (1951), 152--169. In Russian. Zbl 0049.31402.
+
+\bibitem{Linnik1953}
+Yu. V. Linnik, \emph{Addition of prime numbers with powers of one and the same number}, Mat. Sb. (N.S.) \textbf{32(74)} (1953), 3--60. In Russian. Zbl 0051.03402.
+
+\bibitem{LiuLiuWang1998I}
+Jianya Liu, Ming-Chit Liu, and Tianze Wang, \emph{The number of powers of 2 in a representation of large even integers {I}}, Sci. China Ser. A \textbf{41} (1998), no.~4, 386--398. \href{https://doi.org/10.1007/BF02879030}{doi:10.1007/BF02879030}.
+
+\bibitem{LiuLiuWang1998II}
+Jianya Liu, Ming-Chit Liu, and Tianze Wang, \emph{The number of powers of 2 in a representation of large even integers {II}}, Sci. China Ser. A \textbf{41} (1998), no.~12, 1255--1271. \href{https://doi.org/10.1007/BF02882266}{doi:10.1007/BF02882266}.
+
+\bibitem{LiuLiuWang1999}
+Jianya Liu, Ming-Chit Liu, and Tianze Wang, \emph{On the almost {G}oldbach problem of {L}innik}, J. Th\'eor. Nombres Bordeaux \textbf{11} (1999), no.~1, 133--147. Zbl 0979.11051.
+
+\bibitem{PintzRuzsa2003}
+J. Pintz and I. Z. Ruzsa, \emph{On {L}innik's approximation to {G}oldbach's problem, {I}}, Acta Arith. \textbf{109} (2003), no.~2, 169--194. \href{https://doi.org/10.4064/aa109-2-6}{doi:10.4064/aa109-2-6}.
+
+\bibitem{PintzRuzsa2020}
+J. Pintz and I. Z. Ruzsa, \emph{On {L}innik's approximation to {G}oldbach's problem. {II}}, Acta Math. Hungar. \textbf{161} (2020), no.~2, 569--582. \href{https://doi.org/10.1007/s10474-020-01077-8}{doi:10.1007/s10474-020-01077-8}.
+
+\bibitem{PrimeNumberTheoremAnd}
+\emph{{PrimeNumberTheoremAnd}}, \url{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}, commit \texttt{55270df8}. Apache License 2.0.
+
+\bibitem{Wang1999}
+Tianze Wang, \emph{On {L}innik's almost {G}oldbach theorem}, Sci. China Ser. A \textbf{42} (1999), no.~11, 1155--1172. Zbl 0978.11054.
+
+\end{thebibliography}
+
+\end{document}

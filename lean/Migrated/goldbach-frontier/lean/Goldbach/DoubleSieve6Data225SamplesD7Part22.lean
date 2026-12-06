@@ -1,0 +1,76 @@
+import Goldbach.DoubleSieve6Data225SampleSplit
+
+namespace Goldbach.DS6.Finite
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+
+def compactSamplesD7Chunk043 : List (CompactSampleData 7) := [
+  ⟨⟨![26176, 26252, 27285, 27636, 27912, 28907, 30232], 54⟩, ⟨⟨34360000000, 34440000000⟩, ⟨35666666648, 36057777658⟩, ⟨34720000000, 34480000000⟩, ⟨34720000000, 33688889090⟩⟩⟩]
+
+theorem compactSamplesD7Chunk043_component0_pos : compactSamplesD7Chunk043.all (·.checkSplitLane 0 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component0_neg : compactSamplesD7Chunk043.all (·.checkSplitLane 0 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component0 : compactSamplesD7Chunk043.all (·.checkComponent 0) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk043_component0_pos) (compactLaneCheck_of_split compactSamplesD7Chunk043_component0_neg)
+
+theorem compactSamplesD7Chunk043_component1_pos : compactSamplesD7Chunk043.all (·.checkSplitLane 1 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component1_neg : compactSamplesD7Chunk043.all (·.checkSplitLane 1 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component1 : compactSamplesD7Chunk043.all (·.checkComponent 1) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk043_component1_pos) (compactLaneCheck_of_split compactSamplesD7Chunk043_component1_neg)
+
+theorem compactSamplesD7Chunk043_component2_pos : compactSamplesD7Chunk043.all (·.checkSplitLane 2 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component2_neg : compactSamplesD7Chunk043.all (·.checkSplitLane 2 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component2 : compactSamplesD7Chunk043.all (·.checkComponent 2) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk043_component2_pos) (compactLaneCheck_of_split compactSamplesD7Chunk043_component2_neg)
+
+theorem compactSamplesD7Chunk043_component3_pos : compactSamplesD7Chunk043.all (·.checkSplitLane 3 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component3_neg : compactSamplesD7Chunk043.all (·.checkSplitLane 3 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk043_component3 : compactSamplesD7Chunk043.all (·.checkComponent 3) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk043_component3_pos) (compactLaneCheck_of_split compactSamplesD7Chunk043_component3_neg)
+
+theorem compactSamplesD7Chunk043_checked : compactSamplesD7Chunk043.all CompactSampleData.check = true :=
+  compactSampleChecks_of_components compactSamplesD7Chunk043_component0 compactSamplesD7Chunk043_component1 compactSamplesD7Chunk043_component2 compactSamplesD7Chunk043_component3
+
+def compactSamplesD7Chunk044 : List (CompactSampleData 7) := [
+  ⟨⟨![23139, 23206, 24221, 24688, 24955, 25755, 26836], 48⟩, ⟨⟨34400000000, 34440000000⟩, ⟨35706666648, 36057777658⟩, ⟨34720000000, 34450000000⟩, ⟨34720000000, 33684444646⟩⟩⟩]
+
+theorem compactSamplesD7Chunk044_component0_pos : compactSamplesD7Chunk044.all (·.checkSplitLane 0 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component0_neg : compactSamplesD7Chunk044.all (·.checkSplitLane 0 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component0 : compactSamplesD7Chunk044.all (·.checkComponent 0) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk044_component0_pos) (compactLaneCheck_of_split compactSamplesD7Chunk044_component0_neg)
+
+theorem compactSamplesD7Chunk044_component1_pos : compactSamplesD7Chunk044.all (·.checkSplitLane 1 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component1_neg : compactSamplesD7Chunk044.all (·.checkSplitLane 1 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component1 : compactSamplesD7Chunk044.all (·.checkComponent 1) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk044_component1_pos) (compactLaneCheck_of_split compactSamplesD7Chunk044_component1_neg)
+
+theorem compactSamplesD7Chunk044_component2_pos : compactSamplesD7Chunk044.all (·.checkSplitLane 2 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component2_neg : compactSamplesD7Chunk044.all (·.checkSplitLane 2 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component2 : compactSamplesD7Chunk044.all (·.checkComponent 2) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk044_component2_pos) (compactLaneCheck_of_split compactSamplesD7Chunk044_component2_neg)
+
+theorem compactSamplesD7Chunk044_component3_pos : compactSamplesD7Chunk044.all (·.checkSplitLane 3 true) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component3_neg : compactSamplesD7Chunk044.all (·.checkSplitLane 3 false) = true := by decide +kernel
+
+theorem compactSamplesD7Chunk044_component3 : compactSamplesD7Chunk044.all (·.checkComponent 3) = true :=
+  compactComponentChecks_of_lanes (compactLaneCheck_of_split compactSamplesD7Chunk044_component3_pos) (compactLaneCheck_of_split compactSamplesD7Chunk044_component3_neg)
+
+theorem compactSamplesD7Chunk044_checked : compactSamplesD7Chunk044.all CompactSampleData.check = true :=
+  compactSampleChecks_of_components compactSamplesD7Chunk044_component0 compactSamplesD7Chunk044_component1 compactSamplesD7Chunk044_component2 compactSamplesD7Chunk044_component3
+
+end Goldbach.DS6.Finite

@@ -1,0 +1,223 @@
+import Goldbach.DoubleSieve6ChambersAssembly
+import Goldbach.DoubleSieve7Data150Tables
+import Goldbach.DoubleSieve7Data150MassD4Part002
+
+namespace Goldbach.DS7.Finite
+
+open DS6 DS6.Finite
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+
+def w150D4Packet0031 : List (ChamberPacket 3) := [
+  ⟨⟨⟨![1826, 2706, 4466, 5402], 4⟩, [⟨![456, 676, 1116, 1352], 1⟩, ⟨![456, 678, 1116, 1350], 1⟩, ⟨![456, 676, 1118, 1350], 1⟩, ⟨![458, 676, 1116, 1350], 1⟩], [![0, 1, 2, 3]], []⟩,
+    [[]],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨74, by decide⟩],
+    22835960446106933409246814021129881897531408384⟩,
+  ⟨⟨⟨![5512, 7276, 11509, 11703], 10⟩, [⟨![660, 676, 1132, 1132], 1⟩, ⟨![524, 676, 1200, 1200], 1⟩, ⟨![456, 744, 1200, 1200], 1⟩, ⟨![456, 786, 1158, 1200], 1⟩, ⟨![486, 786, 1128, 1200], 1⟩, ⟨![596, 676, 1128, 1200], 1⟩, ⟨![456, 786, 1179, 1179], 1⟩, ⟨![558, 786, 1128, 1128], 1⟩, ⟨![660, 684, 1128, 1128], 1⟩, ⟨![660, 676, 1128, 1136], 1⟩], [![0, 1, 2, 3], ![0, 1, 3, 4], ![0, 1, 5, 4], ![0, 6, 2, 3], ![0, 6, 3, 4], ![0, 6, 7, 4], ![0, 8, 5, 4], ![0, 8, 7, 4], ![0, 8, 9, 5]], [
+      ⟨⟨![⟨0, 55⟩, ⟨0, 76⟩, ⟨0, 110⟩], ⟨0, 212196⟩⟩, [0], [1]⟩,
+      ⟨⟨![⟨0, 35⟩, ⟨0, 53⟩, ⟨0, 70⟩], ⟨0, 138168⟩⟩, [0], [2]⟩,
+      ⟨⟨![⟨2, 0⟩, ⟨3, 0⟩, ⟨3, 0⟩], ⟨6744, 0⟩⟩, [0, 1, 2], [3]⟩,
+      ⟨⟨![⟨55, 0⟩, ⟨89, 0⟩, ⟨55, 0⟩], ⟨158724, 0⟩⟩, [0, 1, 2], [4, 5]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 16⟩], ⟨0, 16776⟩⟩, [0, 1, 2], [6, 7, 8]⟩,
+      ⟨⟨![⟨0, 55⟩, ⟨0, 91⟩, ⟨0, 110⟩], ⟨0, 222336⟩⟩, [1], [2]⟩,
+      ⟨⟨![⟨55, 0⟩, ⟨102, 0⟩, ⟨0, 0⟩], ⟨105252, 0⟩⟩, [3], [4, 5]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 51⟩], ⟨0, 57072⟩⟩, [3], [6, 7, 8]⟩,
+      ⟨⟨![⟨935, 0⟩, ⟨1499, 0⟩, ⟨550, 0⟩], ⟨2253024, 0⟩⟩, [4], [5]⟩,
+      ⟨⟨![⟨0, 0⟩, ⟨0, 2⟩, ⟨0, 55⟩], ⟨0, 63612⟩⟩, [4, 5], [6, 7, 8]⟩,
+      ⟨⟨![⟨17, 0⟩, ⟨29, 0⟩, ⟨58, 0⟩], ⟨96480, 0⟩⟩, [6], [7]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨0, 8⟩, ⟨0, 16⟩], ⟨0, 22860⟩⟩, [6], [8]⟩,
+      ⟨⟨![⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 2⟩], ⟨0, 2940⟩⟩, [7], [8]⟩]⟩,
+    [[0, 1, 2, 3, 3, 4, 4, 4], [5, 2, 3, 3, 4, 4, 4], [2, 3, 3, 4, 4, 4], [6, 6, 7, 7, 7], [8, 9, 9, 9], [9, 9, 9], [10, 11], [12], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨75, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨76, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨77, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨78, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨79, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨80, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨81, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨82, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨83, by decide⟩],
+    22835960446106933369632733649441428630230073344⟩,
+  ⟨⟨⟨![3886, 5806, 9270, 9838], 8⟩, [⟨![456, 676, 1128, 1340], 1⟩, ⟨![524, 676, 1200, 1200], 1⟩, ⟨![456, 786, 1158, 1200], 1⟩, ⟨![486, 786, 1128, 1200], 1⟩, ⟨![456, 744, 1200, 1200], 1⟩, ⟨![596, 676, 1128, 1200], 1⟩, ⟨![456, 786, 1128, 1230], 1⟩, ⟨![456, 676, 1200, 1268], 1⟩], [![0, 1, 2, 3], ![0, 1, 4, 2], ![0, 1, 5, 3], ![0, 6, 2, 3], ![0, 7, 1, 4]], [
+      ⟨⟨![⟨0, 198⟩, ⟨0, 51⟩, ⟨187, 0⟩], ⟨86172, 0⟩⟩, [0], [1]⟩,
+      ⟨⟨![⟨198, 0⟩, ⟨0, 54⟩, ⟨0, 187⟩], ⟨0, 157152⟩⟩, [0], [2]⟩,
+      ⟨⟨![⟨0, 11⟩, ⟨3, 0⟩, ⟨0, 11⟩], ⟨0, 15396⟩⟩, [0, 1, 2], [3]⟩,
+      ⟨⟨![⟨0, 18⟩, ⟨0, 18⟩, ⟨17, 0⟩], ⟨0, 1200⟩⟩, [0, 1, 2], [4]⟩,
+      ⟨⟨![⟨18, 0⟩, ⟨0, 0⟩, ⟨0, 17⟩], ⟨0, 10968⟩⟩, [1], [2]⟩,
+      ⟨⟨![⟨0, 0⟩, ⟨0, 36⟩, ⟨55, 0⟩], ⟨37704, 0⟩⟩, [3], [4]⟩]⟩,
+    [[0, 1, 2, 3], [4, 2, 3], [2, 3], [5], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨84, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨85, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨86, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨87, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨88, by decide⟩],
+    22835960446106933369632733059145618271524421632⟩,
+  ⟨⟨⟨![1892, 2772, 4834, 4902], 4⟩, [⟨![456, 676, 1234, 1234], 1⟩, ⟨![524, 676, 1200, 1200], 1⟩, ⟨![456, 744, 1200, 1200], 1⟩, ⟨![456, 676, 1200, 1268], 1⟩], [![0, 1, 2, 3]], []⟩,
+    [[]],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨89, by decide⟩],
+    22835960446106933349825692430579533873138434048⟩,
+  ⟨⟨⟨![2580, 3510, 3570, 4740], 4⟩, [⟨![660, 900, 900, 1140], 1⟩, ⟨![660, 870, 870, 1200], 1⟩, ⟨![600, 900, 900, 1200], 1⟩, ⟨![660, 840, 900, 1200], 1⟩], [![0, 1, 2, 3]], []⟩,
+    [[]],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0010 w150MassD4Chunk0010_checked ⟨90, by decide⟩],
+    22835960403571638732551944687616844480748978176⟩,
+  ⟨⟨⟨![5832, 8454, 8766, 12948], 10⟩, [⟨![456, 900, 900, 1344], 1⟩, ⟨![456, 897, 897, 1350], 1⟩, ⟨![660, 786, 804, 1350], 1⟩, ⟨![564, 786, 900, 1350], 1⟩, ⟨![456, 894, 900, 1350], 1⟩, ⟨![660, 795, 795, 1350], 1⟩, ⟨![660, 786, 900, 1254], 1⟩, ⟨![660, 870, 870, 1200], 1⟩, ⟨![600, 900, 900, 1200], 1⟩, ⟨![660, 840, 900, 1200], 1⟩], [![0, 1, 2, 3], ![0, 1, 4, 3], ![0, 1, 2, 5], ![0, 6, 2, 3], ![0, 7, 8, 9], ![0, 6, 2, 5], ![0, 6, 7, 5], ![0, 6, 7, 9]], [
+      ⟨⟨![⟨0, 19⟩, ⟨0, 18⟩, ⟨18, 0⟩], ⟨0, 8664⟩⟩, [0], [1]⟩,
+      ⟨⟨![⟨3, 0⟩, ⟨34, 0⟩, ⟨0, 34⟩], ⟨1368, 0⟩⟩, [0], [2]⟩,
+      ⟨⟨![⟨19, 0⟩, ⟨18, 0⟩, ⟨19, 0⟩], ⟨41964, 0⟩⟩, [0, 1, 2], [3]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩], ⟨2256, 0⟩⟩, [0, 1, 2], [4]⟩,
+      ⟨⟨![⟨35, 0⟩, ⟨34, 0⟩, ⟨34, 0⟩], ⟨77160, 0⟩⟩, [0, 1, 2], [5, 6, 7]⟩,
+      ⟨⟨![⟨35, 0⟩, ⟨34, 0⟩, ⟨0, 34⟩], ⟨15960, 0⟩⟩, [1], [2]⟩,
+      ⟨⟨![⟨19, 0⟩, ⟨43, 0⟩, ⟨19, 0⟩], ⟨64464, 0⟩⟩, [3], [4]⟩,
+      ⟨⟨![⟨19, 0⟩, ⟨34, 0⟩, ⟨0, 0⟩], ⟨39264, 0⟩⟩, [3], [5, 6, 7]⟩,
+      ⟨⟨![⟨0, 5⟩, ⟨0, 17⟩, ⟨0, 17⟩], ⟨0, 32880⟩⟩, [4], [5, 6, 7]⟩,
+      ⟨⟨![⟨665, 0⟩, ⟨1190, 0⟩, ⟨102, 0⟩], ⟨1466040, 0⟩⟩, [5], [6]⟩,
+      ⟨⟨![⟨19, 0⟩, ⟨34, 0⟩, ⟨34, 0⟩], ⟨69864, 0⟩⟩, [5], [7]⟩,
+      ⟨⟨![⟨95, 0⟩, ⟨170, 0⟩, ⟨476, 0⟩], ⟨624720, 0⟩⟩, [6], [7]⟩]⟩,
+    [[0, 1, 2, 3, 4, 4, 4], [5, 2, 3, 4, 4, 4], [2, 3, 4, 4, 4], [6, 7, 7, 7], [8, 8, 8], [9, 10], [11], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨0, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨1, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨2, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨3, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨4, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨5, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨6, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨7, by decide⟩],
+    22835960403571638732551944097321034122043326464⟩,
+  ⟨⟨⟨![4914, 7494, 7770, 12222], 9⟩, [⟨![456, 897, 897, 1350], 1⟩, ⟨![660, 786, 786, 1368], 1⟩, ⟨![456, 888, 888, 1368], 1⟩, ⟨![456, 876, 900, 1368], 1⟩, ⟨![546, 786, 900, 1368], 1⟩, ⟨![660, 786, 804, 1350], 1⟩, ⟨![564, 786, 900, 1350], 1⟩, ⟨![456, 894, 900, 1350], 1⟩, ⟨![660, 795, 795, 1350], 1⟩], [![0, 1, 2, 3], ![0, 1, 3, 4], ![0, 5, 1, 4], ![0, 5, 6, 4], ![0, 7, 3, 4], ![0, 7, 6, 4], ![0, 5, 8, 1]], [
+      ⟨⟨![⟨74, 0⟩, ⟨17, 0⟩, ⟨119, 0⟩], ⟨155736, 0⟩⟩, [0], [1]⟩,
+      ⟨⟨![⟨37, 0⟩, ⟨31, 0⟩, ⟨37, 0⟩], ⟨77868, 0⟩⟩, [0, 1], [2, 3]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨1, 0⟩, ⟨7, 0⟩], ⟨7632, 0⟩⟩, [0, 1], [4, 5]⟩,
+      ⟨⟨![⟨37, 0⟩, ⟨34, 0⟩, ⟨34, 0⟩], ⟨77868, 0⟩⟩, [0, 1], [6]⟩,
+      ⟨⟨![⟨592, 0⟩, ⟨499, 0⟩, ⟨703, 0⟩], ⟨1348146, 0⟩⟩, [2], [3]⟩,
+      ⟨⟨![⟨0, 0⟩, ⟨1, 0⟩, ⟨37, 0⟩], ⟨34086, 0⟩⟩, [2, 3], [4, 5]⟩,
+      ⟨⟨![⟨37, 0⟩, ⟨68, 0⟩, ⟨0, 0⟩], ⟨77868, 0⟩⟩, [2, 3], [6]⟩,
+      ⟨⟨![⟨6, 0⟩, ⟨5, 0⟩, ⟨5, 0⟩], ⟨11706, 0⟩⟩, [4], [5]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 68⟩], ⟨0, 60540⟩⟩, [4, 5], [6]⟩]⟩,
+    [[0, 1, 1, 2, 2, 3], [1, 1, 2, 2, 3], [4, 5, 5, 6], [5, 5, 6], [7, 8], [8], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨8, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨9, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨10, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨11, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨12, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨13, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨14, by decide⟩],
+    22835960403571638732551943802173128942690500608⟩,
+  ⟨⟨⟨![3030, 4908, 5160, 8502], 6⟩, [⟨![456, 786, 786, 1572], 1⟩, ⟨![456, 786, 900, 1458], 1⟩, ⟨![456, 876, 900, 1368], 1⟩, ⟨![546, 786, 900, 1368], 1⟩, ⟨![660, 786, 786, 1368], 1⟩, ⟨![456, 888, 888, 1368], 1⟩], [![0, 1, 2, 3], ![0, 4, 2, 3], ![0, 4, 5, 2]], [
+      ⟨⟨![⟨19, 0⟩, ⟨19, 0⟩, ⟨0, 15⟩], ⟨11808, 0⟩⟩, [0], [1, 2]⟩,
+      ⟨⟨![⟨0, 0⟩, ⟨19, 0⟩, ⟨0, 15⟩], ⟨3144, 0⟩⟩, [1], [2]⟩]⟩,
+    [[0, 0], [1], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨15, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨16, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨17, by decide⟩],
+    22835960403571638732551943654599176353014087680⟩]
+
+theorem w150D4Packet0031_checked : w150D4Packet0031.all (fun row => row.check witness150Geometry [1, 2, 3, 4, 5]) = true := by
+  decide +kernel
+
+theorem w150D4Packet0031_volume :
+    volumeSumCheck (packetsToGeometry w150D4Packet0031) 1679616000000 73120584 = true := by decide +kernel
+
+def w150D4Packet0032 : List (ChamberPacket 3) := [
+  ⟨⟨⟨![3768, 5376, 5448, 7008], 6⟩, [⟨![660, 900, 912, 1128], 1⟩, ⟨![588, 900, 912, 1200], 1⟩, ⟨![600, 900, 900, 1200], 1⟩, ⟨![600, 888, 912, 1200], 1⟩, ⟨![660, 900, 900, 1140], 1⟩, ⟨![660, 888, 912, 1140], 1⟩], [![0, 1, 2, 3], ![0, 4, 2, 3], ![0, 4, 5, 3]], [
+      ⟨⟨![⟨1, 0⟩, ⟨0, 5⟩, ⟨0, 5⟩], ⟨0, 8400⟩⟩, [0], [1, 2]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨0, 5⟩, ⟨0, 0⟩], ⟨0, 3840⟩⟩, [1], [2]⟩]⟩,
+    [[0, 0], [1], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨18, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨19, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨20, by decide⟩],
+    22835960403571638098726644573502143723809538048⟩,
+  ⟨⟨⟨![3840, 5244, 5436, 7080], 6⟩, [⟨![660, 840, 900, 1200], 1⟩, ⟨![660, 828, 912, 1200], 1⟩, ⟨![660, 888, 912, 1140], 1⟩, ⟨![600, 888, 912, 1200], 1⟩, ⟨![660, 900, 900, 1140], 1⟩, ⟨![600, 900, 900, 1200], 1⟩], [![0, 1, 2, 3], ![0, 4, 5, 3], ![0, 4, 2, 3]], [
+      ⟨⟨![⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 4⟩], ⟨0, 2760⟩⟩, [0], [1, 2]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨0, 0⟩, ⟨5, 0⟩], ⟨5160, 0⟩⟩, [1], [2]⟩]⟩,
+    [[0, 0], [1], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨21, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨22, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨23, by decide⟩],
+    22835960403571638098726644573502143732397375488⟩,
+  ⟨⟨⟨![3156, 5376, 5448, 7620], 6⟩, [⟨![456, 900, 912, 1332], 1⟩, ⟨![588, 900, 912, 1200], 1⟩, ⟨![600, 900, 900, 1200], 1⟩, ⟨![600, 888, 912, 1200], 1⟩, ⟨![456, 900, 900, 1344], 1⟩, ⟨![456, 888, 912, 1344], 1⟩], [![0, 1, 2, 3], ![0, 4, 3, 5], ![0, 4, 2, 3]], [
+      ⟨⟨![⟨0, 1⟩, ⟨0, 12⟩, ⟨0, 12⟩], ⟨0, 22200⟩⟩, [0], [1, 2]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨12, 0⟩, ⟨0, 0⟩], ⟨11256, 0⟩⟩, [1], [2]⟩]⟩,
+    [[0, 0], [1], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨24, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨25, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨26, by decide⟩],
+    22835960403571638098726643983206333365103886336⟩,
+  ⟨⟨⟨![6780, 10164, 10872, 15384], 12⟩, [⟨![660, 786, 900, 1254], 1⟩, ⟨![456, 900, 900, 1344], 1⟩, ⟨![600, 888, 912, 1200], 1⟩, ⟨![456, 888, 912, 1344], 1⟩, ⟨![600, 900, 900, 1200], 1⟩, ⟨![660, 786, 912, 1242], 1⟩, ⟨![660, 828, 912, 1200], 1⟩, ⟨![456, 882, 912, 1350], 1⟩, ⟨![552, 786, 912, 1350], 1⟩, ⟨![660, 840, 900, 1200], 1⟩, ⟨![456, 894, 900, 1350], 1⟩, ⟨![564, 786, 900, 1350], 1⟩], [![0, 1, 2, 3], ![0, 1, 4, 2], ![0, 5, 2, 3], ![0, 5, 6, 2], ![0, 5, 7, 3], ![0, 5, 8, 7], ![0, 9, 4, 2], ![0, 9, 6, 2], ![0, 10, 11, 8], ![0, 10, 8, 7], ![0, 10, 1, 3], ![0, 10, 7, 3]], [
+      ⟨⟨![⟨19, 0⟩, ⟨34, 0⟩, ⟨0, 194⟩], ⟨0, 135336⟩⟩, [0], [1]⟩,
+      ⟨⟨![⟨0, 0⟩, ⟨0, 2⟩, ⟨17, 0⟩], ⟨13728, 0⟩⟩, [0, 1], [2, 3, 4, 5]⟩,
+      ⟨⟨![⟨19, 0⟩, ⟨10, 0⟩, ⟨10, 0⟩], ⟨29400, 0⟩⟩, [0, 1], [6, 7]⟩,
+      ⟨⟨![⟨0, 19⟩, ⟨0, 35⟩, ⟨0, 35⟩], ⟨0, 71550⟩⟩, [0, 1], [8, 9]⟩,
+      ⟨⟨![⟨0, 19⟩, ⟨0, 34⟩, ⟨0, 34⟩], ⟨0, 69864⟩⟩, [0, 1], [10, 11]⟩,
+      ⟨⟨![⟨17, 0⟩, ⟨10, 0⟩, ⟨0, 0⟩], ⟨19080, 0⟩⟩, [2], [3]⟩,
+      ⟨⟨![⟨0, 1⟩, ⟨0, 2⟩, ⟨0, 0⟩], ⟨0, 2232⟩⟩, [2], [4]⟩,
+      ⟨⟨![⟨0, 17⟩, ⟨0, 35⟩, ⟨0, 0⟩], ⟨0, 38730⟩⟩, [2], [5]⟩,
+      ⟨⟨![⟨2, 0⟩, ⟨2, 0⟩, ⟨0, 7⟩], ⟨0, 3408⟩⟩, [2, 3, 4, 5], [6, 7]⟩,
+      ⟨⟨![⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 9⟩], ⟨0, 9546⟩⟩, [2, 3, 4, 5], [8, 9]⟩,
+      ⟨⟨![⟨0, 1⟩, ⟨0, 0⟩, ⟨0, 17⟩], ⟨0, 15960⟩⟩, [2, 3, 4, 5], [10, 11]⟩,
+      ⟨⟨![⟨0, 41⟩, ⟨0, 34⟩, ⟨0, 0⟩], ⟨0, 53784⟩⟩, [3], [4]⟩,
+      ⟨⟨![⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩], ⟨0, 1446⟩⟩, [3], [5]⟩,
+      ⟨⟨![⟨0, 8⟩, ⟨0, 17⟩, ⟨0, 0⟩], ⟨0, 18642⟩⟩, [4], [5]⟩,
+      ⟨⟨![⟨1, 0⟩, ⟨0, 0⟩, ⟨5, 0⟩], ⟨5160, 0⟩⟩, [6], [7]⟩,
+      ⟨⟨![⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩], ⟨0, 2346⟩⟩, [6, 7], [8, 9]⟩,
+      ⟨⟨![⟨0, 43⟩, ⟨0, 34⟩, ⟨0, 34⟩], ⟨0, 85704⟩⟩, [6, 7], [10, 11]⟩,
+      ⟨⟨![⟨9, 0⟩, ⟨17, 0⟩, ⟨81, 0⟩], ⟨92202, 0⟩⟩, [8], [9]⟩,
+      ⟨⟨![⟨9, 0⟩, ⟨17, 0⟩, ⟨17, 0⟩], ⟨34602, 0⟩⟩, [8, 9], [10, 11]⟩,
+      ⟨⟨![⟨0, 18⟩, ⟨0, 34⟩, ⟨0, 17⟩], ⟨0, 53904⟩⟩, [10], [11]⟩]⟩,
+    [[0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4], [1, 1, 1, 1, 2, 2, 3, 3, 4, 4], [5, 6, 7, 8, 8, 9, 9, 10, 10], [11, 12, 8, 8, 9, 9, 10, 10], [13, 8, 8, 9, 9, 10, 10], [8, 8, 9, 9, 10, 10], [14, 15, 15, 16, 16], [15, 15, 16, 16], [17, 18, 18], [18, 18], [19], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨27, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨28, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨29, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨30, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨31, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨32, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨33, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨34, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨35, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨36, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨37, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨38, by decide⟩],
+    22835960403571638098726643983206333373691723776⟩,
+  ⟨⟨⟨![4020, 6660, 7248, 10872], 8⟩, [⟨![456, 894, 900, 1350], 1⟩, ⟨![456, 876, 900, 1368], 1⟩, ⟨![546, 786, 900, 1368], 1⟩, ⟨![534, 786, 912, 1368], 1⟩, ⟨![456, 864, 912, 1368], 1⟩, ⟨![552, 786, 912, 1350], 1⟩, ⟨![456, 882, 912, 1350], 1⟩, ⟨![564, 786, 900, 1350], 1⟩], [![0, 1, 2, 3], ![0, 1, 3, 4], ![0, 5, 3, 4], ![0, 5, 6, 4], ![0, 7, 2, 3], ![0, 7, 5, 3]], [
+      ⟨⟨![⟨0, 2⟩, ⟨0, 0⟩, ⟨13, 0⟩], ⟨10788, 0⟩⟩, [0], [1]⟩,
+      ⟨⟨![⟨2, 0⟩, ⟨2, 0⟩, ⟨5, 0⟩], ⟨7200, 0⟩⟩, [0, 1, 4], [2, 3, 5]⟩,
+      ⟨⟨![⟨6, 0⟩, ⟨5, 0⟩, ⟨6, 0⟩], ⟨12606, 0⟩⟩, [0, 1], [4, 5]⟩,
+      ⟨⟨![⟨13, 0⟩, ⟨16, 0⟩, ⟨40, 0⟩], ⟨56232, 0⟩⟩, [2], [3]⟩,
+      ⟨⟨![⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 9⟩], ⟨0, 8994⟩⟩, [2, 3], [4, 5]⟩]⟩,
+    [[0, 1, 1, 2, 2], [1, 1, 2, 2], [3, 4, 4], [4, 4], [1], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨39, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨40, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨41, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨42, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨43, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨44, by decide⟩],
+    22835960403571638098726643688058428194338897920⟩,
+  ⟨⟨⟨![2904, 4884, 5436, 8376], 6⟩, [⟨![456, 786, 900, 1458], 1⟩, ⟨![456, 786, 912, 1446], 1⟩, ⟨![534, 786, 912, 1368], 1⟩, ⟨![456, 864, 912, 1368], 1⟩, ⟨![456, 876, 900, 1368], 1⟩, ⟨![546, 786, 900, 1368], 1⟩], [![0, 1, 2, 3], ![0, 4, 2, 3], ![0, 4, 5, 2]], [
+      ⟨⟨![⟨2, 0⟩, ⟨2, 0⟩, ⟨0, 13⟩], ⟨0, 9216⟩⟩, [0], [1, 2]⟩,
+      ⟨⟨![⟨2, 0⟩, ⟨0, 0⟩, ⟨0, 13⟩], ⟨0, 10788⟩⟩, [1], [2]⟩]⟩,
+    [[0, 0], [1], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨45, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨46, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨47, by decide⟩],
+    22835960403571638098726643540484475604662484992⟩,
+  ⟨⟨⟨![2550, 3510, 3966, 4374], 4⟩, [⟨![660, 900, 1014, 1026], 1⟩, ⟨![660, 900, 924, 1116], 1⟩, ⟨![660, 810, 1014, 1116], 1⟩, ⟨![570, 900, 1014, 1116], 1⟩], [![0, 1, 2, 3]], []⟩,
+    [[]],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨48, by decide⟩],
+    22835960403571637781813998058219655227124023296⟩,
+  ⟨⟨⟨![3768, 5208, 5892, 6732], 6⟩, [⟨![660, 900, 924, 1116], 1⟩, ⟨![660, 900, 912, 1128], 1⟩, ⟨![660, 798, 1014, 1128], 1⟩, ⟨![558, 900, 1014, 1128], 1⟩, ⟨![660, 810, 1014, 1116], 1⟩, ⟨![570, 900, 1014, 1116], 1⟩], [![0, 1, 2, 3], ![0, 4, 2, 3], ![0, 4, 5, 3]], [
+      ⟨⟨![⟨15, 0⟩, ⟨15, 0⟩, ⟨17, 0⟩], ⟨39108, 0⟩⟩, [0], [1, 2]⟩,
+      ⟨⟨![⟨15, 0⟩, ⟨17, 0⟩, ⟨17, 0⟩], ⟨40908, 0⟩⟩, [1], [2]⟩]⟩,
+    [[0, 0], [1], []],
+    [VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨49, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨50, by decide⟩,
+      VerifiedMassRow.fromChunk w150MassD4Chunk0011 w150MassD4Chunk0011_checked ⟨51, by decide⟩],
+    22835960403571637781813995697036413792167198720⟩]
+
+theorem w150D4Packet0032_checked : w150D4Packet0032.all (fun row => row.check witness150Geometry [1, 2, 3, 4, 5]) = true := by
+  decide +kernel
+
+theorem w150D4Packet0032_volume :
+    volumeSumCheck (packetsToGeometry w150D4Packet0032) 1679616000000 16413840 = true := by decide +kernel
+
+
+end Goldbach.DS7.Finite

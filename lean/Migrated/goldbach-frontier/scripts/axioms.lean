@@ -1,0 +1,146 @@
+import Goldbach.Unconditional
+import Goldbach.Published.Spectral150
+
+/-!
+# Post-rebuild axiom report for `Goldbach.Unconditional`
+
+Run after rebuilding the cleaned tree (see `scripts/verify.md`):
+```bash
+LEAN_PATH="$OUT_DIR:$PREBUILT_MATHLIB" lean -DautoImplicit=false scripts/axioms.lean
+```
+
+Prints the axiom dependencies of `Goldbach.Unconditional.all_level1_checked` and
+every one of the 113 level-1 theorems stated under `Goldbach/Unconditional/`.
+Every theorem should depend only on a subset of `[propext, Classical.choice, Quot.sound]`.
+-/
+
+-- Umbrella conjunction matching all 113 Level-1 statements in Goldbach.Challenge
+#print axioms Goldbach.Unconditional.all_level1_checked
+
+-- Headline textbook-form 29/225 theorem (4 <= n <= X)
+#print axioms Goldbach.Unconditional.goldbach_unconditional_classical_twenty_nine_225ths
+
+-- Goldbach.Unconditional.DoubleSieve (29 theorems)
+#print axioms Goldbach.Unconditional.goldbach_unconditional_double_sieve
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_two_fifteenths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_two_two_fifteenths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_exceptional_two_fifteenths_of_energy
+#print axioms Goldbach.Unconditional.goldbach_unconditional_small_energy_two_fifteenths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_eleven_84ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_eleven_84ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_two_eleven_84ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_exceptional_eleven_84ths_of_energy
+#print axioms Goldbach.Unconditional.goldbach_unconditional_small_energy_eleven_84ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_few_pairs_eleven_84ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_seventeen_131sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_two_seventeen_131sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_small_energy_seventeen_131sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_few_pairs_seventeen_131sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_eighty_three_641sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_two_eighty_three_641sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_small_energy_eighty_three_641sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_few_pairs_eighty_three_641sts
+#print axioms Goldbach.Unconditional.goldbach_unconditional_twenty_nine_225ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_twenty_nine_225ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_two_twenty_nine_225ths
+#print axioms Goldbach.Unconditional.goldbach_unconditional_small_energy_twenty_nine_225ths
+
+-- Goldbach.Unconditional.Core (14 theorems)
+#print axioms Goldbach.Unconditional.goldbach_unconditional_quarter
+#print axioms Goldbach.Unconditional.goldbach_unconditional_third
+#print axioms Goldbach.Unconditional.goldbach_unconditional_asymptotic_third
+#print axioms Goldbach.Unconditional.goldbach_unconditional_many_representations_third
+#print axioms Goldbach.Unconditional.goldbach_unconditional_buchstab
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_third
+#print axioms Goldbach.Unconditional.goldbach_unconditional_semiprime_exceptional
+#print axioms Goldbach.Unconditional.goldbach_unconditional_semiprime_small_factor
+#print axioms Goldbach.Unconditional.goldbach_unconditional_semiprime_exceptional_interval
+#print axioms Goldbach.Unconditional.linnik_five_powers_unconditional
+#print axioms Goldbach.Unconditional.linnik_five_powers_weighted_unconditional
+#print axioms Goldbach.Unconditional.propA_decomposition_unconditional
+#print axioms Goldbach.Unconditional.propA_goldbach_of_W1_unconditional
+
+-- Goldbach.Unconditional.Companions (62 theorems)
+#print axioms Goldbach.Unconditional.goldbach_unconditional_digit_restricted
+#print axioms Goldbach.Unconditional.goldbach_unconditional_digit_restricted_count
+#print axioms Goldbach.Unconditional.goldbach_unconditional_short_interval_log_square
+#print axioms Goldbach.Unconditional.goldbach_unconditional_short_interval_count
+#print axioms Goldbach.Unconditional.goldbach_unconditional_short_interval_positive_proportion
+#print axioms Goldbach.Unconditional.goldbach_unconditional_window_density
+#print axioms Goldbach.Unconditional.goldbach_unconditional_iff_neg_one_mem_or_double
+#print axioms Goldbach.Unconditional.dual_family_exceptional_unconditional
+#print axioms Goldbach.Unconditional.goldbach_unconditional_energy_two_third
+#print axioms Goldbach.Unconditional.goldbach_unconditional_exceptional_third_of_energy
+#print axioms Goldbach.Unconditional.goldbach_unconditional_exceptional_half
+#print axioms Goldbach.Unconditional.goldbach_unconditional_diffAt_exceptional_half
+#print axioms Goldbach.Unconditional.goldbach_unconditional_diff_exceptional_half_range
+#print axioms Goldbach.Unconditional.goldbach_unconditional_diff_exceptional_half
+#print axioms Goldbach.Unconditional.goldbach_unconditional_signed_exceptional_half
+#print axioms Goldbach.Unconditional.goldbach_unconditional_sum_exceptional
+#print axioms Goldbach.Unconditional.goldbach_unconditional_diff_exceptional
+#print axioms Goldbach.Unconditional.goldbach_unconditional_signed_exceptional
+#print axioms Goldbach.Unconditional.goldbach_unconditional_sum_exceptional_three_quarters
+#print axioms Goldbach.Unconditional.goldbach_unconditional_diff_exceptional_three_quarters
+#print axioms Goldbach.Unconditional.goldbach_unconditional_signed_exceptional_three_quarters
+#print axioms Goldbach.Unconditional.goldbach_unconditional_power_saving
+#print axioms Goldbach.Unconditional.goldbach_unconditional_power_saving_range
+#print axioms Goldbach.Unconditional.goldbach_unconditional_power_saving_third
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_diff
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_both
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_sixth
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_diff_sixth
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_both_sixth
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_fifth
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_diff_fifth
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_both_fifth
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_quarter
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_diff_quarter
+#print axioms Goldbach.Unconditional.goldbach_unconditional_subroot_both_quarter
+#print axioms Goldbach.Unconditional.goldbach_unconditional_sum_energy
+#print axioms Goldbach.Unconditional.goldbach_unconditional_diff_energy
+#print axioms Goldbach.Unconditional.goldbach_unconditional_small_energy_sets
+#print axioms Goldbach.Unconditional.goldbach_unconditional_progression_sum
+#print axioms Goldbach.Unconditional.goldbach_unconditional_progression_diff
+#print axioms Goldbach.Unconditional.goldbach_unconditional_progression_sum_sqrt
+#print axioms Goldbach.Unconditional.goldbach_unconditional_progression_diff_sqrt
+#print axioms Goldbach.Unconditional.goldbach_unconditional_row_sum_energy
+#print axioms Goldbach.Unconditional.goldbach_unconditional_row_diff_energy
+#print axioms Goldbach.Unconditional.goldbach_unconditional_progression_contains_sum
+#print axioms Goldbach.Unconditional.goldbach_unconditional_progression_contains_diff
+#print axioms Goldbach.Unconditional.goldbach_unconditional_nearby_both
+#print axioms Goldbach.Unconditional.goldbach_unconditional_three_primes
+#print axioms Goldbach.Unconditional.goldbach_unconditional_four_primes
+#print axioms Goldbach.Unconditional.goldbach_unconditional_plus_two_squares
+#print axioms Goldbach.Unconditional.goldbach_unconditional_plus_two_squares_diff
+#print axioms Goldbach.Unconditional.goldbach_unconditional_plus_two_squares_both
+#print axioms Goldbach.Unconditional.linnik_four_powers_grh_unconditional
+#print axioms Goldbach.Unconditional.linnik_four_powers_grh_weighted_unconditional
+#print axioms Goldbach.Unconditional.goldbach_unconditional_third_summand
+#print axioms Goldbach.Unconditional.three_primes_unconditional
+#print axioms Goldbach.Unconditional.two_primes_and_kth_power_unconditional
+#print axioms Goldbach.Unconditional.goldbach_unconditional_moving_window
+#print axioms Goldbach.Unconditional.charSumBound_unconditional
+#print axioms Goldbach.Unconditional.majorArcBound_unconditional
+#print axioms Goldbach.Unconditional.majorArcSqrtBound_log_sq_unconditional
+
+-- Goldbach.Unconditional.ParityAndBarrier (14 theorems)
+#print axioms Goldbach.Unconditional.parity_pair_count_of
+#print axioms Goldbach.Unconditional.parity_two_shapes_of
+#print axioms Goldbach.Unconditional.parity_two_p_of
+#print axioms Goldbach.Unconditional.parity_two_pq_of
+#print axioms Goldbach.Unconditional.parity_tower_of
+#print axioms Goldbach.Unconditional.jacobiOdd
+#print axioms Goldbach.Unconditional.parity_pair_count_valuation
+#print axioms Goldbach.Unconditional.parity_rho_odd_iff_prime_pow_sq
+#print axioms Goldbach.Unconditional.parity_shape_pair_count_mod_two
+#print axioms Goldbach.Unconditional.parity_prime_double_counts
+#print axioms Goldbach.Unconditional.parity_prime_double_split_shapes
+#print axioms Goldbach.Unconditional.dilution_barrier
+#print axioms Goldbach.Unconditional.dilution_barrier_grh
+#print axioms Goldbach.Unconditional.dilution_barrier_exact
+
+-- Level 2: the 19/150 bound from the published Kloosterman hypothesis (Dirichlet GRH discharged by `Main`)
+#print axioms Goldbach.Published.level2_checked
+#print axioms Goldbach.Published.goldbach_nineteen_150ths_of_published_bound
+#print axioms Goldbach.Published.goldbach_classical_nineteen_150ths_of_published_bound

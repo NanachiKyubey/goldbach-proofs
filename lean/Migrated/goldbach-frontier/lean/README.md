@@ -1,0 +1,23 @@
+# Lean 4 Sources
+
+This directory contains the cleaned, self-contained Lean 4 source tree for `goldbach-frontier` (Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`), covering the complete transitive import closure of all 113 level-1 unconditional theorems and the level-2 `19/150` theorem.
+
+## Layout
+
+- `Goldbach/` (`5,449` exported modules + `2` compile-time `.hex` tile tables under `Goldbach/Assets/`):
+  - **Core definitions and analytic infrastructure**: `Defs.lean` (`sumFailures`), `ClassicalForm.lean` (`classicalFailures`, `classical_bound_of_dyadic_bound`), `Defs2.lean` (`diffFailuresAt`), `EnergyKDefs.lean` (`energy`), `GeneralDefs.lean` (`goldbachR`, `singularTrunc`, `primePairs`), `WindowDensityDefs.lean`, `SemiprimeDefs.lean`, `BarrierDefs.lean`, `Barrier2Defs.lean`, `ParityDefs.lean`, `SingleNPan.lean`, `SingleNPanGRH.lean`, plus finite Parseval, major-arc, moving-window variance, progression, and additive-combinatorics modules.
+  - **Power-saving and double-sieve hierarchy**: the `1/3`, `1/4`, Buchstab (`0.1841...`), `2/15`, `11/84`, `17/131`, `83/641`, and `29/225` (`DoubleSieve6Compact225.lean`, `ClassicalForm225.lean`) formalizations, their hereditary `k`-fold additive energy and few-pairs companions, and the level-2 `19/150` endpoint (`DoubleSieve7Data150Endpoint.lean`) parameterized by `Goldbach.DS7.PublishedKloostermanBoundWith (1 / 2)`. All finite certificate shards (`*Data*.lean`, `3,947` files) are checked in the Lean kernel via `decide +kernel`, never `native_decide`.
+  - **Companion additive prime-representation and barrier modules**: Linnik four- and five-powers-of-two theorems (`Linnik4.lean`, `Linnik5.lean`), sparse third summands and two primes plus a `k`-th power (`ThirdSummand.lean`), short-interval density (`ShortIntervals.lean`, `WindowDensityStmt.lean`), semiprime representations (`Semiprime.lean`), digit-restricted sums (`Digits.lean`), dual unit-group representations (`DualFamily.lean`), exact 2-adic parity-tower identities (`Parity.lean`, `ParityTowerExt.lean`), single-`N` Pan decomposition (`SingleNPanGRH.lean`), and the formal dilution barriers (`Barrier.lean`, `Barrier2.lean`).
+- `Goldbach/Unconditional.lean` and `Goldbach/Unconditional/{Core,DoubleSieve,Companions,ParityAndBarrier}.lean`:
+  - Direct-import entry points that import the vendored compact GRH proof (`Main`) directly — with no stand-in axiom anywhere — and discharge `DirichletLZerosOnLine` via `LFunction_eq_zero_re` across all 113 level-1 theorems. `Goldbach.Unconditional.all_level1_checked` checks definitional agreement with every level-1 statement in `Goldbach.Challenge`.
+- `Goldbach/Challenge.lean`:
+  - A fast-compiling, statement-only audit file stating all 113 level-1 theorems (beginning with `goldbach_unconditional_classical_twenty_nine_225ths_stmt`) plus the level-2 `19/150` theorem as `Prop`-valued `abbrev`s, with zero `sorry` and zero `axiom`.
+- `vendor/` (see [vendor/ORIGIN.md](vendor/ORIGIN.md)):
+  - `vendor/grh-compact/` (`795` Lean modules) — backported compact edition of [grh-lean](https://github.com/lsernau/grh-lean) (Apache-2.0, pinned commit `72fead102f663d5c7a407964a13dc0cf9d977207`), with `src/Statements.lean` and `src/Main.lean` byte-identical to upstream and all compatibility edits documented in [vendor/grh-compact/PATCHES.md](vendor/grh-compact/PATCHES.md) and [vendor/grh-compact/backport-v4.33.1.diff](vendor/grh-compact/backport-v4.33.1.diff).
+  - `vendor/release-lib/` (`481` Lean modules, **fetched, not redistributed**) — the explicit-formula and zero-count modules of the original GRH development, which the bridge imports. Run `scripts/fetch_original_library.sh` once before building; it downloads them from the public mirror at a pinned commit and checks every file against a digest manifest (see [vendor/release-lib/ORIGIN.md](vendor/release-lib/ORIGIN.md)).
+  - `vendor/bridge/` (`105` Lean modules) — `GoldbachBridge.*` and transfer/Mellin bridge modules connecting Mathlib, `grh-compact`, and `Goldbach.*` (see [vendor/bridge/ORIGIN.md](vendor/bridge/ORIGIN.md)).
+  - `vendor/pnt/` (`6` Lean modules) — the subset of `PrimeNumberTheoremAnd` needed for `WeakPNT` and `WeakPNT_AP`, with the blueprint annotations and four unused declarations removed (see [vendor/pnt/ORIGIN.md](vendor/pnt/ORIGIN.md)).
+
+## Building and Verification
+
+See [../STATEMENTS.md](../STATEMENTS.md) for audited verbatim statements, [../VERIFY.md](../VERIFY.md) for the verification status of this cleaned tree, and [../scripts/verify.md](../scripts/verify.md) for rebuild, axiom-audit, and kernel-replay instructions using [../scripts/build.sh](../scripts/build.sh).

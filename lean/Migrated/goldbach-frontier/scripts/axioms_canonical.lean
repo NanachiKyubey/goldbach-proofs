@@ -1,0 +1,65 @@
+import Goldbach.Unconditional.Canonical
+
+/-!
+Prints the axioms of the 58 hypothesis-free restatements in `Goldbach.Unconditional.Canonical`
+(the key results with every project definition expanded). Run after the build; see scripts/verify.md.
+-/
+
+#print axioms Goldbach.Unconditional.Canonical.goldbach_exceptional_classical_29_225
+#print axioms Goldbach.Unconditional.Canonical.goldbach_exceptional_double_sieve6
+#print axioms Goldbach.Unconditional.Canonical.goldbach_energy_twenty_nine_225ths
+#print axioms Goldbach.Unconditional.Canonical.goldbach_energy_two_twenty_nine_225ths
+#print axioms Goldbach.Unconditional.Canonical.goldbach_small_energy_twenty_nine_225ths
+#print axioms Goldbach.Unconditional.Canonical.goldbach_few_pairs_eighty_three_641sts
+#print axioms Goldbach.Unconditional.Canonical.goldbach_many_representations_third
+#print axioms Goldbach.Unconditional.Canonical.goldbach_asymptotic_third
+#print axioms Goldbach.Unconditional.Canonical.goldbach_exceptional_double_sieve7_19_150
+#print axioms Goldbach.Unconditional.Canonical.goldbach_exceptional_classical_19_150
+#print axioms Goldbach.Unconditional.Canonical.linnik_four_powers_grh
+#print axioms Goldbach.Unconditional.Canonical.linnik_five_powers
+#print axioms Goldbach.Unconditional.Canonical.linnik_four_powers_grh_weighted
+#print axioms Goldbach.Unconditional.Canonical.linnik_five_powers_weighted
+#print axioms Goldbach.Unconditional.Canonical.goldbach_short_interval_log_square
+#print axioms Goldbach.Unconditional.Canonical.goldbach_short_interval_count
+#print axioms Goldbach.Unconditional.Canonical.goldbach_short_interval_positive_proportion
+#print axioms Goldbach.Unconditional.Canonical.goldbach_window_density
+#print axioms Goldbach.Unconditional.Canonical.goldbach_semiprime_exceptional
+#print axioms Goldbach.Unconditional.Canonical.goldbach_semiprime_exceptional_interval
+#print axioms Goldbach.Unconditional.Canonical.goldbach_semiprime_small_factor
+#print axioms Goldbach.Unconditional.Canonical.goldbach_digit_restricted
+#print axioms Goldbach.Unconditional.Canonical.goldbach_digit_restricted_count
+#print axioms Goldbach.Unconditional.Canonical.goldbach_exceptional_half
+#print axioms Goldbach.Unconditional.Canonical.goldbach_diffAt_exceptional_half
+#print axioms Goldbach.Unconditional.Canonical.goldbach_diff_exceptional_half_range
+#print axioms Goldbach.Unconditional.Canonical.goldbach_diff_exceptional_half
+#print axioms Goldbach.Unconditional.Canonical.goldbach_signed_exceptional_half
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_grh
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_diff_grh
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_both_grh
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_sixth
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_diff_sixth
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_both_sixth
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_fifth
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_diff_fifth
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_both_fifth
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_quarter
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_diff_quarter
+#print axioms Goldbach.Unconditional.Canonical.goldbach_subroot_both_quarter
+#print axioms Goldbach.Unconditional.Canonical.three_primes_of_large_odd
+#print axioms Goldbach.Unconditional.Canonical.goldbach_third_summand
+#print axioms Goldbach.Unconditional.Canonical.two_primes_and_kth_power
+#print axioms Goldbach.Unconditional.Canonical.goldbach_three_primes
+#print axioms Goldbach.Unconditional.Canonical.goldbach_four_primes
+#print axioms Goldbach.Unconditional.Canonical.goldbach_progression_contains_sum
+#print axioms Goldbach.Unconditional.Canonical.goldbach_progression_contains_diff
+#print axioms Goldbach.Unconditional.Canonical.goldbach_nearby_both
+#print axioms Goldbach.Unconditional.Canonical.goldbach_plus_two_squares
+#print axioms Goldbach.Unconditional.Canonical.goldbach_plus_two_squares_diff
+#print axioms Goldbach.Unconditional.Canonical.goldbach_plus_two_squares_both
+#print axioms Goldbach.Unconditional.Canonical.goldbach_progression_sum
+#print axioms Goldbach.Unconditional.Canonical.goldbach_progression_diff
+#print axioms Goldbach.Unconditional.Canonical.goldbach_progression_sum_sqrt
+#print axioms Goldbach.Unconditional.Canonical.goldbach_progression_diff_sqrt
+#print axioms Goldbach.Unconditional.Canonical.dual_family_exceptional
+#print axioms Goldbach.Unconditional.Canonical.propA_decomposition
+#print axioms Goldbach.Unconditional.Canonical.propA_goldbach_of_W1

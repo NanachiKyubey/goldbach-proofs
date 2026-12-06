@@ -1,0 +1,319 @@
+import Goldbach.DoubleSieve7Data150ScoreIndex
+
+namespace Goldbach.DS7.Finite
+
+open DS6 DS6.Finite
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+
+open DS5Score (Lanes)
+
+def w150D6Samples0413Chunk01 : List (SampleRow 6) := [
+  ⟨⟨![9856, 9904, 11104, 12496, 13552, 15088], 20⟩, ⟨⟨0, 180153938⟩, ⟨0, 240000000⟩, ⟨0, 94307774⟩, ⟨92000134, 0⟩, ⟨98856362, 0⟩⟩⟩]
+
+theorem w150D6Samples0413Chunk01_first : w150D6Samples0413Chunk01.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by decide +kernel
+
+theorem w150D6Samples0413Chunk01_second : w150D6Samples0413Chunk01.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by decide +kernel
+
+theorem w150D6Samples0413Chunk01_third : w150D6Samples0413Chunk01.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by decide +kernel
+
+theorem w150D6Samples0413Chunk01_fourth : w150D6Samples0413Chunk01.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by decide +kernel
+
+theorem w150D6Samples0413Chunk01_fifth : w150D6Samples0413Chunk01.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by decide +kernel
+
+def w150D6Samples0413 : List (SampleRow 6) :=
+  w150D6Samples0413Chunk01
+
+theorem w150D6Samples0413_first {row : SampleRow 6} (h : row ∈ w150D6Samples0413) :
+    row.scores.get .first = scoreAt witness150Grid (witness150Tables.get .first) (some row.point) := by
+  have hc : w150D6Samples0413.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by
+    simp only [w150D6Samples0413, List.all_append, Bool.and_self,
+      w150D6Samples0413Chunk01_first]
+  exact SampleRow.check_sound witness150D1Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0413_second {row : SampleRow 6} (h : row ∈ w150D6Samples0413) :
+    row.scores.get .second = scoreAt witness150Grid (witness150Tables.get .second) (some row.point) := by
+  have hc : w150D6Samples0413.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by
+    simp only [w150D6Samples0413, List.all_append, Bool.and_self,
+      w150D6Samples0413Chunk01_second]
+  exact SampleRow.check_sound witness150D2Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0413_third {row : SampleRow 6} (h : row ∈ w150D6Samples0413) :
+    row.scores.get .third = scoreAt witness150Grid (witness150Tables.get .third) (some row.point) := by
+  have hc : w150D6Samples0413.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by
+    simp only [w150D6Samples0413, List.all_append, Bool.and_self,
+      w150D6Samples0413Chunk01_third]
+  exact SampleRow.check_sound witness150D3Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0413_fourth {row : SampleRow 6} (h : row ∈ w150D6Samples0413) :
+    row.scores.get .fourth = scoreAt witness150Grid (witness150Tables.get .fourth) (some row.point) := by
+  have hc : w150D6Samples0413.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by
+    simp only [w150D6Samples0413, List.all_append, Bool.and_self,
+      w150D6Samples0413Chunk01_fourth]
+  exact SampleRow.check_sound witness150D4Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0413_fifth {row : SampleRow 6} (h : row ∈ w150D6Samples0413) :
+    row.scores.get .fifth = scoreAt witness150Grid (witness150Tables.get .fifth) (some row.point) := by
+  have hc : w150D6Samples0413.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by
+    simp only [w150D6Samples0413, List.all_append, Bool.and_self,
+      w150D6Samples0413Chunk01_fifth]
+  exact SampleRow.check_sound witness150D5Bins_eq (List.all_eq_true.mp hc row h)
+
+def w150D6Samples0414Chunk01 : List (SampleRow 6) := [
+  ⟨⟨![7227, 7259, 7291, 8413, 9480, 10730], 14⟩, ⟨⟨0, 180153938⟩, ⟨0, 240000000⟩, ⟨0, 94307774⟩, ⟨92000134, 0⟩, ⟨98856362, 0⟩⟩⟩]
+
+theorem w150D6Samples0414Chunk01_first : w150D6Samples0414Chunk01.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by decide +kernel
+
+theorem w150D6Samples0414Chunk01_second : w150D6Samples0414Chunk01.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by decide +kernel
+
+theorem w150D6Samples0414Chunk01_third : w150D6Samples0414Chunk01.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by decide +kernel
+
+theorem w150D6Samples0414Chunk01_fourth : w150D6Samples0414Chunk01.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by decide +kernel
+
+theorem w150D6Samples0414Chunk01_fifth : w150D6Samples0414Chunk01.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by decide +kernel
+
+def w150D6Samples0414 : List (SampleRow 6) :=
+  w150D6Samples0414Chunk01
+
+theorem w150D6Samples0414_first {row : SampleRow 6} (h : row ∈ w150D6Samples0414) :
+    row.scores.get .first = scoreAt witness150Grid (witness150Tables.get .first) (some row.point) := by
+  have hc : w150D6Samples0414.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by
+    simp only [w150D6Samples0414, List.all_append, Bool.and_self,
+      w150D6Samples0414Chunk01_first]
+  exact SampleRow.check_sound witness150D1Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0414_second {row : SampleRow 6} (h : row ∈ w150D6Samples0414) :
+    row.scores.get .second = scoreAt witness150Grid (witness150Tables.get .second) (some row.point) := by
+  have hc : w150D6Samples0414.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by
+    simp only [w150D6Samples0414, List.all_append, Bool.and_self,
+      w150D6Samples0414Chunk01_second]
+  exact SampleRow.check_sound witness150D2Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0414_third {row : SampleRow 6} (h : row ∈ w150D6Samples0414) :
+    row.scores.get .third = scoreAt witness150Grid (witness150Tables.get .third) (some row.point) := by
+  have hc : w150D6Samples0414.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by
+    simp only [w150D6Samples0414, List.all_append, Bool.and_self,
+      w150D6Samples0414Chunk01_third]
+  exact SampleRow.check_sound witness150D3Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0414_fourth {row : SampleRow 6} (h : row ∈ w150D6Samples0414) :
+    row.scores.get .fourth = scoreAt witness150Grid (witness150Tables.get .fourth) (some row.point) := by
+  have hc : w150D6Samples0414.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by
+    simp only [w150D6Samples0414, List.all_append, Bool.and_self,
+      w150D6Samples0414Chunk01_fourth]
+  exact SampleRow.check_sound witness150D4Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0414_fifth {row : SampleRow 6} (h : row ∈ w150D6Samples0414) :
+    row.scores.get .fifth = scoreAt witness150Grid (witness150Tables.get .fifth) (some row.point) := by
+  have hc : w150D6Samples0414.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by
+    simp only [w150D6Samples0414, List.all_append, Bool.and_self,
+      w150D6Samples0414Chunk01_fifth]
+  exact SampleRow.check_sound witness150D5Bins_eq (List.all_eq_true.mp hc row h)
+
+def w150D6Samples0415Chunk01 : List (SampleRow 6) := [
+  ⟨⟨![7950, 8378, 9138, 9954, 10848, 11332], 16⟩, ⟨⟨0, 179692398⟩, ⟨0, 240000000⟩, ⟨0, 84153928⟩, ⟨77333466, 0⟩, ⟨88787132, 0⟩⟩⟩]
+
+theorem w150D6Samples0415Chunk01_first : w150D6Samples0415Chunk01.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by decide +kernel
+
+theorem w150D6Samples0415Chunk01_second : w150D6Samples0415Chunk01.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by decide +kernel
+
+theorem w150D6Samples0415Chunk01_third : w150D6Samples0415Chunk01.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by decide +kernel
+
+theorem w150D6Samples0415Chunk01_fourth : w150D6Samples0415Chunk01.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by decide +kernel
+
+theorem w150D6Samples0415Chunk01_fifth : w150D6Samples0415Chunk01.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by decide +kernel
+
+def w150D6Samples0415 : List (SampleRow 6) :=
+  w150D6Samples0415Chunk01
+
+theorem w150D6Samples0415_first {row : SampleRow 6} (h : row ∈ w150D6Samples0415) :
+    row.scores.get .first = scoreAt witness150Grid (witness150Tables.get .first) (some row.point) := by
+  have hc : w150D6Samples0415.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by
+    simp only [w150D6Samples0415, List.all_append, Bool.and_self,
+      w150D6Samples0415Chunk01_first]
+  exact SampleRow.check_sound witness150D1Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0415_second {row : SampleRow 6} (h : row ∈ w150D6Samples0415) :
+    row.scores.get .second = scoreAt witness150Grid (witness150Tables.get .second) (some row.point) := by
+  have hc : w150D6Samples0415.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by
+    simp only [w150D6Samples0415, List.all_append, Bool.and_self,
+      w150D6Samples0415Chunk01_second]
+  exact SampleRow.check_sound witness150D2Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0415_third {row : SampleRow 6} (h : row ∈ w150D6Samples0415) :
+    row.scores.get .third = scoreAt witness150Grid (witness150Tables.get .third) (some row.point) := by
+  have hc : w150D6Samples0415.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by
+    simp only [w150D6Samples0415, List.all_append, Bool.and_self,
+      w150D6Samples0415Chunk01_third]
+  exact SampleRow.check_sound witness150D3Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0415_fourth {row : SampleRow 6} (h : row ∈ w150D6Samples0415) :
+    row.scores.get .fourth = scoreAt witness150Grid (witness150Tables.get .fourth) (some row.point) := by
+  have hc : w150D6Samples0415.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by
+    simp only [w150D6Samples0415, List.all_append, Bool.and_self,
+      w150D6Samples0415Chunk01_fourth]
+  exact SampleRow.check_sound witness150D4Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0415_fifth {row : SampleRow 6} (h : row ∈ w150D6Samples0415) :
+    row.scores.get .fifth = scoreAt witness150Grid (witness150Tables.get .fifth) (some row.point) := by
+  have hc : w150D6Samples0415.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by
+    simp only [w150D6Samples0415, List.all_append, Bool.and_self,
+      w150D6Samples0415Chunk01_fifth]
+  exact SampleRow.check_sound witness150D5Bins_eq (List.all_eq_true.mp hc row h)
+
+def w150D6Samples0416Chunk01 : List (SampleRow 6) := [
+  ⟨⟨![9594, 9966, 10710, 12062, 12926, 13142], 19⟩, ⟨⟨0, 179692398⟩, ⟨0, 240000000⟩, ⟨0, 84153928⟩, ⟨77333466, 0⟩, ⟨88787132, 0⟩⟩⟩]
+
+theorem w150D6Samples0416Chunk01_first : w150D6Samples0416Chunk01.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by decide +kernel
+
+theorem w150D6Samples0416Chunk01_second : w150D6Samples0416Chunk01.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by decide +kernel
+
+theorem w150D6Samples0416Chunk01_third : w150D6Samples0416Chunk01.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by decide +kernel
+
+theorem w150D6Samples0416Chunk01_fourth : w150D6Samples0416Chunk01.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by decide +kernel
+
+theorem w150D6Samples0416Chunk01_fifth : w150D6Samples0416Chunk01.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by decide +kernel
+
+def w150D6Samples0416 : List (SampleRow 6) :=
+  w150D6Samples0416Chunk01
+
+theorem w150D6Samples0416_first {row : SampleRow 6} (h : row ∈ w150D6Samples0416) :
+    row.scores.get .first = scoreAt witness150Grid (witness150Tables.get .first) (some row.point) := by
+  have hc : w150D6Samples0416.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by
+    simp only [w150D6Samples0416, List.all_append, Bool.and_self,
+      w150D6Samples0416Chunk01_first]
+  exact SampleRow.check_sound witness150D1Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0416_second {row : SampleRow 6} (h : row ∈ w150D6Samples0416) :
+    row.scores.get .second = scoreAt witness150Grid (witness150Tables.get .second) (some row.point) := by
+  have hc : w150D6Samples0416.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by
+    simp only [w150D6Samples0416, List.all_append, Bool.and_self,
+      w150D6Samples0416Chunk01_second]
+  exact SampleRow.check_sound witness150D2Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0416_third {row : SampleRow 6} (h : row ∈ w150D6Samples0416) :
+    row.scores.get .third = scoreAt witness150Grid (witness150Tables.get .third) (some row.point) := by
+  have hc : w150D6Samples0416.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by
+    simp only [w150D6Samples0416, List.all_append, Bool.and_self,
+      w150D6Samples0416Chunk01_third]
+  exact SampleRow.check_sound witness150D3Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0416_fourth {row : SampleRow 6} (h : row ∈ w150D6Samples0416) :
+    row.scores.get .fourth = scoreAt witness150Grid (witness150Tables.get .fourth) (some row.point) := by
+  have hc : w150D6Samples0416.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by
+    simp only [w150D6Samples0416, List.all_append, Bool.and_self,
+      w150D6Samples0416Chunk01_fourth]
+  exact SampleRow.check_sound witness150D4Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0416_fifth {row : SampleRow 6} (h : row ∈ w150D6Samples0416) :
+    row.scores.get .fifth = scoreAt witness150Grid (witness150Tables.get .fifth) (some row.point) := by
+  have hc : w150D6Samples0416.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by
+    simp only [w150D6Samples0416, List.all_append, Bool.and_self,
+      w150D6Samples0416Chunk01_fifth]
+  exact SampleRow.check_sound witness150D5Bins_eq (List.all_eq_true.mp hc row h)
+
+def w150D6Samples0417Chunk01 : List (SampleRow 6) := [
+  ⟨⟨![8684, 8724, 9720, 10320, 11516, 12236], 17⟩, ⟨⟨0, 179692398⟩, ⟨0, 240000000⟩, ⟨0, 84153928⟩, ⟨77333466, 0⟩, ⟨88787132, 0⟩⟩⟩]
+
+theorem w150D6Samples0417Chunk01_first : w150D6Samples0417Chunk01.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by decide +kernel
+
+theorem w150D6Samples0417Chunk01_second : w150D6Samples0417Chunk01.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by decide +kernel
+
+theorem w150D6Samples0417Chunk01_third : w150D6Samples0417Chunk01.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by decide +kernel
+
+theorem w150D6Samples0417Chunk01_fourth : w150D6Samples0417Chunk01.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by decide +kernel
+
+theorem w150D6Samples0417Chunk01_fifth : w150D6Samples0417Chunk01.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by decide +kernel
+
+def w150D6Samples0417 : List (SampleRow 6) :=
+  w150D6Samples0417Chunk01
+
+theorem w150D6Samples0417_first {row : SampleRow 6} (h : row ∈ w150D6Samples0417) :
+    row.scores.get .first = scoreAt witness150Grid (witness150Tables.get .first) (some row.point) := by
+  have hc : w150D6Samples0417.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by
+    simp only [w150D6Samples0417, List.all_append, Bool.and_self,
+      w150D6Samples0417Chunk01_first]
+  exact SampleRow.check_sound witness150D1Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0417_second {row : SampleRow 6} (h : row ∈ w150D6Samples0417) :
+    row.scores.get .second = scoreAt witness150Grid (witness150Tables.get .second) (some row.point) := by
+  have hc : w150D6Samples0417.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by
+    simp only [w150D6Samples0417, List.all_append, Bool.and_self,
+      w150D6Samples0417Chunk01_second]
+  exact SampleRow.check_sound witness150D2Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0417_third {row : SampleRow 6} (h : row ∈ w150D6Samples0417) :
+    row.scores.get .third = scoreAt witness150Grid (witness150Tables.get .third) (some row.point) := by
+  have hc : w150D6Samples0417.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by
+    simp only [w150D6Samples0417, List.all_append, Bool.and_self,
+      w150D6Samples0417Chunk01_third]
+  exact SampleRow.check_sound witness150D3Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0417_fourth {row : SampleRow 6} (h : row ∈ w150D6Samples0417) :
+    row.scores.get .fourth = scoreAt witness150Grid (witness150Tables.get .fourth) (some row.point) := by
+  have hc : w150D6Samples0417.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by
+    simp only [w150D6Samples0417, List.all_append, Bool.and_self,
+      w150D6Samples0417Chunk01_fourth]
+  exact SampleRow.check_sound witness150D4Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0417_fifth {row : SampleRow 6} (h : row ∈ w150D6Samples0417) :
+    row.scores.get .fifth = scoreAt witness150Grid (witness150Tables.get .fifth) (some row.point) := by
+  have hc : w150D6Samples0417.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by
+    simp only [w150D6Samples0417, List.all_append, Bool.and_self,
+      w150D6Samples0417Chunk01_fifth]
+  exact SampleRow.check_sound witness150D5Bins_eq (List.all_eq_true.mp hc row h)
+
+def w150D6Samples0418Chunk01 : List (SampleRow 6) := [
+  ⟨⟨![7470, 7502, 7534, 8170, 9480, 10244], 14⟩, ⟨⟨0, 179692398⟩, ⟨0, 240000000⟩, ⟨0, 84153928⟩, ⟨77333466, 0⟩, ⟨88787132, 0⟩⟩⟩]
+
+theorem w150D6Samples0418Chunk01_first : w150D6Samples0418Chunk01.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by decide +kernel
+
+theorem w150D6Samples0418Chunk01_second : w150D6Samples0418Chunk01.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by decide +kernel
+
+theorem w150D6Samples0418Chunk01_third : w150D6Samples0418Chunk01.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by decide +kernel
+
+theorem w150D6Samples0418Chunk01_fourth : w150D6Samples0418Chunk01.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by decide +kernel
+
+theorem w150D6Samples0418Chunk01_fifth : w150D6Samples0418Chunk01.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by decide +kernel
+
+def w150D6Samples0418 : List (SampleRow 6) :=
+  w150D6Samples0418Chunk01
+
+theorem w150D6Samples0418_first {row : SampleRow 6} (h : row ∈ w150D6Samples0418) :
+    row.scores.get .first = scoreAt witness150Grid (witness150Tables.get .first) (some row.point) := by
+  have hc : w150D6Samples0418.all (·.check witness150Grid witness150Tables .first witness150D1Bins) = true := by
+    simp only [w150D6Samples0418, List.all_append, Bool.and_self,
+      w150D6Samples0418Chunk01_first]
+  exact SampleRow.check_sound witness150D1Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0418_second {row : SampleRow 6} (h : row ∈ w150D6Samples0418) :
+    row.scores.get .second = scoreAt witness150Grid (witness150Tables.get .second) (some row.point) := by
+  have hc : w150D6Samples0418.all (·.check witness150Grid witness150Tables .second witness150D2Bins) = true := by
+    simp only [w150D6Samples0418, List.all_append, Bool.and_self,
+      w150D6Samples0418Chunk01_second]
+  exact SampleRow.check_sound witness150D2Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0418_third {row : SampleRow 6} (h : row ∈ w150D6Samples0418) :
+    row.scores.get .third = scoreAt witness150Grid (witness150Tables.get .third) (some row.point) := by
+  have hc : w150D6Samples0418.all (·.check witness150Grid witness150Tables .third witness150D3Bins) = true := by
+    simp only [w150D6Samples0418, List.all_append, Bool.and_self,
+      w150D6Samples0418Chunk01_third]
+  exact SampleRow.check_sound witness150D3Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0418_fourth {row : SampleRow 6} (h : row ∈ w150D6Samples0418) :
+    row.scores.get .fourth = scoreAt witness150Grid (witness150Tables.get .fourth) (some row.point) := by
+  have hc : w150D6Samples0418.all (·.check witness150Grid witness150Tables .fourth witness150D4Bins) = true := by
+    simp only [w150D6Samples0418, List.all_append, Bool.and_self,
+      w150D6Samples0418Chunk01_fourth]
+  exact SampleRow.check_sound witness150D4Bins_eq (List.all_eq_true.mp hc row h)
+
+theorem w150D6Samples0418_fifth {row : SampleRow 6} (h : row ∈ w150D6Samples0418) :
+    row.scores.get .fifth = scoreAt witness150Grid (witness150Tables.get .fifth) (some row.point) := by
+  have hc : w150D6Samples0418.all (·.check witness150Grid witness150Tables .fifth witness150D5Bins) = true := by
+    simp only [w150D6Samples0418, List.all_append, Bool.and_self,
+      w150D6Samples0418Chunk01_fifth]
+  exact SampleRow.check_sound witness150D5Bins_eq (List.all_eq_true.mp hc row h)
+
+
+end Goldbach.DS7.Finite

@@ -1,0 +1,23 @@
+name: Markdown Link Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --include-fragments --accept 200,204,206,429 --exclude-path ledger/LEDGER-FAILED-ROUTES.md --exclude-path notes/level3/working-notes "**/*.md"
+          fail: true
